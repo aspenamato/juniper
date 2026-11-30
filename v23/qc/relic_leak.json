@@ -1,0 +1,157 @@
+{
+ "g": true,
+ "n": 12699,
+ "leak": 1445,
+ "ex": [
+  [
+   "m_bonds10",
+   "3",
+   "Patience, Aspen. Stop and check. Try once more. Start at 3 and count up to 6.",
+   "Patience, Aspen. Stop and check. Try once more."
+  ],
+  [
+   "m_bonds10",
+   "5",
+   "Patience, Aspen. Stop and check. Try once more. Start at 5 and count up to 10.",
+   "Patience, Aspen. Stop and check. Try once more."
+  ],
+  [
+   "m_addtens",
+   "66",
+   "Patience, Aspen. Breathe, then look again. Count on by tens from 46: 56, 66...",
+   "Patience, Aspen. Breathe, then look again. Count on by tens from 46."
+  ],
+  [
+   "m_addtens",
+   "70",
+   "Patience, Aspen. Stop and check. Try once more. Count on by tens from 60: 70, 80...",
+   "Patience, Aspen. Stop and check. Try once more. Count on by tens from 60."
+  ],
+  [
+   "r_letters",
+   "p",
+   "Patience, Aspen. Stop and check. Listen again: ‹p›, pig. Look for the letter P.",
+   "Patience, Aspen. Stop and check. Listen again: ‹p›, pig."
+  ],
+  [
+   "r_letters",
+   "o",
+   "Patience, Aspen. Slow and steady. Listen again: ‹o›, octopus. Look for the letter O.",
+   "Patience, Aspen. Slow and steady. Listen again: ‹o›, octopus."
+  ],
+  [
+   "r_letters",
+   "q",
+   "Patience, Aspen. Poco a poco. You can do it. Listen again: ‹q›, queen. Look for the letter Q.",
+   "Patience, Aspen. Poco a poco. You can do it. Listen again: ‹q›, queen."
+  ],
+  [
+   "r_letters",
+   "l",
+   "Patience, Aspen. Breathe, then look again. Listen again: ‹l›, log. Look for the letter L.",
+   "Patience, Aspen. Breathe, then look again. Listen again: ‹l›, log."
+  ],
+  [
+   "r_letters",
+   "a",
+   "Patience, Aspen. Poco a poco. You can do it. Listen again: ‹a›, apple. Look for the letter A.",
+   "Patience, Aspen. Poco a poco. You can do it. Listen again: ‹a›, apple."
+  ],
+  [
+   "r_end",
+   "p",
+   "Patience, Aspen. Stop and check. Try once more. Say it slowly: ‹l›, ‹i›, ‹p›. Listen to the end.",
+   "Patience, Aspen. Stop and check. Try once more. Listen to the end."
+  ],
+  [
+   "r_end",
+   "g",
+   "Patience, Aspen. Stop and check. Try once more. Say it slowly: ‹p›, ‹i›, ‹g›. Listen to the end.",
+   "Patience, Aspen. Stop and check. Try once more. Listen to the end."
+  ],
+  [
+   "r_end",
+   "n",
+   "Patience, Aspen. Breathe, then look again. Say it slowly: ‹s›, ‹u›, ‹n›. Listen to the end.",
+   "Patience, Aspen. Breathe, then look again. Listen to the end."
+  ],
+  [
+   "r_end",
+   "g",
+   "Patience, Aspen. Poco a poco. Say it slowly: ‹r›, ‹u›, ‹g›. Listen to the end.",
+   "Patience, Aspen. Poco a poco. Listen to the end."
+  ],
+  [
+   "r_end",
+   "p",
+   "Patience, Aspen. Poco a poco. Say it slowly: ‹m›, ‹a›, ‹p›. Listen to the end.",
+   "Patience, Aspen. Poco a poco. Listen to the end."
+  ],
+  [
+   "r_vowel",
+   "a",
+   "Patience, Aspen. Stop and check. Try once more. Stretch the word: ‹c›, ‹a›, ‹p›. The middle sound is a vowel.",
+   "Patience, Aspen. Stop and check. Try once more. Stretch the word: ‹c›, ‹a›, ‹p›."
+  ],
+  [
+   "r_silente",
+   "pine",
+   "Patience, Aspen. Stop and check. Try once more. A magic e at the end makes the vowel say its name. pin or pine?",
+   "Patience, Aspen. Stop and check. Try once more. A magic e at the end makes the vowel say its name."
+  ],
+  [
+   "r_silente",
+   "kite",
+   "Patience, Aspen. Slow and steady. A magic e at the end makes the vowel say its name. kit or kite?",
+   "Patience, Aspen. Slow and steady. A magic e at the end makes the vowel say its name."
+  ],
+  [
+   "r_sw1",
+   "first",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter. The word is \"first\".",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw1",
+   "your",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter. The word is \"your\".",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw1",
+   "day",
+   "Patience, Aspen. Breathe, then look again. Look at the first letter. Then check every letter. The word is \"day\".",
+   "Patience, Aspen. Breathe, then look again. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw1",
+   "find",
+   "Patience, Aspen. Stop and check. Try once more. Look at the first letter. Then check every letter. The word is \"find\".",
+   "Patience, Aspen. Stop and check. Try once more. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw1",
+   "her",
+   "Patience, Aspen. Slow and steady. Look at the first letter. Then check every letter. The word is \"her\".",
+   "Patience, Aspen. Slow and steady. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw2",
+   "means",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter. The word is \"means\".",
+   "Patience, Aspen. Stop and check. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw2",
+   "after",
+   "Patience, Aspen. Stop and check. Try once more. Look at the first letter. Then check every letter. The word is \"after\".",
+   "Patience, Aspen. Stop and check. Try once more. Look at the first letter. Then check every letter."
+  ],
+  [
+   "r_sw2",
+   "did",
+   "Patience, Aspen. Poco a poco. Look at the first letter. Then check every letter. The word is \"did\".",
+   "Patience, Aspen. Poco a poco. Look at the first letter. Then check every letter."
+  ]
+ ]
+}

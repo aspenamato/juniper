@@ -1,0 +1,15 @@
+tpg 1180x820: PASS 35/35  1180x820
+tfit 1180x820: tfit 1180x820: screens 23 FAILS 0
+tpass 1180x820: tpass 1180x820: 88/88 pass
+tpg 390x844: PASS 35/35  390x844
+tfit 390x844: tfit 390x844: screens 23 FAILS 0
+tpass 390x844: tpass 390x844: 88/88 pass
+tpg 820x1180: PASS 35/35  820x1180
+tfit 820x1180: tfit 820x1180: screens 23 FAILS 0
+tpass 820x1180: tpass 820x1180: 88/88 pass
+tlabel 1180x820: ok   tmap  tlabel 1180x820: screens 9 FAILS 0 
+tspin 1180x820: PASS no page errors [] FAILS 0 [] 
+tdress 1180x820: PASS no page errors [] FAILS 0 
+tskate 1180x820: RESULT PASS 0 [] 
+tstale 1180x820: PASS no page errors [] FAILS 0 [] 
+texit 1180x820: dbg [False, '1', ['ic-close:✕', 'bigbtn go ic-act:Ride again', 'bigbtn ic-done:All done'], True] PASS 832 FAILS 0 
