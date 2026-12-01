@@ -1,0 +1,39 @@
+m_count20 ok 5 
+m_compare ok 5 
+m_skip ok 5 
+m_bonds10 ok 5 
+m_add10 ok 5 
+m_sub10 ok 5 
+m_mixed ok 5 
+m_tens ok 5 
+m_clock ok 5 
+m_halves ok 5 
+r_letters ok 5 
+r_vowel ok 5 
+r_family ok 5 
+r_digraph ok 5 
+r_hf ok 5 
+r_sw3 ok 5 
+r_check ok 5 
+r_fix ok 5 
+l_npat ok 5 
+l_seq ok 4 
+l_seats ok 2 
+l_nsud ok 1 
+s_num2 ok 5 
+s_phrases ok 5 
+k_trace ok 4 
+k_fairway ok 1 
+k_baldwin ok 1 
+m_hop ok 5 
+m_gator ok 6 
+r_boxes ok 5 
+WDIAG {"hint":"hint","locked":false,"top":null,"ov":["play.screen on"]}
+EV ["LNaNi0 pointerdown:path.svg@195,539","LNaNi0 pointerup:path.svg@195,539","LNaNi0 click:path.svg@194,538","L0i0k1 pointerdown:SPAN.num sign@258,503","L0i0k1 pointerup:SPAN.num sign@258,503","L0i0k1 click:SPAN.num sign@257,503","L0i0k0 pointerdown:SPAN.num sign@131,503","L0i0k0 pointerup:SPAN.num sign@131,503","L0i0k0 click:SPAN.num sign@131,503","L0i1 pointerdown:SPAN.num@129,619","L0i1 pointerup:DIV.piece ghost@176,512","L0i1 click:DIV.piece ghost@176,512"]
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 73, in <module>
+    drag(f'#stage .piece[data-v="{wv}"]','#stage .bc.miss'); expect_wrong(aid)
+                                                             ~~~~~~~~~~~~^^^^^
+  File "/workspace/juniper-learn/qa.py", line 43, in expect_wrong
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: m_mix

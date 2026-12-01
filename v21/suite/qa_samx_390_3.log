@@ -1,0 +1,58 @@
+m_next ok 5 
+m_compare2 ok 5 
+m_doubles ok 5 
+m_bonds20 ok 5 
+m_add20 ok 5 
+m_sub20 ok 5 
+m_wp ok 5 
+m_tenmore ok 5 
+m_coins ok 5 
+m_groups ok 5 
+r_begin ok 5 
+r_blend ok 5 
+r_rhyme ok 5 
+r_silente ok 5 
+r_sw1 ok 5 
+r_sw4 ok 5 
+r_pick ok 5 
+r_stories ok 6 
+l_grow ok 5 
+l_who3 ok 2 
+l_race ok 5 
+AUDDIAG {"log":["368 manifest ok","1738 ctx new #1 running","1902 ctx running"],"st":"running","now":214854}
+DIAG {"ans":"3","locked":false,"opts":["opt:2","opt:3","opt:4"]}
+{"type":"choice","say":"How many times do they go around the rink?","prompt":"<div class=\"qtext\"><div class=\"sent\"><span class=\"w\" data-say=\"How\">How</span> <span class=\"w\" data-say=\"many\">many</span> <span class=\"w\" data-say=\"times\">times</span> <span class=\"w\" data-say=\"do\">do< null 0
+Aspen at the Ice Rink
+
+Aspen puts on her ice skates.
+
+Valentina skates with Aspen.
+
+Aspen has a red hat.
+
+They go around the rink 3 times.
+
+Landen sits and looks.
+
+Toulouse waits by the door.
+
+Aspen falls one time.
+
+She gets up and finishes.
+
+How many times do they go around the rink?
+2
+3
+4
+STY [{"r":[33.625,556.8125,322.734375,84],"anim":"none","chain":[".opt:1/visible/flex/none",".opts col:1/visible/flex/none",".qside:1/visible/flex/none","stage.stage withpass:1/visible/flex/none",".playmain:1/visible/flex/none","play.screen on:1/visible/flex/none",".:1/visible/block/none",".booted:1/visible/block/none"]}]
+EV ["L0i1k1 pointerdown:SPAN.wd@235,689","L0i1k1 pointerup:SPAN.wd@235,689","L0i1k1 click:SPAN.wd@234,688","L0i1k0 pointerdown:SPAN.wd@195,599","L0i1k0 pointerup:SPAN.wd@195,599","L0i1k0 click:SPAN.wd@194,598","L0i2k0 pointerdown:SPAN.yn yes@235,654","L0i2k0 pointerup:SPAN.yn yes@235,654","L0i2k0 click:SPAN.yn yes@235,653","L0i3 pointerdown:DIV.on@235,687","L0i3 pointerup:DIV.on@235,687","L0i3 click:DIV.on@234,686"]
+TOP opt->pgCele | opt->pgCele | opt->pgCele
+LASTCLICK [('#stage .opt[data-k="1"]', 235, 687)]
+ERRS []
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 144, in <module>
+    st=wait_adv(i)
+  File "/workspace/juniper-learn/qa.py", line 37, in wait_adv
+    pg.screenshot(path=f'shots/FAIL_{TAG}.png'); P('AUDDIAG', J("JSON.stringify({log:JAUD.AUD.log.slice(-12),st:JAUD.ctx&&JAUD.ctx.state,now:Math.round(performance.now())})")); P('DIAG', J("JSON.stringify({ans:JLP.cur().ans,locked:JLP.RUN.locked,opts:[...document.querySelectorAll('#stage .opt')].map(o=>o.className+':'+o.innerText)})")); P(J("JSON.stringify(JLP.cur()).slice(0,300)"), J("JSON.stringify(JLP.RUN.traceScore||null)"), J("JSON.stringify(JLP.RUN.tracePts?JLP.RUN.tracePts().length:0)")); P(J("document.getElementById('stage').innerText.slice(0,300)")); P('STY', J("JSON.stringify([...document.querySelectorAll('#stage .opt')].slice(0,1).map(o=>{const c=getComputedStyle(o),r=o.getBoundingClientRect();let a=[];for(let e=o;e;e=e.parentElement){const k=getComputedStyle(e);a.push(e.id+'.'+e.className+':'+k.opacity+'/'+k.visibility+'/'+k.display+'/'+k.transform)}return {r:[r.x,r.y,r.width,r.height],anim:c.animationName,chain:a}}))")); P('EV', J("JSON.stringify(__ev)")); P('TOP', J("(()=>{const o=document.querySelectorAll('#stage .opt, #stage .diebtn, #stage .bcell');return [...o].slice(0,4).map(e=>{const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.className+'->'+(t&&(t.id||t.className))}).join(' | ')})()")); P('LASTCLICK', LASTXY); print('ERRS', errs); raise Exception('no advance')
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: no advance

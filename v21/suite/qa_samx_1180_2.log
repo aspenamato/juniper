@@ -1,0 +1,63 @@
+m_count20 ok 5 
+m_compare ok 5 
+m_skip ok 5 
+m_bonds10 ok 5 
+m_add10 ok 5 
+m_sub10 ok 5 
+m_mixed ok 5 
+m_tens ok 5 
+m_clock ok 5 
+m_halves ok 5 
+r_letters ok 5 
+r_vowel ok 5 
+r_family ok 5 
+r_digraph ok 5 
+r_hf ok 5 
+r_sw3 ok 5 
+r_check ok 5 
+r_fix ok 5 
+l_npat ok 5 
+l_seq ok 4 
+l_seats ok 2 
+l_nsud ok 1 
+s_num2 ok 5 
+s_phrases ok 5 
+k_trace ok 4 
+k_fairway ok 1 
+k_baldwin ok 1 
+m_hop ok 5 
+m_gator ok 6 
+r_boxes ok 5 
+m_mix ok 6 
+t_cloud ok 6 
+t_sense ok 6 
+t_ice ok 6 
+t_clock ok 5 
+t_pattern ok 5 
+t_golf ok 6 
+t_map ok 5 
+sk_sprint2 ok 8 
+sk_laps2 ok 6 
+AUDDIAG {"log":["422 manifest ok","1747 ctx new #1 running","1912 ctx running"],"st":"running","now":412362}
+DIAG {"ans":11,"locked":false,"opts":["opt:11","opt:10","opt:9"]}
+{"type":"choice","say":"Three judges! The scores are 5, 5 and 1. What is the total score?","prompt":"<div class=\"skscore\"><span class=\"ic \"><svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#222\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">< null 0
+5
+5
+1
+GiGi
+Call the bros
+11
+10
+9
+STY [{"r":[523.890625,486.734375,120,110],"anim":"none","chain":[".opt:1/visible/flex/none",".opts:1/visible/flex/none","stage.stage:1/visible/flex/none",".playmain:1/visible/flex/none","play.screen on:1/visible/flex/none",".:1/visible/block/none",".booted:1/visible/block/none"]}]
+EV ["L0i2k0 pointerdown:SPAN.num@638,542","L0i2k0 pointerup:SPAN.num@638,542","L0i2k0 click:SPAN.num@637,541","L0i3k0 pointerdown:SPAN.num@638,542","L0i3k0 pointerup:SPAN.num@638,542","L0i3k0 click:SPAN.num@637,541","L0i4k1 pointerdown:SPAN.num@760,542","L0i4k1 pointerup:SPAN.num@760,542","L0i4k1 click:SPAN.num@760,541","L0i5 pointerdown:DIV.pg-celebox@638,542","L0i5 pointerup:DIV.pg-celebox@638,542","L0i5 click:DIV.pg-celebox@637,541"]
+TOP opt->pgCeleGo | opt->pg-celebox | opt->pgCele
+LASTCLICK [('#stage .opt[data-k="0"]', 638, 542)]
+ERRS []
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 144, in <module>
+    st=wait_adv(i)
+  File "/workspace/juniper-learn/qa.py", line 37, in wait_adv
+    pg.screenshot(path=f'shots/FAIL_{TAG}.png'); P('AUDDIAG', J("JSON.stringify({log:JAUD.AUD.log.slice(-12),st:JAUD.ctx&&JAUD.ctx.state,now:Math.round(performance.now())})")); P('DIAG', J("JSON.stringify({ans:JLP.cur().ans,locked:JLP.RUN.locked,opts:[...document.querySelectorAll('#stage .opt')].map(o=>o.className+':'+o.innerText)})")); P(J("JSON.stringify(JLP.cur()).slice(0,300)"), J("JSON.stringify(JLP.RUN.traceScore||null)"), J("JSON.stringify(JLP.RUN.tracePts?JLP.RUN.tracePts().length:0)")); P(J("document.getElementById('stage').innerText.slice(0,300)")); P('STY', J("JSON.stringify([...document.querySelectorAll('#stage .opt')].slice(0,1).map(o=>{const c=getComputedStyle(o),r=o.getBoundingClientRect();let a=[];for(let e=o;e;e=e.parentElement){const k=getComputedStyle(e);a.push(e.id+'.'+e.className+':'+k.opacity+'/'+k.visibility+'/'+k.display+'/'+k.transform)}return {r:[r.x,r.y,r.width,r.height],anim:c.animationName,chain:a}}))")); P('EV', J("JSON.stringify(__ev)")); P('TOP', J("(()=>{const o=document.querySelectorAll('#stage .opt, #stage .diebtn, #stage .bcell');return [...o].slice(0,4).map(e=>{const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.className+'->'+(t&&(t.id||t.className))}).join(' | ')})()")); P('LASTCLICK', LASTXY); print('ERRS', errs); raise Exception('no advance')
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: no advance

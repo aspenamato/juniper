@@ -1,0 +1,62 @@
+m_count ok 5 
+m_join ok 5 
+m_numline ok 5 
+m_make10 ok 5 
+m_family ok 5 
+m_add3 ok 5 
+m_missing ok 5 
+m_more ok 5 
+m_addtens ok 5 
+m_shapes ok 5 
+r_case ok 3 
+r_end ok 5 
+r_build ok 5 
+r_wordpic ok 3 
+r_vteam ok 5 
+r_sw2 ok 5 
+r_fill ok 5 
+r_sentence ok 4 
+l_ppat ok 5 
+l_odd ok 5 
+l_who4 ok 2 
+l_psud ok 1 
+s_num1 ok 5 
+s_animals ok 5 
+s_match ok 3 
+k_signs ok 5 
+k_trail ok 1 
+m_flash ok 6 
+m_balance ok 5 
+m_sprint ok 8 
+l_grid ok 5 
+t_blend ok 6 
+t_order ok 4 
+t_wsud ok 1 
+t_bags ok 6 
+t_runway ok 6 
+t_bros ok 6 
+t_sort ok 6 
+sk_sprint1 ok 8 
+sk_laps1 ok 6 
+AUDDIAG {"log":["198 manifest ok","701 ctx new #1 running","888 ctx running"],"st":"running","now":426456}
+DIAG {"ans":4,"locked":false,"opts":["opt:6","opt:5","opt:4"]}
+{"type":"choice","say":"Judge Oscar gives Aspen's spin 2 points and her jump 2 points. What is her score?","prompt":"<div class=\"skscore\"><span class=\"ic \"><svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#222\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-lin null 0
+2
+2
+GiGi
+Call the bros
+6
+5
+4
+STY [{"r":[523.890625,486.734375,120,110],"anim":"none","chain":[".opt:1/visible/flex/none",".opts:1/visible/flex/none","stage.stage:1/visible/flex/none",".playmain:1/visible/flex/none","play.screen on:1/visible/flex/none",".:1/visible/block/none",".booted:1/visible/block/none"]}]
+EV ["L0i2k0 pointerdown:SPAN.num@638,542","L0i2k0 pointerup:SPAN.num@638,542","L0i2k0 click:SPAN.num@637,541","L0i3k0 pointerdown:SPAN.num@638,542","L0i3k0 pointerup:SPAN.num@638,542","L0i3k0 click:SPAN.num@637,541","L0i4k1 pointerdown:SPAN.num@760,542","L0i4k1 pointerup:SPAN.num@760,542","L0i4k1 click:SPAN.num@760,541","L0i5 pointerdown:DIV.on@883,542","L0i5 pointerup:DIV.on@883,542","L0i5 click:DIV.on@883,541"]
+TOP opt->pgCeleGo | opt->pg-celebox | opt->pgCele
+LASTCLICK [('#stage .opt[data-k="2"]', 883, 542)]
+ERRS []
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 144, in <module>
+    st=wait_adv(i)
+  File "/workspace/juniper-learn/qa.py", line 37, in wait_adv
+    pg.screenshot(path=f'shots/FAIL_{TAG}.png'); P('AUDDIAG', J("JSON.stringify({log:JAUD.AUD.log.slice(-12),st:JAUD.ctx&&JAUD.ctx.state,now:Math.round(performance.now())})")); P('DIAG', J("JSON.stringify({ans:JLP.cur().ans,locked:JLP.RUN.locked,opts:[...document.querySelectorAll('#stage .opt')].map(o=>o.className+':'+o.innerText)})")); P(J("JSON.stringify(JLP.cur()).slice(0,300)"), J("JSON.stringify(JLP.RUN.traceScore||null)"), J("JSON.stringify(JLP.RUN.tracePts?JLP.RUN.tracePts().length:0)")); P(J("document.getElementById('stage').innerText.slice(0,300)")); P('STY', J("JSON.stringify([...document.querySelectorAll('#stage .opt')].slice(0,1).map(o=>{const c=getComputedStyle(o),r=o.getBoundingClientRect();let a=[];for(let e=o;e;e=e.parentElement){const k=getComputedStyle(e);a.push(e.id+'.'+e.className+':'+k.opacity+'/'+k.visibility+'/'+k.display+'/'+k.transform)}return {r:[r.x,r.y,r.width,r.height],anim:c.animationName,chain:a}}))")); P('EV', J("JSON.stringify(__ev)")); P('TOP', J("(()=>{const o=document.querySelectorAll('#stage .opt, #stage .diebtn, #stage .bcell');return [...o].slice(0,4).map(e=>{const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.className+'->'+(t&&(t.id||t.className))}).join(' | ')})()")); P('LASTCLICK', LASTXY); print('ERRS', errs); raise Exception('no advance')
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: no advance

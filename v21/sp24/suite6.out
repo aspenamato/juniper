@@ -1,0 +1,19 @@
+texit_1180.log: 1 pass, 1 fail, 0 tb; PASS 840 FAILS 1
+texit_1180b.log: 0 pass, 0 fail, 0 tb; 
+v21/tools/suite6.sh: line 9: warning: command substitution: ignored null byte in input
+texit_390.log: 1 pass, 0 fail, 0 tb; 
+tfit_1180.log: 0 pass, 0 fail, 0 tb; tfit 1180x820: screens 23 FAILS 0
+tfit_390.log: 0 pass, 0 fail, 0 tb; tfit 390x844: screens 23 FAILS 0
+tfit_820.log: 0 pass, 0 fail, 0 tb; tfit 820x1180: screens 23 FAILS 0
+tpass_1180.log: 0 pass, 0 fail, 0 tb; tpass 1180x820: 88/88 pass
+tpass_390.log: 0 pass, 0 fail, 0 tb; tpass 390x844: 88/88 pass
+tpassfit_1180.log: 0 pass, 0 fail, 0 tb; tpassfit 1180x820: views 22 FAILS 0
+tpassfit_390.log: 0 pass, 0 fail, 0 tb; tpassfit 390x844: views 41 FAILS 0
+trw_1180.log: 35 pass, 1 fail, 0 tb; FAILS 0
+trw_390.log: 35 pass, 1 fail, 0 tb; FAILS 0
+tskate_1180.log: 32 pass, 0 fail, 0 tb; RESULT PASS 0 []
+tskate_390.log: 32 pass, 0 fail, 0 tb; RESULT PASS 0 []
+tstale_1180.log: 1108 pass, 1 fail, 0 tb; FAILS 0 []
+tstale_390.log: 1108 pass, 1 fail, 0 tb; FAILS 0 []
+tstk_1180.log: 29 pass, 1 fail, 0 tb; FAILS 0
+tstk_390.log: 29 pass, 1 fail, 0 tb; FAILS 0
