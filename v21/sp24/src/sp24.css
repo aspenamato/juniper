@@ -77,3 +77,14 @@
 .pp24-fl{flex:none;width:clamp(36px,6vmin,54px);cursor:pointer}
 .pp24-fl svg{width:100%;height:auto;display:block}
 .pp24-fl.got svg{filter:drop-shadow(0 0 6px #ffd84a)}
+/* t126u: modern garage + best friends */
+.spc-card{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.82) 34%,#f6f2fd 60%),url(../art/sp24/garage2_sm.webp) center top/cover}
+.spc-b.bf{grid-column:1/-1;order:-1;justify-content:center;background:linear-gradient(135deg,#ffe3f1,#fff);box-shadow:0 4px 12px rgba(255,90,160,.28),inset 0 0 0 2px #ffc2dc}
+.sp-bf{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(40,24,70,.55);backdrop-filter:blur(3px)}
+.sp-bf.on{display:flex}
+.spbf-card{position:relative;width:min(94vw,900px);max-height:92vh;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(40,28,80,.4);display:flex;flex-direction:column;align-items:center;padding-bottom:clamp(10px,2vmin,18px);animation:spBfIn .5s cubic-bezier(.2,1.4,.4,1)}
+.spbf-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.spbf-card b{font:900 clamp(22px,4.6vmin,40px)/1.15 ui-rounded,system-ui;color:#e2407e;margin:clamp(8px,1.6vmin,14px) 0 clamp(4px,1vmin,8px);text-align:center}
+.spbf-go{border:0;border-radius:999px;width:clamp(56px,9vmin,76px);height:clamp(56px,9vmin,76px);display:grid;place-items:center;background:linear-gradient(#9b6cff,#7b2ff7);box-shadow:0 4px 0 #5a1fc0;cursor:pointer}
+.spbf-go svg{width:55%;height:55%;fill:#fff;stroke:#fff}
+@keyframes spBfIn{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}

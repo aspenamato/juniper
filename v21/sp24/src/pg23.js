@@ -240,7 +240,7 @@
   }
   // celebrations wait until the game / question set is over (never mid-question); queued and shown on the next calm screen (home, garden, hubs)
   const PGQ = [];
-  const pgBusy = () => !!document.querySelector('#play.on, #intro.on, #start.on, #cele.on, #reveal.on, #story.on, #meet.on, #chest.on, #bossIntro.on, #bossintro.on, #infoov.on, #spStory.on, #spCorner.on, #pgCele.on, .stkrev, #rideov');
+  const pgBusy = () => !!document.querySelector('#play.on, #intro.on, #start.on, #cele.on, #reveal.on, #story.on, #meet.on, #chest.on, #bossIntro.on, #bossintro.on, #infoov.on, #spStory.on, #spCorner.on, #pgCele.on, .stkrev, .rwcele, .accele, .reveal, #rideov');
   function pgShowCele(kind, line, ch) { PGQ.push([kind, line, ch]); if (PGQ.length > 3) PGQ.splice(0, PGQ.length - 3); setTimeout(pgCeleTick, 50); }
   function pgCeleTick() { if (!PGQ.length || pgBusy()) return; const [kind, line, ch] = PGQ.shift(); pgShowCeleNow(kind, line, ch); }
   setInterval(pgCeleTick, 900);

@@ -8,7 +8,7 @@ man = json.loads(urllib.request.urlopen(U.split('?')[0] + 'vo/manifest.json').re
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     pg = b.new_context(viewport={'width': W, 'height': H}, has_touch=True).new_page(); pg.on('pageerror', lambda e: errs.append(str(e.stack)[:300])); J = pg.evaluate
-    pg.goto(U + '?nosw=1'); J("localStorage.clear(); localStorage.setItem('juniperLearn', JSON.stringify({v:3,stars:50,met:{park:1},sp24:{met:1,seen:1},stk:{got:{c_sam:1}}}))"); pg.reload(); pg.wait_for_timeout(1200)
+    pg.goto(U + '?nosw=1'); J("localStorage.clear(); localStorage.setItem('juniperLearn', JSON.stringify({v:3,stars:50,met:{park:1},sp24:{met:1,seen:1,bfAuto:1,gd:'x'},stk:{got:{c_sam:1}}}))"); pg.reload(); pg.wait_for_timeout(1200)
     pg.click('#playBtn'); pg.wait_for_timeout(900)
     J("window.__said=[]; window.__vsink=s=>window.__said.push(JSON.parse(s))")
     said = lambda: [x for x in J("window.__said.splice(0)") if x]
@@ -36,7 +36,8 @@ with sync_playwright() as p:
     # play each game cleanly
     for gid, st in [('s8_count', 'sm_eight'), ('s8_legs', 'sm_legs'), ('s8_wfind', 'sm_words')]:
         J("JLP.goHome()"); pg.wait_for_timeout(600); J("document.querySelectorAll('.stkrev,.reveal').forEach(e=>e.remove()); document.getElementById('cele').classList.remove('on')")
-        J("document.querySelectorAll('#spCorner.on').forEach(e=>e.classList.remove('on'))"); pg.click('#spHomeB', force=True); pg.wait_for_timeout(500); pg.click(f'#spCorner [data-k="{gid}"]', force=True); pg.wait_for_timeout(900)
+        print('overlays:', J("[...document.querySelectorAll('.on')].map(e=>e.id||e.className).filter(Boolean).slice(0,12)"))
+        J("document.querySelectorAll('#spCorner.on,#pgCele.on,#story.on').forEach(e=>e.classList.remove('on'))"); pg.click('#spHomeB', force=True); pg.wait_for_timeout(500); pg.click(f'#spCorner [data-k="{gid}"]', force=True); pg.wait_for_timeout(900)
         J("JLP.go()"); pg.wait_for_timeout(900); pg.screenshot(path=O + f'x_{W}_{gid}.png')
         if gid == 's8_count':
             pg.click('#spHelp', force=True); pg.wait_for_timeout(1500); pg.screenshot(path=O + f'x_{W}_helper.png')

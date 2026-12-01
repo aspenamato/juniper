@@ -111,3 +111,6 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 - 23:01 Slice B LIVE: 1533746a, learn 20261130222520-e08ce4, coloring 20261130222421-f12f20, verify_sk MATCH. Follow-up: full qa_all via qa_pgc (test hides pre-existing pg23 #pgCele).
 - 23:54 t126u start. Part1: pg23 celebrations queued (PGQ) until no game/overlay is up; startActivity closes an open #pgCele. Backup v23/bak/pg23.js.pre_celeq. Built 20261130235354-582300. Running real qa_all (pgq) + tpg.
 - 00:09 Part1 QC: tpg 35/35 x2; REAL qa_all (no hiding) 390 180/180, 1180 173/180 + rerun of the 7 left after a one-off sk_who2 tap (7/7) = 180/180. Pushing part1.
+- 00:10 Part1 LIVE c623c79e / 20261130235354-582300 (verify MATCH).
+- 00:16 Part2+3 built (garage2 everywhere, Best Friends story/picture/sticker sm_bff, daily greeting, win cheers, bf_pair on Passport, sam_garage coloring redone in modern garage); tsam126 0 fails x3 on devB 8831. Running suite on 8821.
+- 00:43 Parts 2+3 QC ok (sam126_* sheets); suite on 8821: tpass 88/88 x2, tfit x3, tpassfit, tstk, tskate, tstale, texit green; trw regression from part1 (#pgCele popped over chest reward) fixed: pgBusy += .rwcele/.accele/.reveal; trw 1180/390 FAILS 0. Build 20261201003600-9a1ad0. Pushing.

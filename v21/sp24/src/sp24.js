@@ -37,16 +37,16 @@
     if (c === 'juniper') return juniperSvg(ST.outfit, 'wave');
     if (c === 'sam') return CHARS.svg('sam', { pose: pose || 'idle' });
     return CHARS.svg(c, pose ? { pose } : {}); }
-  function spStory(then) {
-    const L = $('story'); if (!L) return; const lines = STORY; let i = 0; S24().seen = 1; save();
+  function spStory(then, opt) { opt = opt || {};
+    const L = $('story'); if (!L) return; const lines = opt.lines || STORY; let i = 0; S24().seen = 1; save();
     L.className = 'story on w-sp24' + (ST.voice !== false ? ' vo23' : '');
-    L.style.backgroundImage = `linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(255,255,255,.45)),url(${SART.base}sp24/garage.webp)`;
+    L.style.backgroundImage = `linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(255,255,255,.45)),url(${SART.base}sp24/garage2.webp)`;
     L.style.backgroundSize = 'cover'; L.style.backgroundPosition = 'center';
-    L.innerHTML = `<div class="st-card"><div class="st-title">The Shy Friend in the Garage</div><div class="st-stage"><div class="st-a alive" id="stA"></div><div class="st-b alive" id="stB"></div></div><div class="st-bub" id="stBub"></div><div class="st-dots">${lines.map((_, k) => `<i data-k="${k}"></i>`).join('')}</div><button class="bigbtn go st-next" id="stNext">${ICON.next}</button></div>`;
-    const cur = { a: 'juniper', b: 'scramble', last: '' };
+    L.innerHTML = `<div class="st-card"><div class="st-title">${opt.title || 'The Shy Friend in the Garage'}</div><div class="st-stage"><div class="st-a alive" id="stA"></div><div class="st-b alive" id="stB"></div></div><div class="st-bub" id="stBub"></div><div class="st-dots">${lines.map((_, k) => `<i data-k="${k}"></i>`).join('')}</div><button class="bigbtn go st-next" id="stNext">${ICON.next}</button></div>`;
+    const B0 = opt.b || 'scramble'; const cur = { a: 'juniper', b: B0, last: '' };
     const put = (el, c, pose) => { el.innerHTML = storyArt(c, pose); el.classList.toggle('jun', c === 'juniper'); el.classList.toggle('sp-sock', c === 'sam'); };
-    put($('stA'), 'juniper'); put($('stB'), 'scramble');
-    const step = () => { if (i >= lines.length) { hush(); L.className = 'story'; L.style.backgroundImage = ''; storyDone(then); return; }
+    put($('stA'), 'juniper'); put($('stB'), B0, opt.bPose);
+    const step = () => { if (i >= lines.length) { hush(); L.className = 'story'; L.style.backgroundImage = ''; if (opt.done) opt.done(then); else storyDone(then); return; }
       const [c, t, pose] = lines[i]; let el = c === cur.a ? $('stA') : c === cur.b ? $('stB') : null;
       if (!el) { const useA = cur.last === 'b'; el = useA ? $('stA') : $('stB'); cur[useA ? 'a' : 'b'] = c; }
       if (c === 'sam' || !el.innerHTML) put(el, c, pose); else if (el.dataset.c !== c) put(el, c, pose); el.dataset.c = c;
@@ -54,7 +54,7 @@
       L.querySelectorAll('.st-dots i').forEach((d, k) => d.classList.toggle('on', k <= i));
       $('stBub').innerHTML = shown(t); $('stBub').className = 'st-bub on ' + (el === $('stA') ? 'l' : 'r'); bounceChr(el); const my = ++i;
       speak(t, { who: el, ch: c, onend: () => { if (i === my && L.classList.contains('on')) setTimeout(() => { if (i === my) step(); }, 700); } }); };
-    $('stA').dataset.c = 'juniper'; $('stB').dataset.c = 'scramble';
+    $('stA').dataset.c = 'juniper'; $('stB').dataset.c = B0;
     $('stNext').onclick = e => { e.stopPropagation(); SND.tick(); step(); }; step(); }
   function storyDone(then) { const s = S24(); const first = !s.met; s.met = 1; save();
     if (first && stkAward('c_sam')) { try { stkReveal(() => { homePeek(); if (then) then(); }); } catch (e) { if (then) then(); } } else { homePeek(); if (then) then(); } }
@@ -84,15 +84,15 @@
   const _wr24 = wrong; wrong = function (...a) { const r = _wr24.apply(this, a); try { if (RUN && RUN.mode !== 'boss' && S24().met) { RUN.sp24m = (RUN.sp24m || 0) + 1; if (RUN.sp24m === 2) { const b = $('spHelp'); if (b) { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); } } } } catch (e) {} return r; };
   // ---------- t116u extras: Sam's Corner (games + story), skill stickers, lost stickers in corners, the Golden Flashlight (hints only), garden cheers ----------
   try { if (!STK_PAGES.some(p => p.id === 'garage')) STK_PAGES.splice(STK_PAGES.findIndex(p => p.id === 'friends'), 0, { id: 'garage', name: "Sam's Garage", short: 'Garage', c1: '#eceaf4', c2: '#c9c3de', ic: 'sm_eight' });
-    const NEWS = { sm_eight: ['garage', 'gold', 'Eight Legs Sam'], sm_legs: ['garage', 'puffy', 'Sock Counter Sam'], sm_words: ['garage', 'holo', 'Word Finder Sam'], sm_found1: ['garage', 'puffy', 'Peekaboo Sam'], sm_found2: ['garage', 'holo', 'Cozy Sam'], sm_snow: ['garage', 'gold', 'Snowy Sam'] };
+    const NEWS = { sm_eight: ['garage', 'gold', 'Eight Legs Sam'], sm_legs: ['garage', 'puffy', 'Sock Counter Sam'], sm_words: ['garage', 'holo', 'Word Finder Sam'], sm_found1: ['garage', 'puffy', 'Peekaboo Sam'], sm_found2: ['garage', 'holo', 'Cozy Sam'], sm_snow: ['garage', 'gold', 'Snowy Sam'], sm_bff: ['garage', 'holo', 'Best Friends'] };
     Object.entries(NEWS).forEach(([k, v]) => { STK_DEF[k] = v; if (!STK_IDS.includes(k)) STK_IDS.push(k); });
     STK_EARN.sm_eight = { t: 'sam', g: 's8_count' }; STK_EARN.sm_legs = { t: 'sam', g: 's8_legs' }; STK_EARN.sm_words = { t: 'sam', g: 's8_wfind' };
-    STK_EARN.sm_found1 = { t: 'samfind' }; STK_EARN.sm_found2 = { t: 'samfind' }; STK_EARN.sm_snow = { t: 'samfind', w: 'skate' }; } catch (e) {}
+    STK_EARN.sm_found1 = { t: 'samfind' }; STK_EARN.sm_found2 = { t: 'samfind' }; STK_EARN.sm_snow = { t: 'samfind', w: 'skate' }; STK_EARN.sm_bff = { t: 'story' }; } catch (e) {}
   const SPI = () => (window.SAM24 && SAM24.spider) || '';
   const GAMES = [['s8_count', 'Count by 8s'], ['s8_legs', 'Leg Math'], ['s8_wfind', 'Word Find']];
   const SKST = { s8_count: 'sm_eight', s8_legs: 'sm_legs', s8_wfind: 'sm_words' };
   const HOWS = { sm_eight: 'Play Count by 8s with Sam with no mistakes to earn this sticker!', sm_legs: "Play Sam's Leg Math with no mistakes to earn this sticker!", sm_words: 'Find every word in the Spider Word Find with no mistakes to earn this sticker!',
-    sm_found1: 'Sam finds lost stickers in quiet corners. Play a game, then look for a sparkle in a corner!', sm_found2: 'Sam finds lost stickers in quiet corners. Play a game, then look for a sparkle in a corner!', sm_snow: 'Sam lost a sticker at the ice rink! Play a skating game, then look for a sparkle in a corner.' };
+    sm_found1: 'Sam finds lost stickers in quiet corners. Play a game, then look for a sparkle in a corner!', sm_found2: 'Sam finds lost stickers in quiet corners. Play a game, then look for a sparkle in a corner!', sm_snow: 'Sam lost a sticker at the ice rink! Play a skating game, then look for a sparkle in a corner.', sm_bff: 'Listen to the Best Friends story with Sam to earn this sticker!' };
   try { const _sh2 = stkHow; stkHow = function (id) { return HOWS[id] || _sh2(id); }; } catch (e) {}
   try { if (window.PG23 && PG23.ACT) Object.assign(PG23.ACT, { s8_count: 'skip', s8_legs: 'add30', s8_wfind: 'sight1' }); } catch (e) {}
   const L24 = { corner: "Welcome to my corner, Aspen! Let's play a game, or hear our story.", found: 'Look, Aspen! I found a lost sticker in the corner!', foundSk: 'Look, Aspen! I found a lost sticker by the ice rink!',
@@ -101,17 +101,17 @@
   function openCorner() { let o = $('spCorner'); const s = S24();
     if (!o) { o = h('div', 'sp-corner'); o.id = 'spCorner'; document.body.appendChild(o); o.addEventListener('click', e => { if (e.target === o) { o.classList.remove('on'); hush(); } }); }
     o.innerHTML = `<div class="spc-card"><button class="spc-x" aria-label="Close">${ICON.home}</button><div class="spc-sam"><img alt="" src="${IMG('wave')}"></div><div class="spc-h">Sam's Corner</div>
-      <div class="spc-btns"><button class="spc-b story" data-k="story"><span><svg viewBox="0 0 100 100">${SPI()}</svg></span><b>Our Story</b></button>${GAMES.map(([id, n]) => `<button class="spc-b${stkHas(SKST[id]) ? ' got' : ''}" data-k="${id}"><span><svg viewBox="0 0 100 100">${SPI()}</svg></span><b>${n}</b>${stkHas(SKST[id]) ? '<i>★</i>' : ''}</button>`).join('')}</div>
+      <div class="spc-btns"><button class="spc-b story" data-k="story"><span><svg viewBox="0 0 100 100">${SPI()}</svg></span><b>Our Story</b></button><button class="spc-b bf${stkHas('sm_bff') ? ' got' : ''}" data-k="bf"><span><svg viewBox="0 0 100 100"><path d="M50 84 C20 62 10 46 10 32 a20 20 0 0 1 40 -6 a20 20 0 0 1 40 6 c0 14 -10 30 -40 52z" fill="#ff6fae" stroke="#fff" stroke-width="5"/></svg></span><b>Best Friends</b></button>${GAMES.map(([id, n]) => `<button class="spc-b${stkHas(SKST[id]) ? ' got' : ''}" data-k="${id}"><span><svg viewBox="0 0 100 100">${SPI()}</svg></span><b>${n}</b>${stkHas(SKST[id]) ? '<i>★</i>' : ''}</button>`).join('')}</div>
       <div class="spc-flash${s.flash ? ' got' : ''}"><svg viewBox="0 0 60 40"><path d="M4 14 H34 L44 6 V34 L34 26 H4 Z" fill="${s.flash ? '#ffc21a' : '#c9c3de'}" stroke="#6a5a9a" stroke-width="3" stroke-linejoin="round"/><path d="M46 12 L58 6 M46 20 H60 M46 28 L58 34" stroke="${s.flash ? '#ffc21a' : '#c9c3de'}" stroke-width="3" stroke-linecap="round"/></svg><b>Golden Flashlight</b></div></div>`;
     o.classList.add('on'); SND.pop();
     o.querySelector('.spc-x').onclick = () => { SND.tap(); hush(); o.classList.remove('on'); };
     o.querySelector('.spc-flash').onclick = () => { SND.tap(); speak(s.flash ? L24.flash : L24.flashNeed, { ch: 'sam', who: o.querySelector('.spc-sam') }); };
-    o.querySelectorAll('.spc-b').forEach(b => b.onclick = () => { SND.tap(); hush(); o.classList.remove('on'); const k = b.dataset.k; if (k === 'story') spStory(); else startActivity(k, 'free'); });
+    o.querySelectorAll('.spc-b').forEach(b => b.onclick = () => { SND.tap(); hush(); o.classList.remove('on'); const k = b.dataset.k; if (k === 'story') spStory(); else if (k === 'bf') spFriends(); else startActivity(k, 'free'); });
     speak(L24.corner, { ch: 'sam', who: o.querySelector('.spc-sam') }); }
   // skill stickers: a clean run of each Sam game; all three earn the Golden Flashlight
   const _fi24 = finish; finish = function (...a) { let id = null, clean = false; try { if (RUN && RUN.mode !== 'boss') { id = RUN.id; clean = !RUN.miss; } } catch (e) {}
     const r = _fi24.apply(this, a);
-    try { const s = S24(); if (id) { s.plays = (s.plays || 0) + 1; s.day = today(); if (/^sk_/.test(id)) s.skday = today(); save(); }
+    try { const s = S24(); if (id) { s.plays = (s.plays || 0) + 1; s.winPend = 1; s.day = today(); if (/^sk_/.test(id)) s.skday = today(); save(); }
       if (id && SKST[id] && clean) { stkAward(SKST[id]); if (!s.flash && Object.values(SKST).every(stkHas)) { s.flash = 1; s.flashNew = 1; save(); } } } catch (e) {}
     return r; };
   // lost stickers: once a day, after a game, Sam leaves a sparkle in a corner (home, or the skating hub)
@@ -137,10 +137,42 @@
       b.onclick = e => { e.stopPropagation(); SND.tap(); const s = S24(); speak(L24.garden[(s.gc = (s.gc || 0) + 1) % 2], { ch: 'sam', who: b }); save(); try { sparkAt(e.clientX, e.clientY, 8); } catch (x) {} }; F.appendChild(b); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   const linesX = add => { add(L24.corner, 'sam'); add(L24.found, 'sam'); add(L24.foundSk, 'sam'); add(L24.flash, 'sam'); add(L24.flashUse, 'sam'); add(L24.flashNeed, 'sam'); L24.garden.forEach(t => add(t, 'sam')); Object.values(HOWS).forEach(t => add(t));
     try { const Z = window.SAM24; if (Z) { Z.seqs().forEach(([q, b]) => add(Z.say8(q, b), 'sam')); const hs = [...Z.HS, ...Z.legsQs().map(q => q.h)]; Z.legsQs().forEach(q => add(q.say, 'sam'));
-      hs.forEach(t => { add(t, 'marcus'); add('Patience, Aspen. ' + t, 'marcus'); Z.HINTS.forEach(p => add(`Patience, Aspen. ${p} ${t}`, 'marcus')); }); Z.WORDS.forEach(w => add(w)); } add("Sam's Garage!"); Object.values(LPP).forEach(t => add(t, t === LPP.lock ? 'juniper' : 'sam')); add('You did it, Aspen! You earned 3 stars.'); } catch (e) {} };
+      hs.forEach(t => { add(t, 'marcus'); add('Patience, Aspen. ' + t, 'marcus'); Z.HINTS.forEach(p => add(`Patience, Aspen. ${p} ${t}`, 'marcus')); }); Z.WORDS.forEach(w => add(w)); } add("Sam's Garage!"); Object.values(LPP).forEach(t => add(t, t === LPP.lock ? 'juniper' : 'sam')); BF.forEach(([c, t]) => add(t, c)); GREET.forEach(t => add(t, 'sam')); WINL.forEach(t => add(t, 'sam')); add(BFT.pic, 'sam'); add('You did it, Aspen! You earned 3 stars.'); } catch (e) {} };
   // ---------- voice lines ----------
   const lines24 = add => { linesX(add); STORY.forEach(([c, t]) => add(t, c)); FACTS.forEach(t => add(t, 'sam')); add(HOW24); Object.values(CLUE).forEach(L => L.forEach(t => add(t, 'sam'))); };
   { const _x = typeof extraVoLines === 'function' ? extraVoLines : function () {}; extraVoLines = function (add, gen) { _x(add, gen); lines24(add); }; }
+  // ---------- t126u: Sam and Aspen are best friends ----------
+  const BF = [
+    ['sam', 'Aspen! Guess what? You are my best friend!', 'wave'],
+    ['juniper', 'Sam waves hello to you every single day.'],
+    ['sam', "Let's do our secret high-eight! Hold up your hand, Aspen!", 'cheer'],
+    ['sam', 'One, two, three, four, five, six, seven, eight! High-eight!', 'cheer'],
+    ['juniper', 'Best friends are kind to each other, and to every little creature.'],
+    ['sam', 'When you play, I cheer for you. Best friends forever, Aspen!', 'wave']];
+  const GREET = ['Good morning, Aspen! My eight legs are waving hello!', 'Hi, best friend! I saved a cozy spot for you.', 'Hello, Aspen! I missed you! Ready to play?', 'Hi, Aspen! Your buddy is here! Let\'s have a happy day!', 'Yay, you are back, Aspen! High-eight!'];
+  const WINL = ['Great job, Aspen! Best friends cheer for each other!', 'You did it, Aspen! I am so proud of my best friend!', 'Wow, Aspen! My eight legs are dancing for you!'];
+  const BFT = { title: 'Best Friends', pic: 'Best friends forever!' };
+  function spFriends(then) { const s = S24(); s.bfAuto = 1; save();
+    spStory(then, { lines: BF, title: BFT.title, b: 'sam', bPose: 'wave', done: th => {
+      let o = $('spBF'); if (!o) { o = h('div', 'sp-bf'); o.id = 'spBF'; document.body.appendChild(o); }
+      o.innerHTML = `<div class="spbf-card"><img alt="" src="${SART.base}sp24/bf.webp"><b>${shown(BFT.pic)}</b><button class="spbf-go" aria-label="Done">${ICON.home}</button></div>`; o.classList.add('on'); SND.pop();
+      speak(BFT.pic, { ch: 'sam', who: o.querySelector('img') });
+      o.querySelector('.spbf-go').onclick = () => { SND.tap(); hush(); o.classList.remove('on'); const s2 = S24(); const first = !s2.bf; s2.bf = 1; save();
+        if (first && stkAward('sm_bff')) { try { stkReveal(() => { homePeek(); if (th) th(); }); } catch (e) { if (th) th(); } } else { homePeek(); if (th) th(); } }; } }); }
+  // when Sam talks on home he waits his turn: never over another voice line, a game or an overlay
+  const SPK = { on: 0, t: 0, n: 0 };
+  { const _spk = speak; speak = function (t, o) { o = o || {}; const my = ++SPK.n; SPK.on = 1; SPK.t = Date.now(); const oe = o.onend; return _spk.call(this, t, Object.assign({}, o, { onend: (...x) => { if (my === SPK.n) SPK.on = 0; if (oe) oe(...x); } })); }; }
+  const quiet = () => !SPK.on || Date.now() - SPK.t > 9000;
+  const calmHome = () => !!document.querySelector('#home.on') && !document.querySelector('#play.on, #intro.on, #cele.on, #reveal.on, #story.on, #infoov.on, #pgCele.on, #spCorner.on, #spBF.on, .stkrev, #meet.on, #chest.on, #bossIntro.on, #rideov');
+  let idleT = 0;
+  function homeIdle() { clearInterval(idleT); let n = 0, calm = 0; idleT = setInterval(() => { n++; if (n > 40) { clearInterval(idleT); return; }
+      if (!calmHome() || !quiet()) { calm = 0; return; } if (++calm < 3) return; clearInterval(idleT);
+      try { const s = S24(); if (!s.met) return; const sb = $('spHomeB'); const say = t => { try { bounceChr(sb); } catch (e) {} speak(t, { ch: 'sam', who: sb }); };
+        if ((s.plays || 0) >= 1 && !s.bf && !s.bfAuto) { spFriends(); return; }
+        if (s.winPend) { s.winPend = 0; s.wc = (s.wc || 0) + 1; save(); if (s.wc % 2 === 1) { say(WINL[Math.floor(s.wc / 2) % WINL.length]); return; } }
+        if (s.gd !== today()) { s.gd = today(); s.gn = (s.gn || 0) + 1; save(); say(GREET[s.gn % GREET.length]); } } catch (e) {} }, 700); }
+  { const _gh126 = goHome; goHome = function (...a) { const r = _gh126.apply(this, a); try { homeIdle(); } catch (e) {} return r; }; }
+  { const _sh126 = show; show = function (id, ...rest) { const r = _sh126.call(this, id, ...rest); if (id === 'home') try { homeIdle(); } catch (e) {} return r; }; }
   // ---------- Slice B: Sam coloring pages (Coloring Park, tag "Sam") ----------
   const SAMSC = [['sam_garage', 'Sam the Spider at Home', () => !!S24().met], ['sam_snow', 'Sam the Spider on Ice', () => !!S24().met && !!(ST.met && ST.met.skate)]];
   try { SAMSC.forEach(([id, nm]) => { SCENE_NAME[id] = nm; }); const _se24 = scenesEarned; scenesEarned = function (...a) { const out = _se24.apply(this, a); try { SAMSC.forEach(([id, , ok]) => { if (ok() && !out.includes(id)) out.push(id); }); } catch (e) {} return out; }; } catch (e) {}
@@ -152,7 +184,7 @@
     const _ph24 = ppPageHtml; ppPageHtml = function (p, num) { if (!p || p.t !== 'home') return _ph24.call(this, p, num); const s = S24(), met = !!s.met;
       const st = GAMES.map(([id, n]) => `<button class="pp24-g${stkHas(SKST[id]) ? ' got' : ''}" data-g="${id}"${met ? '' : ' disabled'}><img alt="" src="${SART.base}stickers/${SKST[id]}.webp"><b>${n}</b></button>`).join('');
       return `<div class="pp-pg pp24${met ? '' : ' lock'}" data-k="home:garage"><div class="pp-hd"><b>Our Garage</b><small>Home · Sam's cozy corner</small></div>
-        <div class="pp24-ph"><img alt="" src="${SART.base}sp24/garage_sm.webp"><button class="pp24-sam" id="pp24Sam" aria-label="Sam"><img alt="" src="${SART.base}chars/sam_${met ? 'wave' : 'idle'}.webp"></button>${met ? `<span class="pp24-stamp">HOME</span>` : '<span class="pp24-lk">?</span>'}</div>
+        <div class="pp24-ph"><img alt="" src="${SART.base}sp24/garage2_sm.webp"><button class="pp24-sam" id="pp24Sam" aria-label="Sam"><img alt="" src="${met && s.bf ? SART.base + 'sp24/bf_pair.webp' : SART.base + 'chars/sam_' + (met ? 'wave' : 'idle') + '.webp'}"></button>${met ? `<span class="pp24-stamp">HOME</span>` : '<span class="pp24-lk">?</span>'}</div>
         <div class="pp24-gs">${st}</div>
         <div class="pp24-row"><button class="pp24-b" data-a="story"${met ? '' : ' disabled'}>Our Story</button><button class="pp24-b c" data-a="color"${met ? '' : ' disabled'}>Color Sam</button><span class="pp24-fl${s.flash ? ' got' : ''}" title="Golden Flashlight"><svg viewBox="0 0 60 40"><path d="M4 14 H34 L44 6 V34 L34 26 H4 Z" fill="${s.flash ? '#ffc21a' : '#c9c3de'}" stroke="#6a5a9a" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
         <div class="pp-foot"><span>${num}</span></div></div>`; };
@@ -163,6 +195,6 @@
       const fl = pg.querySelector('.pp24-fl'); if (fl) fl.onclick = () => { SND.tap(); speak(S24().flash ? L24.flash : L24.flashNeed, { ch: 'sam', who: sb }); }; } } catch (e) {} return r; };
     const _ps24 = ppSay; ppSay = function (...a) { try { const P = ppBuild(); const i = PPV.pg + (ppSingle() ? 0 : 1); const p = P[i] || P[PPV.pg]; if ((p && p.t === 'home') || (P[PPV.pg] && P[PPV.pg].t === 'home')) { if (S24().met) speak(LPP.hi, { ch: 'sam', who: $('pp24Sam') }); else speak(LPP.lock, { ch: 'juniper' }); return; } } catch (e) {} return _ps24.apply(this, a); };
   } catch (e) {}
-  window.SP24 = { state: S24, story: spStory, peek, homePeek, STORY, FACTS, CLUE };
+  window.SP24 = { state: S24, story: spStory, friends: spFriends, homeIdle, BF, GREET, WINL, peek, homePeek, STORY, FACTS, CLUE };
   try { if ($('home') && $('home').classList.contains('on')) homePeek(); } catch (e) {}
 })();
