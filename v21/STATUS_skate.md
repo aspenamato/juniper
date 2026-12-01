@@ -114,3 +114,4 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 - 00:10 Part1 LIVE c623c79e / 20261130235354-582300 (verify MATCH).
 - 00:16 Part2+3 built (garage2 everywhere, Best Friends story/picture/sticker sm_bff, daily greeting, win cheers, bf_pair on Passport, sam_garage coloring redone in modern garage); tsam126 0 fails x3 on devB 8831. Running suite on 8821.
 - 00:43 Parts 2+3 QC ok (sam126_* sheets); suite on 8821: tpass 88/88 x2, tfit x3, tpassfit, tstk, tskate, tstale, texit green; trw regression from part1 (#pgCele popped over chest reward) fixed: pgBusy += .rwcele/.accele/.reveal; trw 1180/390 FAILS 0. Build 20261201003600-9a1ad0. Pushing.
+- 00:45 Parts 2+3 LIVE 605206f9 / learn 20261201003600-9a1ad0, verify MATCH.
