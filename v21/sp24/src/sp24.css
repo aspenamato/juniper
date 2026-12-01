@@ -1,0 +1,27 @@
+/* v24 Sam the house spider */
+.homefoxwrap{position:relative}
+.sp-home{position:absolute;right:2%;bottom:2%;z-index:6;flex-direction:row-reverse;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.sp-home button{pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-hb{width:clamp(58px,9vmin,96px);transform-origin:50% 100%;animation:spPeek 3.8s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(70,50,110,.25))}
+.sp-hb img{width:100%;display:block}
+.sp-home:not(.met) .sp-hb::after{content:"";position:absolute;right:-2px;top:6px;width:14px;height:14px;border-radius:50%;background:#ff7ab6;box-shadow:0 0 0 3px #fff,0 0 12px #ff7ab6;animation:spDot 1.2s ease-in-out infinite}
+.sp-hb{position:relative}
+.sp-book{display:none;width:34px;height:34px;border-radius:50%!important;background:#fff!important;box-shadow:0 3px 8px rgba(70,50,110,.25);margin-bottom:8px}
+.sp-home.met .sp-book{display:grid;place-items:center}.sp-book svg{width:22px;height:22px}
+@keyframes spPeek{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes spDot{50%{transform:scale(1.3)}}
+.tb.sp-help{display:grid;place-items:center;padding:2px;overflow:visible}
+.tb.sp-help img{width:92%;height:92%;object-fit:contain;object-position:50% 70%}
+.tb.sp-help.wig{animation:spWig .5s ease-in-out 3}
+@keyframes spWig{25%{transform:rotate(-12deg) scale(1.08)}75%{transform:rotate(12deg) scale(1.08)}}
+.sp-peek{position:absolute;left:-4px;bottom:calc(8px + env(safe-area-inset-bottom));width:clamp(84px,15vmin,150px);z-index:40;pointer-events:none;transform:translateX(-120%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.sp-peek.on{transform:translateX(0)}
+.sp-peek img{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(70,50,110,.28))}
+.sp-beam{position:absolute;left:30%;bottom:62%;width:clamp(120px,30vmin,280px);height:clamp(60px,12vmin,110px);transform-origin:0 100%;transform:rotate(-38deg);background:radial-gradient(ellipse at 0% 100%,rgba(255,246,190,.85),rgba(255,246,190,0) 72%);opacity:0;transition:opacity .4s .3s}
+.sp-peek.on .sp-beam{opacity:.9}
+#stage.sp-lit{animation:spLit 1.6s ease-in-out 2}
+@keyframes spLit{50%{box-shadow:inset 0 0 0 4px rgba(255,226,120,.75),0 0 28px rgba(255,226,120,.6);border-radius:24px}}
+.story.w-sp24 .st-sock .chr,.story.w-sp24 .sp-sock .chr{transform-origin:50% 100%}
+.story.w-sp24 .sp-sock{display:flex;align-items:flex-end;justify-content:center}
+.story.w-sp24 .sp-sock svg{transform:scale(1.12);transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.sp-hb,.tb.sp-help.wig,#stage.sp-lit{animation:none}}
