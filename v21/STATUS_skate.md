@@ -98,3 +98,8 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 - Rebased onto b3feb9b3 (live 20261130190120-3d841f); sk21 synced with shared qc23/travel after QC-fix worker went live.
 - QC: v21/sp24/tools/qc_sp24.py at 1180/390/820: bad [] errs [] all; sheets v21/sp24/qc/sam_character_sheet.jpg, sam_story_{1180,390,820}.jpg, sam_home.jpg, sam_home_helper.jpg. Home peek moved off the phone tiles (was over Play Shelves).
 - Suite: v21/tools/suite5.sh (suite4 with tpass instead of ttj) -> v21/suite_sam/ running.
+- 20:05 LIVE 72113228 / 20261130193649-6038ef. Reruns green: tstk 390, trw(pgCele dismissed) 1180/390, tpass 88/88 x2, tskate x2, t16h x2, broqa_390, texit_390 833. trw on raw harness fails on LIVE b3feb9b3 too (#pgCele covers #hChest) - pre-existing.
+
+### 11-30 20:06 t116u SAM EXTRAS start (after v1 live 72113228). Slice A = sp24c.js activities (8s, legs math, word-find), relic, lost stickers, garden cheer, 2nd sticker c_sam8 skill-based, trw pgCele fix. Slice B = Passport 'Our Garage' page, coloring pages.
+- 21:36 resumed Slice A: sp24c.js (s8_count/s8_legs/s8_wfind), corner, sm_* stickers, flashlight, finds, garden cheer built; fixed shadowed finish() (story fn renamed storyDone). Running tsam.
+- 21:45 Slice A built 20261130214419-1033cd; tsam 1180/390/820 all pass (tabs scroll by design). v16/trw.py now dismisses #pgCele (backup trw.py.pre_pgcele). Running suite5 + qa_all.

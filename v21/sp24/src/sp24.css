@@ -25,3 +25,33 @@
 .story.w-sp24 .sp-sock{display:flex;align-items:flex-end;justify-content:center}
 .story.w-sp24 .sp-sock svg{transform:scale(1.12);transform-origin:50% 100%}
 @media (prefers-reduced-motion:reduce){.sp-hb,.tb.sp-help.wig,#stage.sp-lit{animation:none}}
+/* t116u extras: Sam's games, corner, lost-sticker sparkle, golden flashlight */
+.sam24row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.4vmin,14px);margin-bottom:clamp(4px,1vmin,10px);flex-wrap:wrap}
+.sam24i{width:clamp(92px,22vmin,180px);height:auto;filter:drop-shadow(0 4px 6px rgba(70,50,110,.22))}
+.sam24plus{font-weight:900;font-size:clamp(30px,7vmin,60px);line-height:1;color:#7a5cc4;align-self:center}
+.sam24who{font-weight:900;font-size:clamp(26px,6vmin,48px);color:#3a2a6a;background:#fff3c4;border-radius:18px;padding:.3em .6em;align-self:center}
+.sam24socks{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:clamp(4px,1.2vmin,12px);margin:4px 0}
+.sam24s{width:clamp(34px,7vmin,64px);height:auto}.sam24s.off{opacity:.28;filter:grayscale(1)}
+.sp-corner{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(40,28,80,.38)}
+.sp-corner.on{display:grid}
+.spc-card{position:relative;width:min(92vw,640px);background:linear-gradient(180deg,#fff,#f1ecfb);border-radius:28px;padding:clamp(14px,3vmin,28px);box-shadow:0 18px 50px rgba(40,28,80,.35);text-align:center}
+.spc-x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 8px rgba(70,50,110,.25)}
+.spc-x svg{width:24px;height:24px}
+.spc-sam img{width:clamp(96px,22vmin,170px)}
+.spc-h{font-weight:900;font-size:clamp(26px,5.2vmin,40px);line-height:1.1;color:#4a3590;margin:4px 0 12px}
+.spc-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.6vmin,14px)}
+.spc-b{position:relative;display:flex;align-items:center;gap:10px;border:0;border-radius:20px;padding:10px 14px;background:#fff;box-shadow:0 4px 10px rgba(70,50,110,.18);font-weight:800;font-size:clamp(18px,3.4vmin,26px);line-height:1.15;color:#3a2a6a;text-align:left;min-height:72px}
+.spc-b span svg{width:clamp(36px,7vmin,52px);height:auto;display:block}
+.spc-b.story{background:#ffe8f4}.spc-b.got{background:#fff6d6}
+.spc-b i{position:absolute;right:10px;top:6px;color:#ffb300;font-style:normal;font-size:22px}
+.spc-flash{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;font-size:clamp(16px,3vmin,22px);border-radius:999px;background:#f4f1fa;color:#8a80a8;font-weight:800;cursor:pointer}
+.spc-flash svg{width:46px}.spc-flash.got{background:#fff3c4;color:#8a5a00;box-shadow:0 0 18px rgba(255,194,26,.6)}
+.sp-find{position:absolute;right:max(6px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));}
+.homefoxwrap .sp-find{left:2%;right:auto;bottom:2%}
+.sp-find{z-index:7;width:clamp(56px,9vmin,86px);border:0;background:none;padding:0;animation:spPeek 3s ease-in-out infinite}
+.sp-find img{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(70,50,110,.25))}
+.sp-find i{position:absolute;left:-6px;top:-6px;width:26px;height:26px;background:radial-gradient(circle,#fff 0 22%,#ffe066 30%,rgba(255,224,102,0) 70%);animation:spDot 1s ease-in-out infinite}
+.sp-find.go{transform:scale(1.2);transition:transform .3s}
+.tb.sp-help.gold{box-shadow:0 0 0 3px #ffc21a,0 0 14px rgba(255,194,26,.75)}
+#skhub .sp-find{top:calc(70px + env(safe-area-inset-top));bottom:auto;right:12px}
+.sam24i.who{width:clamp(80px,18vmin,150px)}

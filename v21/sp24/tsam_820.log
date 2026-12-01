@@ -1,0 +1,32 @@
+PASS 900x3 generated items valid, one correct answer, hints never contain the answer []
+PASS garden skill mapping for Sam games
+PASS tapping Sam opens Sam's Corner
+PASS corner card fits the screen [True, True, True, True]
+PASS corner line recorded []
+PASS clean s8_count earns sm_eight
+PASS s8_count: every spoken line is recorded []
+PASS clean s8_legs earns sm_legs
+PASS s8_legs: every spoken line is recorded []
+PASS clean s8_wfind earns sm_words
+PASS s8_wfind: every spoken line is recorded []
+PASS all three garage stickers earn the Golden Flashlight
+PASS helper button glows gold with the flashlight
+PASS flashlight brings a Marcus hint [['Count the Pictures. One mark at a time. Finish what is in front of you.', 'juniper'], ['How many? Tap each one to count.', 'juniper'], ['A puffy sticker! Strawberry Gelato!', 'juniper'], ['Golden Flashlight! Here is a clue.', 'sam'], ['Patience, Aspen. Breathe, then look again. Tap each picture one time. Say a number for each tap.', 'marcus']]
+PASS flashlight never says the answer (4)
+PASS no option is lit by the flashlight
+PASS a sparkle shows in a home corner after a game
+PASS sparkle is on screen and tappable [True, True, True]
+PASS sparkle does not cover home tiles []
+PASS tapping the sparkle gives a lost sticker
+PASS find lines recorded []
+PASS only one corner find a day
+PASS snowy lost sticker sparkle in the skating hub
+PASS Sam wears his winter look in the skate world
+PASS snowy sticker found
+PASS Sam cheers in the Rainbow Garden
+PASS garden cheer voiced and recorded [['Welcome to your Rainbow Garden, Aspen! Every flower is a skill you are growing.', 'juniper', False, 'pgS', ''], ['So many flowers! You are brave and kind, and so smart!', 'sam', False, 'pgS', '']]
+PASS garage sticker page tab ['?Tribeca2/8', '?Golf1/8', '?Riding0/8', '?Skating0/8', '?Travel0/8', '?Arcade0/8', '?Treasure0/8', '?Rinks0/21', 'Garage5/6', '?Friends1/17', 'My Page']
+PASS sticker tabs fit (0 off screen)
+PASS progress kept
+errs ["TypeError: Cannot set properties of null (setting 'className')\n    at nextReveal (http://127.0.0.1:8821/learn/?nosw=1:5034:15)\n    at revealAwards (http://127.0.0.1:8821/learn/?nosw=1:5029:108)\n    at http://127.0.0.1:8821/learn/?nosw=1:5977:52", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:5040:99)", "TypeError: Cannot read properties of null (reading 'classList')\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8821/learn/?nosw=1:6325:204)"]
+FAILS 0 []

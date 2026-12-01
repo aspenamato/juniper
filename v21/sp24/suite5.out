@@ -1,0 +1,32 @@
+broqa_1180.log: 18 pass, 1 fail, 0 tb; FAILS 0
+broqa_390.log: 18 pass, 1 fail, 0 tb; FAILS 0
+t15_1180.log: 409 pass, 1 fail, 0 tb; FAILS 0
+t15_390.log: 409 pass, 1 fail, 0 tb; FAILS 0
+t16h_1180.log: 727 pass, 0 fail, 0 tb; PASS m_mix sunkey tap2: right answer not marked ('')
+t16h_390.log: 1290 pass, 0 fail, 0 tb; PASS sk_who3 skypass tap2: did not answer/advance
+tacad_1180.log: 67 pass, 1 fail, 0 tb; FAILS 0
+tacad_390.log: 67 pass, 1 fail, 0 tb; FAILS 0
+tarc_1180.log: 52 pass, 1 fail, 0 tb; FAILS 0
+tarc_390.log: 52 pass, 1 fail, 0 tb; FAILS 0
+tdress_1180.log: 51 pass, 1 fail, 0 tb; FAILS 0
+tdress_390.log: 51 pass, 1 fail, 0 tb; FAILS 0
+texit_1180.log: 1 pass, 0 fail, 0 tb; PASS 833 FAILS 0
+texit_390.log: 1 pass, 0 fail, 0 tb; PASS 833 FAILS 0
+tfit_1180.log: 0 pass, 0 fail, 0 tb; tfit 1180x820: screens 23 FAILS 0
+tfit_390.log: 0 pass, 0 fail, 0 tb; tfit 390x844: screens 23 FAILS 0
+tlabel_1180.log: 0 pass, 0 fail, 0 tb; tlabel 1180x820: screens 9 FAILS 0
+tlabel_390.log: 0 pass, 0 fail, 0 tb; tlabel 390x844: screens 9 FAILS 0
+tpass_1180.log: 0 pass, 0 fail, 0 tb; tpass 1180x820: 88/88 pass
+tpass_390.log: 0 pass, 0 fail, 0 tb; tpass 390x844: 88/88 pass
+trw2_1180.log: 35 pass, 1 fail, 0 tb; FAILS 0
+trw2_390.log: 35 pass, 1 fail, 0 tb; FAILS 0
+trw_1180.log: 6 pass, 3 fail, 1 tb; 
+trw_390.log: 6 pass, 3 fail, 1 tb; 
+tskate_1180.log: 32 pass, 0 fail, 0 tb; RESULT PASS 0 []
+tskate_390.log: 32 pass, 0 fail, 0 tb; RESULT PASS 0 []
+tspin_1180.log: 27 pass, 1 fail, 0 tb; FAILS 0 []
+tspin_390.log: 27 pass, 1 fail, 0 tb; FAILS 0 []
+tstale_1180.log: 1108 pass, 1 fail, 0 tb; FAILS 0 []
+tstale_390.log: 1108 pass, 1 fail, 0 tb; FAILS 0 []
+tstk_1180.log: 29 pass, 1 fail, 0 tb; FAILS 0
+tstk_390.log: 29 pass, 1 fail, 0 tb; FAILS 0
