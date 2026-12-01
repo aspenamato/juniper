@@ -103,3 +103,6 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 ### 11-30 20:06 t116u SAM EXTRAS start (after v1 live 72113228). Slice A = sp24c.js activities (8s, legs math, word-find), relic, lost stickers, garden cheer, 2nd sticker c_sam8 skill-based, trw pgCele fix. Slice B = Passport 'Our Garage' page, coloring pages.
 - 21:36 resumed Slice A: sp24c.js (s8_count/s8_legs/s8_wfind), corner, sm_* stickers, flashlight, finds, garden cheer built; fixed shadowed finish() (story fn renamed storyDone). Running tsam.
 - 21:45 Slice A built 20261130214419-1033cd; tsam 1180/390/820 all pass (tabs scroll by design). v16/trw.py now dismisses #pgCele (backup trw.py.pre_pgcele). Running suite5 + qa_all.
+- 22:07 Slice A pushed 6457fa59 (suite5 1180 + tpass 390 green, 390 tail still running); verifying live
+- 22:12 Slice A LIVE: 6457fa59, version 20261130214419-1033cd, verify_sk MATCH (index, vo manifest, sm_eight).
+- Slice B plan: pp21 wrap ppBuild -> push {t:'home',w:'home',key:'home:garage'} as LAST page (keeps spreads/tabs; tpass expects 38 -> update to 39); wrap ppPageHtml for t==='home' (garage.webp + Sam + 3 game buttons), wrap ppSay for Sam line. Coloring: juniper-coloring/src art*.js add(id,en,es,svg) vector scenes; SCENES map in src/v4.js.
