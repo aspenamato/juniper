@@ -1,0 +1,4 @@
+1180: 173/180 ok
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: sk_who2
+390: 180/180 ok

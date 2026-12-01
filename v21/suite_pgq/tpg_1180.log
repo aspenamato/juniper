@@ -1,0 +1,37 @@
+ok  pre_pg23 backup key is created
+ok  backup holds the original stars and plays
+ok  stars were not rewritten on migrate
+ok  plays were not rewritten
+ok  ST.pg is merge-only and seeded
+ok  PG23 and JLP are present
+ok  no progress boot errors: 
+ok  home has the Rainbow Garden tile
+ok  Travel Day tile stays off the home screen
+ok  Rainbow Garden tile is visible on screen
+ok  passport stays a main choice; garden is not forced first if passport exists
+ok  tile subtitle is kid-friendly (Grow your rainbow garden!)
+ok  tile subtitle has no grade or weakness language
+ok  Rainbow Garden screen opens
+ok  garden shows skill flowers (41)
+ok  garden text has no grade labels or weakness words
+ok  garden offers a next adventure
+ok  Aspen on Marengo and the unicorn are in the garden
+ok  friends row is on the garden
+ok  garden labels fit: []
+ok  event log grows after a correct answer (0->1)
+ok  add-within-20 skill gained evidence {'c': 10, 'n': 1, 'ok': 1, 'miss': 0, 'hint': 0, 'ms': 410, 'last': 1796100863797, 'box': 1}
+ok  recording an answer does not rewrite an older play count
+ok  grown-up gate opens
+ok  gate asks a math question (29 + 16 = ?)
+ok  wrong answer keeps the gate closed
+ok  correct answer opens the parent dashboard
+ok  dashboard uses parent skill words
+ok  dashboard offers the Juniper Key
+ok  dashboard allows worksheet entry
+ok  worksheet score is stored
+ok  merge never lowers stars
+ok  merge keeps the higher play counts and unions new ones
+ok  merge keeps incoming skill evidence
+ok  Juniper Challenge starts (Juniper Challenge)
+errors []
+PASS 35/35  1180x820
