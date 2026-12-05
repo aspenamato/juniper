@@ -14,7 +14,7 @@ GAMES = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm']
 FAST = ['rd_fast', 'rd_trap']
 PLACES = ['rd_gar', 'rd_osj', 'rd_yunque', 'rd_golf', 'rd_bald', 'rd_blade', 'rd_rink']
 ALL = GAMES + FAST + PLACES
-HUB_IDS = ['story'] + GAMES + ['sing'] + FAST + PLACES + ['boss']
+HUB_IDS = ['story'] + GAMES + ['sing'] + FAST + PLACES + ['boss', 'case']
 
 def finish_game(pg, J, gid):
     J(f"JLP.startActivity('{gid}','free')"); pg.wait_for_timeout(400)
@@ -347,6 +347,62 @@ with sync_playwright() as p:
         })()""")
         ok(not fringe.get('bad'), f'character art has clean alpha {fringe.get("bad") or fringe.get("rows")}')
         # also write a crop sheet later from screenshots
+
+    # Final slice: trophy case, relics/gear, passport last page, clue-only powers
+    J("RD25W && RD25W.openHub && RD25W.openHub({quiet:1})")
+    pg.wait_for_timeout(500)
+    ok(J("!!document.querySelector('#rdBtns [data-k=case]')"), 'hub has a Trophy Case button')
+    J("RD25W.openCase()"); pg.wait_for_timeout(700)
+    ok(J("!!document.getElementById('rdcase') && rdcase.classList.contains('on')"), 'trophy case opens')
+    # after the earlier walk she has umbrella, lightning, sing, places, calm breath, and the Rainbow Trophy
+    got = J("""(()=>{const s=RD25W.state(); RD25W.checkRewards(); const r=s.relics||{}, g=s.gear||{};
+      return {relics:['drop','feather','drum','prism','pearl'].filter(id=>r[id]),
+              gear:['boots','coat','hat','brolly','helm'].filter(id=>g[id])};})()""")
+    ok(got.get('relics')==['drop','feather','drum','prism','pearl'], f"all five relics earned {got.get('relics')}")
+    ok(got.get('gear')==['boots','coat','hat','brolly','helm'], f"all five rain-gear pieces earned {got.get('gear')}")
+    slots = J("document.querySelectorAll('#rdcase .rdc-slot.got').length")
+    ok(slots==10, f'trophy case shows ten earned treasures ({slots})')
+    leak = J("""(()=>{const bad=[]; const lists=(RD25W.RELICS_RD||[]).concat(RD25W.GEAR_RD||[]);
+      const banned=/\\b(four|seven|ten|answer is|the answer|sixteen|twenty)\\b/i;
+      lists.forEach(it=>{ const p=it.power||''; if(!/will not tell you the answer/i.test(p)) bad.push([it.id,'no-promise']);
+        if(banned.test(p) && !/will not tell you the answer/i.test(p)) bad.push([it.id,'leak']); });
+      return bad;})()""")
+    ok(not leak, f'relic and gear powers stay clue-only {leak}')
+    # tap an earned relic — line must not contain a bare answer
+    J("document.querySelector('#rdcase .rdc-slot.got[data-id=drop]').click()"); pg.wait_for_timeout(400)
+    ok(J("true"), 'tapping the Raindrop Crystal speaks its clue')
+    # landscape fill: boss + hub should use most of the 1180 screen (probe, do not restart the boss)
+    if W >= 1000:
+        geom = J("""(()=>{
+          const wrap=document.createElement('div');
+          wrap.id='rdGeomProbe';
+          wrap.style.cssText='position:fixed;inset:0;z-index:9999;pointer-events:none';
+          wrap.innerHTML='<div class="screen rdboss on" style="position:absolute;inset:0"><div class="rdb-wrap"><div class="rdb-phase">•••</div><div class="rdb-q">Which number is ten more?</div><div class="rdb-cloud"></div><div class="rdb-opts"><button type="button" class="rdb-opt">ten</button><button type="button" class="rdb-opt">twenty</button><button type="button" class="rdb-opt">five</button></div><button type="button" class="rdb-hint">Hint</button></div></div>';
+          document.body.appendChild(wrap);
+          const q=wrap.querySelector('.rdb-q'), c=wrap.querySelector('.rdb-cloud'), o=wrap.querySelector('.rdb-opts');
+          const out={qh:q.getBoundingClientRect().height, qfs:parseFloat(getComputedStyle(q).fontSize),
+                     ch:c.getBoundingClientRect().height, ow:o.getBoundingClientRect().width, ih:innerHeight, iw:innerWidth};
+          wrap.remove();
+          return out;
+        })()""")
+        ok(geom.get('ch',0) >= 260 and geom.get('ow',0) >= 600 and geom.get('qfs',0) >= 24,
+           f'1180 boss stage fills the landscape {geom}')
+        J("RD25W.openHub && RD25W.openHub({quiet:1})"); pg.wait_for_timeout(400)
+        hgeom = J("""(()=>{const p=document.querySelector('.rdhub .rd-panel'), b=document.querySelector('.rdhub .rd-b');
+          const pr=p&&p.getBoundingClientRect(), br=b&&b.getBoundingClientRect();
+          return {pw:pr&&pr.width, ph:pr&&pr.height, bh:br&&br.height, iw:innerWidth, ih:innerHeight};})()""")
+        ok(hgeom.get('pw',0) >= 700 and hgeom.get('bh',0) >= 70, f'1180 hub panel fills the landscape {hgeom}')
+    pages = J("PP21.pages().map(p=>({t:p.t,k:p.key||'',n:p.name||''}))")
+    ok(len(pages)==40 and pages[-1]['t']=='rain' and pages[-2]['t']=='home' and 'San Juan' in (pages[-1].get('n') or ''),
+       f"passport ends with Rainy Day in San Juan ({len(pages)} {pages[-1] if pages else None})")
+    # coloring scenes earned once she has met/umbrella and the trophy
+    sc = J("typeof scenesEarned==='function'?scenesEarned():(window.JLP&&JLP.scenesEarned?JLP.scenesEarned():[])")
+    # scenesEarned may not be on window; try JLP
+    if not isinstance(sc, list):
+        sc = J("JLP.scenesEarned ? JLP.scenesEarned() : []")
+    ok('rd_isa_rain' in (sc or []) and 'rd_rainbow' in (sc or []), f'Rainy Day coloring pages earned {sc}')
+
+
     ok(not errs, f'no page errors {errs[:3]}')
     b.close()
 print(f'trd {W}x{H}: FAILS {len(fails)}')

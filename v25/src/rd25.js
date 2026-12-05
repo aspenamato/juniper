@@ -7,7 +7,7 @@
   const SZ25 = {"grumble_idle":[520,442],"grumble_listen":[505,442],"grumble_cheer":[459,442],"isa_idle":[316,520],"isa_wave":[363,520],"isa_cheer":[392,520],"flor_idle":[419,520],"flor_wave":[419,520],"flor_cheer":[410,520],"juniper_rain":[330,520],"aspen_rain":[262,520]};
   try { Object.assign(SART.SZ, SZ25); } catch (e) {}
   try { const _has = CHARS.has; CHARS.has = n => n === 'isa' || n === 'flor' || n === 'grumble' || _has(n); } catch (e) {}
-  const S25 = () => { const d = { met: 0, seen: 0, plays: {}, umbrella: 0, lightning: 0, trapper: 0, sung: 0, sungWin: 0, places: {}, boss: 0, trophy: 0 }; ST.rd25 = Object.assign(d, ST.rd25 && typeof ST.rd25 === 'object' && !Array.isArray(ST.rd25) ? ST.rd25 : {}); if (!ST.rd25.plays || typeof ST.rd25.plays !== 'object') ST.rd25.plays = {}; return ST.rd25; };
+  const S25 = () => { const d = { met: 0, seen: 0, plays: {}, umbrella: 0, lightning: 0, trapper: 0, sung: 0, sungWin: 0, places: {}, boss: 0, trophy: 0, calm: 0, relics: {}, gear: {} }; ST.rd25 = Object.assign(d, ST.rd25 && typeof ST.rd25 === 'object' && !Array.isArray(ST.rd25) ? ST.rd25 : {}); if (!ST.rd25.plays || typeof ST.rd25.plays !== 'object') ST.rd25.plays = {}; if (!ST.rd25.relics || typeof ST.rd25.relics !== 'object' || Array.isArray(ST.rd25.relics)) ST.rd25.relics = {}; if (!ST.rd25.gear || typeof ST.rd25.gear !== 'object' || Array.isArray(ST.rd25.gear)) ST.rd25.gear = {}; return ST.rd25; };
   const GAMES = [
     ['rd_words', 'Rain Words', 'isa'],
     ['rd_lluvia', '«Lluvia»', 'coqui'],
@@ -116,7 +116,13 @@
     singDone: 'You sang with me, Aspen! You earned the Sing-Along sticker!',
     lock: 'The Magic Umbrella comes first, Aspen! Finish all six Rainy Day starter games, then we can visit Grumble.',
     trophy: 'You did it, Aspen! You earned the Rainbow Trophy! Grumble is our friend now.',
-    tileWin: 'A rainbow over San Juan!'
+    tileWin: 'A rainbow over San Juan!',
+    caseHi: 'Welcome to your Rainy Day trophy case, Aspen! Tap a treasure to hear its secret. It will only share a clue, never the answer.',
+    caseNew: 'New treasures landed in your trophy case, Aspen!',
+    caseLock: 'This treasure is still waiting, Aspen!',
+    passHi: 'Welcome to our Rainy Day in San Juan, Aspen!',
+    passLock: 'Open Rainy Day, and this passport page unlocks!',
+    color: "Let's color a rainy day in Puerto Rico!"
   };
   const SONG_COUNT = 'Two, four, six, eight, ten, five, ten, fifteen, ten, twenty, thirty, sing along, Aspen!';
   const SONG_PHONICS = 'A, E, I, O, U, the vowels sing with you, sing along, Aspen!';
@@ -157,7 +163,7 @@
   function playLines(title, bg, lines, then) {
     hushFx();
     try { const H = $('rdhub'); if (H) H.classList.remove('on'); } catch (e) {}
-    try { const B = $('rdboss'); if (B) B.classList.remove('on'); } catch (e) {}
+    try { const B = $('rdboss'); if (B) B.classList.remove('on'); } catch (e) {} try { const C = $('rdcase'); if (C) C.classList.remove('on'); } catch (e) {}
     const L = $('story'); if (!L) return; let i = 0; const gen = ++storyGen;
     L.className = 'story on w-rd25' + (ST.voice !== false ? ' vo23' : '');
     L.style.backgroundImage = `linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%,rgba(20,40,70,.28)),url(${SART.base}${bg})`;
@@ -220,6 +226,7 @@
       const first = !s.sung;
       s.sung = 1; save();
       try { stkAward('rd_sing'); } catch (e) {}
+      try { checkRewards(); } catch (e) {}
       openHub({ quiet: true });
       if (first) {
         try { setTimeout(() => { try { stkReveal(); } catch (e) {} speak(L25.singDone, { ch: 'flor' }); }, 700); } catch (e) {}
@@ -230,7 +237,7 @@
   }
   function openHub(opts) {
     storyGen++; try { const L = $('story'); if (L) { L.className = 'story'; L.style.backgroundImage = ''; } hush(); } catch (e) {}
-    hushFx(); S25(); hubScreen(); setStars(); show('rdhub');
+    hushFx(); try { const h=document.getElementById('fxHost'); if(h) h.innerHTML=''; } catch(e) {} try { document.body.classList.add('rd-hubbing'); document.body.classList.remove('rd-casing','rd-bossing'); } catch(e) {} S25(); try { checkRewards(); } catch (e) {} hubScreen(); setStars(); show('rdhub');
     $('rdHero').style.backgroundImage = `url(${SART.base}rd25/pr_home.webp)`;
     const s = S25(), n = doneCount();
     $('rdSub').textContent = n >= GAMES.length ? 'You earned the Magic Umbrella!' : n ? `${n} of ${GAMES.length} games done. Keep going!` : 'A rainy Saturday in San Juan. Pick a game, or hear our story.';
@@ -253,7 +260,9 @@
       }).join('') +
       `</div>` +
       `<div class="rd-sec">Grumble the Cloud</div>` +
-      `<button class="rd-b boss${gotTrophy ? ' got' : ''}${lockedBoss ? ' locked' : ''}" data-k="boss"><img alt="" src="${SART.base}chars/grumble_${gotTrophy ? 'cheer' : 'idle'}.webp"><b>${gotTrophy ? "Grumble's Rainbow" : (lockedBoss ? 'Grumble (locked)' : 'Visit Grumble')}</b>${gotTrophy ? '<i>★</i>' : ''}</button>`;
+      `<button class="rd-b boss${gotTrophy ? ' got' : ''}${lockedBoss ? ' locked' : ''}" data-k="boss"><img alt="" src="${SART.base}chars/grumble_${gotTrophy ? 'cheer' : 'idle'}.webp"><b>${gotTrophy ? "Grumble's Rainbow" : (lockedBoss ? 'Grumble (locked)' : 'Visit Grumble')}</b>${gotTrophy ? '<i>★</i>' : ''}</button>` +
+      `<div class="rd-sec">Rewards</div>` +
+      `<button class="rd-b" data-k="case"><img alt="" src="${SART.base}rd25/rd_prism.webp"><b>Trophy Case</b></button>`;
     const stk = (id, key, on, off) => {
       const got = (key === 'umb' ? s.umbrella : s[key]) || stkHas(id);
       return `<div class="rd-umb${got ? ' got' : ''}" data-s="${key}"><img alt="" src="${SART.base}stickers/${id}.webp"><b>${got ? on : off}</b></div>`;
@@ -271,6 +280,7 @@
       if (k === 'story') rdStory();
       else if (k === 'sing') openSing();
       else if (k === 'boss') { if (bossUnlocked()) openBoss(); else speak(L25.lock, { ch: 'isa' }); }
+      else if (k === 'case') { openCase(); }
       else {
         const pl = PLACES.find(p => p.act === k);
         if (pl) openPlace(pl);
@@ -316,6 +326,8 @@
           s.sungWin = 1; save();
           try { setTimeout(() => { try { speak(SONG_WIN, { ch: 'flor' }); } catch (e) {} }, 900); } catch (e) {}
         }
+        try { checkRewards(); } catch (e) {}
+        try { settleFlags(); } catch (e) {}
       }
     } catch (e) {}
     return r;
@@ -327,8 +339,8 @@
     return r;
   };
   const _gb25 = goBack;
-  goBack = function (...a) { if ($('rdboss') && $('rdboss').classList.contains('on')) { closeBoss(); openHub(); return; } if (backTo === 'rdhub') { openHub(); return; } return _gb25.apply(this, a); };
-  const _gh25 = goHome; goHome = function (...a) { try { closeBoss(); } catch (e) {} const r = _gh25.apply(this, a); try { tile(); } catch (e) {} return r; };
+  goBack = function (...a) { if ($('rdcase') && $('rdcase').classList.contains('on')) { closeCase(); openHub(); return; } if ($('rdboss') && $('rdboss').classList.contains('on')) { closeBoss(); openHub(); return; } if (backTo === 'rdhub') { openHub(); return; } return _gb25.apply(this, a); };
+  const _gh25 = goHome; goHome = function (...a) { try { closeBoss(); } catch (e) {} try { closeCase(); } catch (e) {} const r = _gh25.apply(this, a); try { tile(); } catch (e) {} return r; };
   const _sh25 = show; show = function (id, ...rest) { const r = _sh25.call(this, id, ...rest); if (id === 'home') try { tile(); } catch (e) {} return r; };
 
 
@@ -459,6 +471,7 @@
   function finishBreath() {
     const ov = $('rdBreath');
     if (ov) ov.classList.remove('on');
+    try { const s = S25(); if (!s.calm) { s.calm = 1; save(); } } catch (e) {}
     ['rdBossQ','rdBossOpts','rdBossHint'].forEach(id => { const n=$(id); if(n) n.style.visibility=''; });
     showBossQ();
   }
@@ -503,6 +516,7 @@
   function winBoss() {
     bossLive = false; bossBusy = false;
     const s = S25(); s.boss = 1; s.trophy = 1; save();
+    try { checkRewards(); } catch (e) {}
     const first = typeof stkAward === 'function' && stkAward('rd_trophy');
     closeBoss();
     playLines("Grumble's Rainbow", 'rd25/rainbow.webp', BOSS_END, () => {
@@ -525,6 +539,14 @@
     add(L25.lock, 'isa');
     add(L25.trophy, 'juniper');
     add(L25.tileWin, 'isa');
+    add(L25.caseHi, 'isa');
+    add(L25.caseNew, 'isa');
+    add(L25.caseLock, 'isa');
+    add(L25.passHi, 'isa');
+    add(L25.passLock, 'juniper');
+    add(L25.color, 'isa');
+    RELICS_RD.forEach(r => { add(r.how, 'isa'); add(r.power, 'isa'); });
+    GEAR_RD.forEach(r => { add(r.how, 'isa'); add(r.power, 'juniper'); });
     SING_LINES.forEach(([c, t]) => add(t, c));
     add(HOWU); add(HOWL, 'isa'); add(HOWT, 'marcus'); add(HOWS, 'flor'); add(HOWB, 'juniper');
     add('Rainy Day!');
@@ -548,6 +570,196 @@
   };
   { const _x = typeof extraVoLines === 'function' ? extraVoLines : function () {}; extraVoLines = function (add, gen) { _x(add, gen); lines25(add); }; }
 
-  window.RD25W = { state: S25, story: rdStory, openHub, openSing, tile, GAMES, FAST, PLACES, STORY, L25, SING_LINES, openPlace, openBoss, bossUnlocked, BOSS_PHASES, BOSS_INTRO, BOSS_END };
+  
+  const RELICS_RD = [
+    { id: 'drop', name: 'Raindrop Crystal', how: 'Finish the six Rainy Day games to earn the Magic Umbrella, and the Raindrop Crystal will appear.', power: 'The Raindrop Crystal shimmers toward watery words, but it will not tell you the answer.' },
+    { id: 'feather', name: 'Lightning Feather', how: 'Learn Isa\'s Lightning Math tricks to earn this feather.', power: 'The Lightning Feather reminds you that times ten likes a zero on the end, but it will not tell you the answer.' },
+    { id: 'drum', name: 'Thunder Drum', how: 'Take a calm breath with Flor during Grumble\'s storm to earn the Thunder Drum.', power: 'The Thunder Drum says a slow breath comes first, but it will not tell you the answer.' },
+    { id: 'prism', name: 'Rainbow Prism', how: 'Help Grumble feel less lonely to earn the Rainbow Prism.', power: 'The Rainbow Prism glows when kindness and patience are near, but it will not tell you the answer.' },
+    { id: 'pearl', name: 'Cloud Pearl', how: 'Sing along with Flor to earn the Cloud Pearl.', power: 'The Cloud Pearl asks you to listen for the song in the question, but it will not tell you the answer.' }
+  ];
+  const GEAR_RD = [
+    { id: 'boots', name: 'Sparkle Rain Boots', how: 'Visit three places around Puerto Rico to earn the Sparkle Rain Boots.', power: 'The Sparkle Rain Boots love puddle counting, but they will not tell you the answer.' },
+    { id: 'coat', name: 'Glow Raincoat', how: 'Visit every place around Puerto Rico to earn the Glow Raincoat.', power: 'The Glow Raincoat keeps you cozy on a rainy adventure, but it will not tell you the answer.' },
+    { id: 'hat', name: 'Rain Hat', how: 'Sing along with Flor to earn the rain hat.', power: 'The rain hat listens for a little song in the question, but it will not tell you the answer.' },
+    { id: 'brolly', name: 'Golf Umbrella', how: 'Play the Dorado Beach golf game to earn the golf umbrella.', power: 'The golf umbrella likes careful counting on a scorecard, but it will not tell you the answer.' },
+    { id: 'helm', name: 'Rain Helmet', how: 'Go skating or roller blading in the rain to earn the rain helmet.', power: 'The rain helmet says look ahead and stay safe, but it will not tell you the answer.' }
+  ];
+  function placeGot(pl) {
+    const s = S25();
+    return !!(s.plays[pl.act] || (s.places && s.places[pl.id]));
+  }
+  function nPlaces() { return PLACES.filter(placeGot).length; }
+  function earnedRelic(id) {
+    const s = S25();
+    if (id === 'drop') return !!(s.umbrella || stkHas('rd_umbrella'));
+    if (id === 'feather') return !!(s.lightning || stkHas('rd_lightning'));
+    if (id === 'drum') return !!(s.calm || s.trophy || s.boss || stkHas('rd_trophy'));
+    if (id === 'prism') return !!(s.trophy || s.boss || stkHas('rd_trophy'));
+    if (id === 'pearl') return !!(s.sung || stkHas('rd_sing'));
+    return false;
+  }
+  function earnedGear(id) {
+    const s = S25();
+    if (id === 'boots') return nPlaces() >= 3;
+    if (id === 'coat') return nPlaces() >= PLACES.length;
+    if (id === 'hat') return !!(s.sung || stkHas('rd_sing'));
+    if (id === 'brolly') return placeGot(PLACES.find(p => p.id === 'golf') || { act: 'rd_golf', id: 'golf' });
+    if (id === 'helm') return PLACES.filter(p => p.id === 'blade' || p.id === 'rink').some(placeGot);
+    return false;
+  }
+  function settleFlags() {
+    const s = S25();
+    let ch = false;
+    const all = GAMES.every(([g]) => s.plays && s.plays[g]);
+    if (!s.umbrella && (all || (typeof stkHas === 'function' && stkHas('rd_umbrella')))) { s.umbrella = 1; ch = true; }
+    if (!s.lightning && ((s.plays && s.plays.rd_fast) || (typeof stkHas === 'function' && stkHas('rd_lightning')))) { s.lightning = 1; ch = true; }
+    if (!s.trapper && ((s.plays && s.plays.rd_trap) || (typeof stkHas === 'function' && stkHas('rd_trapper')))) { s.trapper = 1; ch = true; }
+    if (!s.sung && (typeof stkHas === 'function' && stkHas('rd_sing'))) { s.sung = 1; ch = true; }
+    if (!s.trophy && (typeof stkHas === 'function' && stkHas('rd_trophy'))) { s.trophy = 1; ch = true; }
+    if (!s.boss && s.trophy) { s.boss = 1; ch = true; }
+    if (ch) save();
+    return s;
+  }
+  function checkRewards() {
+    const s = settleFlags();
+    if (!s.relics || typeof s.relics !== 'object') s.relics = {};
+    if (!s.gear || typeof s.gear !== 'object') s.gear = {};
+    let n = 0;
+    RELICS_RD.forEach(r => { if (!s.relics[r.id] && earnedRelic(r.id)) { s.relics[r.id] = 1; n++; } });
+    GEAR_RD.forEach(r => { if (!s.gear[r.id] && earnedGear(r.id)) { s.gear[r.id] = 1; n++; } });
+    if (n) save();
+    try { if (typeof syncRewards === 'function') syncRewards(); } catch (e) {}
+    return n;
+  }
+  function closeCase() {
+    try { const el = $('rdcase'); if (el) el.classList.remove('on'); } catch (e) {}
+    try { document.body.classList.remove('rd-casing'); } catch (e) {}
+  }
+  function caseScreen() {
+    let H = $('rdcase'); if (H) return H;
+    H = h('div', 'screen rdcase'); H.id = 'rdcase';
+    H.innerHTML = `<div class="topbar"><button class="tb" id="rdCaseHome" aria-label="Back">${ICON.home}</button><div class="hdr">Trophy Case</div><div class="starcount" id="rdCaseStars"></div></div>
+      <div class="rdc-wrap">
+        <div class="rdc-h">Rainy Day Treasures</div>
+        <p class="rdc-sub" id="rdCaseSub">Tap a treasure. It only shares a clue, never the answer.</p>
+        <div class="rdc-sec">Relics</div>
+        <div class="rdc-grid" id="rdCaseRelics"></div>
+        <div class="rdc-sec">Rain Gear</div>
+        <div class="rdc-grid" id="rdCaseGear"></div>
+        <button type="button" class="rdc-color" id="rdCaseColor">Color a Rainy Day</button>
+      </div>`;
+    document.body.appendChild(H);
+    $('rdCaseHome').onclick = () => { SND.tap(); closeCase(); openHub(); };
+    $('rdCaseColor').onclick = () => { SND.tap(); speak(L25.color, { ch: 'isa' }); colorRd(); };
+    return H;
+  }
+  function slotHtml(item, kind, got) {
+    const src = SART.base + 'rd25/rd_' + item.id + '.webp';
+    return `<button type="button" class="rdc-slot${got ? ' got' : ''}" data-kind="${kind}" data-id="${item.id}" aria-label="${got ? item.name : 'Locked treasure'}">
+      <img alt="" src="${src}">
+      <b>${got ? item.name : '?'}</b>
+    </button>`;
+  }
+  function openCase() {
+    storyGen++; try { const L = $('story'); if (L) { L.className = 'story'; L.style.backgroundImage = ''; } hush(); } catch (e) {}
+    try { const B = $('rdboss'); if (B) B.classList.remove('on'); } catch (e) {}
+    try { const H = $('rdhub'); if (H) H.classList.remove('on'); } catch (e) {}
+    const fresh = checkRewards();
+    const s = S25();
+    caseScreen(); setStars();
+    try { backTo = 'rdhub'; } catch (e) {}
+    try { show('rdcase'); } catch (e) { $('rdcase').classList.add('on'); }
+    try { document.body.classList.add('rd-casing'); document.body.classList.remove('rd-hubbing','rd-bossing'); const h=document.getElementById('fxHost'); if(h) h.innerHTML=''; } catch (e) {}
+    $('rdCaseRelics').innerHTML = RELICS_RD.map(r => slotHtml(r, 'relic', !!(s.relics && s.relics[r.id]))).join('');
+    $('rdCaseGear').innerHTML = GEAR_RD.map(r => slotHtml(r, 'gear', !!(s.gear && s.gear[r.id]))).join('');
+    const onSlot = btn => {
+      const kind = btn.dataset.kind, id = btn.dataset.id;
+      const list = kind === 'gear' ? GEAR_RD : RELICS_RD;
+      const it = list.find(x => x.id === id);
+      if (!it) return;
+      const got = kind === 'gear' ? !!(s.gear && s.gear[id]) : !!(s.relics && s.relics[id]);
+      SND.tap();
+      if (!got) speak(it.how || L25.caseLock, { ch: 'isa' });
+      else speak(it.power, { ch: kind === 'gear' ? 'juniper' : 'isa' });
+    };
+    document.querySelectorAll('#rdcase .rdc-slot').forEach(btn => { btn.onclick = () => onSlot(btn); });
+    try { speak(fresh ? L25.caseNew : L25.caseHi, { ch: 'isa' }); } catch (e) {}
+  }
+  const colorRd = () => { try { syncRewards(); } catch (e) {} setTimeout(() => { location.href = '../?book=rain'; }, 1400); };
+  const RDSC = [
+    ['rd_isa_rain', 'Isa and Aspen in the Rain', () => !!(S25().met || S25().umbrella || stkHas('rd_umbrella'))],
+    ['rd_rainbow', "Grumble's Rainbow", () => !!(S25().trophy || S25().boss || stkHas('rd_trophy'))]
+  ];
+  try {
+    RDSC.forEach(([id, nm]) => { SCENE_NAME[id] = nm; });
+    const _se25 = scenesEarned;
+    scenesEarned = function (...a) {
+      const out = _se25.apply(this, a);
+      try { RDSC.forEach(([id, , ok]) => { if (ok() && !out.includes(id)) out.push(id); }); } catch (e) {}
+      return out;
+    };
+  } catch (e) {}
+  const LPP25 = { hi: L25.passHi, lock: L25.passLock, color: L25.color };
+  try {
+    const _pb25 = ppBuild;
+    ppBuild = function (...a) {
+      const out = _pb25.apply(this, a);
+      if (!out.some(p => p.t === 'rain')) out.push({ t: 'rain', w: 'rain', key: 'rain:sju', i: out.length, name: 'Rainy Day in San Juan' });
+      return out;
+    };
+    const _ph25 = ppPageHtml;
+    ppPageHtml = function (p, num) {
+      if (!p || p.t !== 'rain') return _ph25.call(this, p, num);
+      const s = S25();
+      const open = !!(s.met || s.umbrella || stkHas('rd_umbrella'));
+      const gotTrophy = !!(s.trophy || stkHas('rd_trophy'));
+      const stks = [['rd_umbrella', 'Umbrella'], ['rd_lightning', 'Lightning'], ['rd_trapper', 'Traps'], ['rd_sing', 'Sing'], ['rd_trophy', 'Trophy']];
+      const st = stks.map(([id, n]) => `<button class="pp25-g${stkHas(id) ? ' got' : ''}" data-s="${id}"${open ? '' : ' disabled'}><img alt="" src="${SART.base}stickers/${id}.webp"><b>${n}</b></button>`).join('');
+      const hero = SART.base + (gotTrophy ? 'rd25/rainbow.webp' : 'rd25/pr_home.webp');
+      const who = SART.base + 'chars/' + (gotTrophy ? 'grumble_cheer.webp' : 'isa_wave.webp');
+      return `<div class="pp-pg pp25${open ? '' : ' lock'}" data-k="rain:sju"><div class="pp-hd"><b>Rainy Day in San Juan</b><small>Puerto Rico · a rainy Saturday</small></div>
+        <div class="pp25-ph"><img alt="" src="${hero}"><button class="pp25-who" id="pp25Who" aria-label="Isa"><img alt="" src="${who}"></button>${open ? '<span class="pp25-stamp">SAN JUAN</span>' : '<span class="pp25-lk">?</span>'}</div>
+        <div class="pp25-gs">${st}</div>
+        <div class="pp25-row"><button class="pp25-b" data-a="hub"${open ? '' : ' disabled'}>Rainy Day</button><button class="pp25-b" data-a="case"${open ? '' : ' disabled'}>Trophy Case</button><button class="pp25-b c" data-a="color"${open ? '' : ' disabled'}>Color</button></div>
+        <div class="pp-foot"><span>${num}</span></div></div>`;
+    };
+    const _rp25 = renderPP;
+    renderPP = function (...a) {
+      const r = _rp25.apply(this, a);
+      try {
+        const pg = document.querySelector('#ppBook .pp25');
+        if (pg) {
+          const open = !!(S25().met || S25().umbrella || stkHas('rd_umbrella'));
+          const sb = $('pp25Who');
+          if (sb) sb.onclick = () => { SND.pop(); try { bounceChr(sb); } catch (e) {} if (!open) { speak(LPP25.lock, { ch: 'juniper' }); return; } speak(LPP25.hi, { ch: 'isa', who: sb }); };
+          pg.querySelectorAll('.pp25-b').forEach(b => b.onclick = () => {
+            SND.tap(); hush();
+            if (!open) { speak(LPP25.lock, { ch: 'juniper' }); return; }
+            if (b.dataset.a === 'hub') openHub();
+            else if (b.dataset.a === 'case') openCase();
+            else { speak(LPP25.color, { ch: 'isa', who: sb }); colorRd(); }
+          });
+        }
+      } catch (e) {}
+      return r;
+    };
+    const _ps25 = ppSay;
+    ppSay = function (...a) {
+      try {
+        const P = ppBuild();
+        const i = PPV.pg + (ppSingle() ? 0 : 1);
+        const p = P[i] || P[PPV.pg];
+        if ((p && p.t === 'rain') || (P[PPV.pg] && P[PPV.pg].t === 'rain')) {
+          if (S25().met || S25().umbrella || stkHas('rd_umbrella')) speak(LPP25.hi, { ch: 'isa', who: $('pp25Who') });
+          else speak(LPP25.lock, { ch: 'juniper' });
+          return;
+        }
+      } catch (e) {}
+      return _ps25.apply(this, a);
+    };
+  } catch (e) {}
+
+window.RD25W = { state: S25, story: rdStory, openHub, openSing, openCase, tile, GAMES, FAST, PLACES, STORY, L25, SING_LINES, openPlace, openBoss, bossUnlocked, BOSS_PHASES, BOSS_INTRO, BOSS_END, RELICS_RD, GEAR_RD, checkRewards, colorRd };
   try { if ($('home') && $('home').classList.contains('on')) tile(); } catch (e) {}
 })();
