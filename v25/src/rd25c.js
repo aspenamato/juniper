@@ -478,9 +478,11 @@ RD25.bladeQ = () => {
     'A puddle is a block. A good path stays out of the block and finds another way. The helmet stays on.', {kind:'code'});
 };
 
-// Deferred to a later PR slice (recast with Isa / Coquí / Sam; do not register, or Rainbow Garden / Play Shelves can open dropped guides).
-// add('rd_fast' ... ripple); add('rd_trap' ...); add('rd_gar' ...); add('rd_cafe' ...);
-// add('rd_bald' ... nimbus); add('rd_golf' ... ripple); add('rd_rink' ... ripple); add('rd_blade' ... bolt);
+add('rd_fast', 'math', "Isa's Lightning Math", 'isa', 'Fast math tricks, crossing zeros, and quick thinking with Isa.', 'rain', RD25.fast);
+add('rd_trap', 'logic', 'Spot the Trap', 'marcus', 'Find the trick that tries to trip you up. Patience, Aspen.', 'rain', RD25.trap);
+
+// Place stories still deferred (recast with Isa / Coquí / Sam; do not register yet).
+// add('rd_gar' ...); add('rd_cafe' ...); add('rd_bald' ...); add('rd_golf' ...); add('rd_rink' ...); add('rd_blade' ...);
 
 
 RD25.hint = hint; RD25.HINTS = HINTS;

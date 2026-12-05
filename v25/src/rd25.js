@@ -7,7 +7,7 @@
   const SZ25 = {"grumble_idle":[520,442],"isa_idle":[316,520],"isa_wave":[363,520],"isa_cheer":[392,520],"flor_idle":[419,520],"flor_wave":[419,520],"flor_cheer":[410,520],"juniper_rain":[330,520],"aspen_rain":[262,520]};
   try { Object.assign(SART.SZ, SZ25); } catch (e) {}
   try { const _has = CHARS.has; CHARS.has = n => n === 'isa' || n === 'flor' || n === 'grumble' || _has(n); } catch (e) {}
-  const S25 = () => { const d = { met: 0, seen: 0, plays: {}, umbrella: 0, lightning: 0, trapper: 0, places: {} }; ST.rd25 = Object.assign(d, ST.rd25 && typeof ST.rd25 === 'object' && !Array.isArray(ST.rd25) ? ST.rd25 : {}); if (!ST.rd25.plays || typeof ST.rd25.plays !== 'object') ST.rd25.plays = {}; return ST.rd25; };
+  const S25 = () => { const d = { met: 0, seen: 0, plays: {}, umbrella: 0, lightning: 0, trapper: 0, sung: 0, sungWin: 0, places: {} }; ST.rd25 = Object.assign(d, ST.rd25 && typeof ST.rd25 === 'object' && !Array.isArray(ST.rd25) ? ST.rd25 : {}); if (!ST.rd25.plays || typeof ST.rd25.plays !== 'object') ST.rd25.plays = {}; return ST.rd25; };
   const GAMES = [
     ['rd_words', 'Rain Words', 'isa'],
     ['rd_lluvia', '«Lluvia»', 'coqui'],
@@ -16,18 +16,26 @@
     ['rd_path', 'Puddle Path', 'sam'],
     ['rd_calm', 'Calm Breath', 'marcus']
   ];
-  // Fast Math and PR place stories ship in a later slice, recast with Isa / Coquí / Sam (no dropped guides).
-  const FAST = [];
+  // Fast Math ships this slice (Isa + Marcus). PR place stories still later, recast with Isa / Coquí / Sam.
+  const FAST = [
+    ['rd_fast', 'Lightning Math', 'isa'],
+    ['rd_trap', 'Spot the Trap', 'marcus']
+  ];
   const PLACES = [];
   try {
     if (!STK_PAGES.some(p => p.id === 'rain')) STK_PAGES.splice(STK_PAGES.findIndex(p => p.id === 'friends'), 0, { id: 'rain', name: 'Rainy Day', short: 'Rain', c1: '#e4f4ff', c2: '#8ec8f0', ic: 'rd_umbrella' });
     STK_DEF.rd_umbrella = ['rain', 'holo', 'Magic Umbrella'];
-    if (!STK_IDS.includes('rd_umbrella')) STK_IDS.push('rd_umbrella');
-    STK_EARN.rd_umbrella = { t: 'rain' };
+    STK_DEF.rd_lightning = ['rain', 'holo', 'Lightning Math'];
+    STK_DEF.rd_trapper = ['rain', 'holo', 'Trap Spotter'];
+    STK_DEF.rd_sing = ['rain', 'holo', 'Sing-Along'];
+    ['rd_umbrella','rd_lightning','rd_trapper','rd_sing'].forEach(id => { if (!STK_IDS.includes(id)) STK_IDS.push(id); STK_EARN[id] = { t: 'rain' }; });
   } catch (e) {}
   const HOWU = 'Finish all six Rainy Day starter games to earn the Magic Umbrella!';
-  try { const _sh = stkHow; stkHow = function (id) { return id === 'rd_umbrella' ? HOWU : _sh(id); }; } catch (e) {}
-  try { if (window.PG23 && PG23.ACT) Object.assign(PG23.ACT, { rd_words: 'sight1', rd_lluvia: 'span1', rd_drops: 'add20', rd_logic: 'odd', rd_path: 'seq', rd_calm: 'ifthen' }); } catch (e) {}
+  const HOWL = "Finish Isa's Lightning Math to earn the Lightning Math sticker!";
+  const HOWT = 'Finish Spot the Trap with Marcus to earn the Trap Spotter sticker!';
+  const HOWS = 'Sing along with Flor to earn the Sing-Along sticker!';
+  try { const _sh = stkHow; const HOW = { rd_umbrella: HOWU, rd_lightning: HOWL, rd_trapper: HOWT, rd_sing: HOWS }; stkHow = function (id) { return HOW[id] || _sh(id); }; } catch (e) {}
+  try { if (window.PG23 && PG23.ACT) Object.assign(PG23.ACT, { rd_words: 'sight1', rd_lluvia: 'span1', rd_drops: 'add20', rd_logic: 'odd', rd_path: 'seq', rd_calm: 'ifthen', rd_fast: 'add20', rd_trap: 'ifthen' }); } catch (e) {}
 
   const STORY = [
     ['juniper', 'Aspen! Today we were going to golf, skate, and roller-blade!'],
@@ -49,8 +57,25 @@
     story: 'A Rainy Day in San Juan',
     done: 'You did it, Aspen! You earned the Magic Umbrella!',
     more: 'A few games are still waiting, Aspen! Come finish the set!',
-    umb: 'Your Magic Umbrella is ready, Aspen. It keeps you cozy, and it only shines on clues, never on answers.'
+    umb: 'Your Magic Umbrella is ready, Aspen. It keeps you cozy, and it only shines on clues, never on answers.',
+    lit: 'You did it, Aspen! You earned the Lightning Math sticker!',
+    trp: 'You did it, Aspen! You earned the Trap Spotter sticker!',
+    singInvite: 'Come sing with me, Aspen! I have five little songs for us.',
+    singDone: 'You sang with me, Aspen! You earned the Sing-Along sticker!'
   };
+  const SONG_COUNT = 'Two, four, six, eight, ten, five, ten, fifteen, ten, twenty, thirty, sing along, Aspen!';
+  const SONG_PHONICS = 'A, E, I, O, U, the vowels sing with you, sing along, Aspen!';
+  const SONG_SPANISH = 'Lluvia, paraguas, botas, rain, umbrella, boots, sing along, Aspen!';
+  const SONG_WIN = 'You did it, Aspen, bravo, bravo, sing along!';
+  const SONG_LULLABY = 'Breathe in, breathe out, the thunder is just a friend, rest now, Aspen.';
+  const SING_LINES = [
+    ['flor', L25.singInvite, 'wave'],
+    ['flor', SONG_COUNT, 'cheer'],
+    ['flor', SONG_PHONICS, 'wave'],
+    ['flor', SONG_SPANISH, 'cheer'],
+    ['flor', SONG_WIN, 'cheer'],
+    ['flor', SONG_LULLABY, 'idle']
+  ];
 
   let storyGen = 0;
   function hushFx() {
@@ -72,6 +97,7 @@
   }
   function playLines(title, bg, lines, then) {
     hushFx();
+    try { const H = $('rdhub'); if (H) H.classList.remove('on'); } catch (e) {}
     const L = $('story'); if (!L) return; let i = 0; const gen = ++storyGen;
     L.className = 'story on w-rd25' + (ST.voice !== false ? ' vo23' : '');
     L.style.backgroundImage = `linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%,rgba(20,40,70,.28)),url(${SART.base}${bg})`;
@@ -127,26 +153,65 @@
     $('rdHome').onclick = () => { SND.tap(); goHome(); };
     return H;
   }
-  function openHub() {
+  function openSing() {
+    playLines('Sing with Flor', 'rd25/pr_home.webp', SING_LINES, () => {
+      const s = S25();
+      const first = !s.sung;
+      s.sung = 1; save();
+      try { stkAward('rd_sing'); } catch (e) {}
+      openHub({ quiet: true });
+      if (first) {
+        try { setTimeout(() => { try { stkReveal(); } catch (e) {} speak(L25.singDone, { ch: 'flor' }); }, 700); } catch (e) {}
+      } else {
+        try { speak(L25.hub, { ch: 'isa' }); } catch (e) {}
+      }
+    });
+  }
+  function openHub(opts) {
     storyGen++; try { const L = $('story'); if (L) { L.className = 'story'; L.style.backgroundImage = ''; } hush(); } catch (e) {}
     hushFx(); S25(); hubScreen(); setStars(); show('rdhub');
     $('rdHero').style.backgroundImage = `url(${SART.base}rd25/pr_home.webp)`;
     const s = S25(), n = doneCount();
     $('rdSub').textContent = n >= GAMES.length ? 'You earned the Magic Umbrella!' : n ? `${n} of ${GAMES.length} games done. Keep going!` : 'A rainy Saturday in San Juan. Pick a game, or hear our story.';
     const btn = (id, name, who) => `<button class="rd-b${s.plays[id] ? ' got' : ''}" data-k="${id}"><img alt="" src="${SART.base}chars/${who}_${s.plays[id] ? 'cheer' : 'wave'}.webp"><b>${name}</b>${s.plays[id] ? '<i>★</i>' : ''}</button>`;
+    const gotSing = s.sung || stkHas('rd_sing');
     $('rdBtns').innerHTML =
       `<button class="rd-b story" data-k="story"><img alt="" src="${SART.base}chars/juniper_rain.webp"><b>Our Story</b></button>` +
-      GAMES.map(([id, name, who]) => btn(id, name, who)).join('');
-    const gotU = s.umbrella || stkHas('rd_umbrella');
-    $('rdUmb').innerHTML = `<div class="rd-umb${gotU ? ' got' : ''}" data-s="umb"><img alt="" src="${SART.base}stickers/rd_umbrella.webp"><b>${gotU ? 'Magic Umbrella' : 'Finish all six games'}</b></div>`;
+      GAMES.map(([id, name, who]) => btn(id, name, who)).join('') +
+      `<div class="rd-sec">Sing with Flor</div>` +
+      `<button class="rd-b${gotSing ? ' got' : ''}" data-k="sing"><img alt="" src="${SART.base}chars/flor_${gotSing ? 'cheer' : 'wave'}.webp"><b>Sing with Flor</b>${gotSing ? '<i>★</i>' : ''}</button>` +
+      `<div class="rd-sec">Fast Math</div>` +
+      FAST.map(([id, name, who]) => btn(id, name, who)).join('');
+    const stk = (id, key, on, off) => {
+      const got = (key === 'umb' ? s.umbrella : s[key]) || stkHas(id);
+      return `<div class="rd-umb${got ? ' got' : ''}" data-s="${key}"><img alt="" src="${SART.base}stickers/${id}.webp"><b>${got ? on : off}</b></div>`;
+    };
+    $('rdUmb').innerHTML = `<div class="rd-stks">` +
+      stk('rd_umbrella', 'umb', 'Magic Umbrella', 'Finish all six games') +
+      stk('rd_lightning', 'lightning', 'Lightning Math', 'Lightning Math') +
+      stk('rd_trapper', 'trapper', 'Trap Spotter', 'Trap Spotter') +
+      stk('rd_sing', 'sung', 'Sing-Along', 'Sing-Along') +
+      `</div>`;
     $('rdUmb').className = 'rd-umb-wrap';
     $('rdBtns').querySelectorAll('.rd-b').forEach(b => b.onclick = () => {
       SND.tap(); const k = b.dataset.k;
       if (k === 'story') rdStory();
+      else if (k === 'sing') openSing();
       else startActivity(k, 'free');
     });
-    $('rdUmb').onclick = () => { SND.tap(); speak(gotU ? L25.umb : L25.more, { ch: 'isa' }); };
-    speak(L25.hub, { ch: 'isa' });
+    const sayStk = {
+      umb: () => speak((s.umbrella || stkHas('rd_umbrella')) ? L25.umb : L25.more, { ch: 'isa' }),
+      lightning: () => speak((s.lightning || stkHas('rd_lightning')) ? L25.lit : HOWL, { ch: 'isa' }),
+      trapper: () => speak((s.trapper || stkHas('rd_trapper')) ? L25.trp : HOWT, { ch: 'marcus' }),
+      sung: () => speak((s.sung || stkHas('rd_sing')) ? L25.singDone : HOWS, { ch: 'flor' })
+    };
+    $('rdUmb').onclick = e => {
+      SND.tap();
+      const el = e.target.closest ? e.target.closest('[data-s]') : null;
+      const fn = sayStk[(el && el.dataset.s) || 'umb'];
+      if (fn) fn();
+    };
+    if (!(opts && opts.quiet)) speak(L25.hub, { ch: 'isa' });
   }
 
   const _fi25 = finish; finish = function (...a) {
@@ -155,9 +220,22 @@
     try {
       if (id && /^rd_/.test(id)) {
         const s = S25(); s.plays[id] = 1; save();
+        let awarded = false;
         if (!s.umbrella && GAMES.every(([g]) => s.plays[g])) {
-          s.umbrella = 1; save();
+          s.umbrella = 1; save(); awarded = true;
           if (stkAward('rd_umbrella')) { try { setTimeout(() => { try { stkReveal(); } catch (e) {} speak(L25.done, { ch: 'isa' }); }, 600); } catch (e) {} }
+        }
+        if (id === 'rd_fast' && !s.lightning) {
+          s.lightning = 1; save(); awarded = true;
+          if (stkAward('rd_lightning')) { try { setTimeout(() => { try { stkReveal(); } catch (e) {} speak(L25.lit, { ch: 'isa' }); }, 600); } catch (e) {} }
+        }
+        if (id === 'rd_trap' && !s.trapper) {
+          s.trapper = 1; save(); awarded = true;
+          if (stkAward('rd_trapper')) { try { setTimeout(() => { try { stkReveal(); } catch (e) {} speak(L25.trp, { ch: 'marcus' }); }, 600); } catch (e) {} }
+        }
+        if (!awarded && !s.sungWin && GAMES.some(([g]) => g === id)) {
+          s.sungWin = 1; save();
+          try { setTimeout(() => { try { speak(SONG_WIN, { ch: 'flor' }); } catch (e) {} }, 900); } catch (e) {}
         }
       }
     } catch (e) {}
@@ -176,18 +254,21 @@
 
   const lines25 = add => {
     STORY.forEach(([c, t]) => add(t, c));
-    Object.values(L25).forEach(t => add(t, 'isa'));
-    add(HOWU);
+    ['tile','hub','story','done','more','umb','lit'].forEach(k => add(L25[k], 'isa'));
+    add(L25.trp, 'marcus');
+    add(L25.singInvite, 'flor');
+    add(L25.singDone, 'flor');
+    SING_LINES.forEach(([c, t]) => add(t, c));
+    add(HOWU); add(HOWL, 'isa'); add(HOWT, 'marcus'); add(HOWS, 'flor');
     add('Rainy Day!');
     try {
       const Z = window.RD25; if (!Z) return;
-      // harvest a generous set of generated lines
-      const ids = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm'];
+      const ids = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm', 'rd_fast', 'rd_trap'];
       ids.forEach(id => { const a = CONTENT.BY[id]; if (!a) return; for (let s = 1; s <= 40; s++) { try { CONTENT.setSeed(s * 97 + id.length); (CONTENT.makeItems(a) || []).forEach(it => { if (it.say) add(it.say, a.who); if (it.hint) { add(it.hint, 'marcus'); } }); } catch (e) {} } });
     } catch (e) {}
   };
   { const _x = typeof extraVoLines === 'function' ? extraVoLines : function () {}; extraVoLines = function (add, gen) { _x(add, gen); lines25(add); }; }
 
-  window.RD25W = { state: S25, story: rdStory, openHub, tile, GAMES, FAST, PLACES, STORY, L25, openPlace };
+  window.RD25W = { state: S25, story: rdStory, openHub, openSing, tile, GAMES, FAST, PLACES, STORY, L25, SING_LINES, openPlace };
   try { if ($('home') && $('home').classList.contains('on')) tile(); } catch (e) {}
 })();

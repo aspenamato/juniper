@@ -14,7 +14,7 @@ GAMES = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm']
 FAST = ['rd_fast', 'rd_trap']
 PLACES = ['rd_gar', 'rd_cafe', 'rd_bald', 'rd_golf', 'rd_rink', 'rd_blade']
 ALL = GAMES + FAST + PLACES
-HUB_IDS = ['story'] + GAMES  # PR Slice 1 hub: story + six starter games only
+HUB_IDS = ['story'] + GAMES + ['sing'] + FAST  # story, six starters, Sing with Flor, Fast Math
 
 def finish_game(pg, J, gid):
     J(f"JLP.startActivity('{gid}','free')"); pg.wait_for_timeout(400)
@@ -90,9 +90,9 @@ with sync_playwright() as p:
       const broken=[...document.querySelectorAll('#rdhub img')].filter(i=>!i.naturalWidth).map(i=>i.src.split('/').slice(-2).join('/'));
       return {n:bs.length, ids:bs.map(b=>b.dataset.k), canScroll, lastVis, wide, broken,
         secs:[...document.querySelectorAll('#rdBtns .rd-sec')].map(s=>s.textContent)};})()""")
-    ok(hfit['ids']==HUB_IDS, f'hub has story + 6 games {hfit["ids"]}')
+    ok(hfit['ids']==HUB_IDS, f'hub ids {hfit["ids"]}')
     ok(all(x[1] and x[2] and x[3] for x in hfit['wide']), f'hub buttons fit horizontally {hfit["wide"]}')
-    ok(hfit['lastVis'], 'last place button can be scrolled into view')
+    ok(hfit['lastVis'], 'last hub button can be scrolled into view')
     ok(not hfit['broken'], f'hub images load {hfit["broken"]}')
     pg.screenshot(path=O + f'{W}_hub.png')
     st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
@@ -117,8 +117,37 @@ with sync_playwright() as p:
     J("RD25W.openHub()"); pg.wait_for_timeout(500); J(CLR)
     ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=umb].got')"), 'hub shows the earned umbrella')
     pg.screenshot(path=O + f'{W}_hub_umb.png')
+    # Fast Math + Spot the Trap
+    ok(J("!!(CONTENT.BY.rd_fast && CONTENT.BY.rd_trap && CONTENT.BY.rd_fast.who==='isa' && CONTENT.BY.rd_trap.who==='marcus')"), 'Fast Math and Spot the Trap are registered to Isa and Marcus')
+    ok(J("!CONTENT.BY.rd_gar && !CONTENT.BY.rd_cafe && !CONTENT.BY.rd_bald && !CONTENT.BY.rd_golf && !CONTENT.BY.rd_rink && !CONTENT.BY.rd_blade"), 'place games stay unregistered')
+    for gid in FAST:
+        finish_game(pg, J, gid)
+    st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
+    plays = (st.get('rd25') or {}).get('plays') or {}
+    ok(plays.get('rd_fast') and plays.get('rd_trap'), f'Fast Math games marked in rd25.plays {plays}')
+    ok((st.get('rd25') or {}).get('lightning')==1 or J("!!(JLP.ST.stk&&JLP.ST.stk.got&&JLP.ST.stk.got.rd_lightning)"), 'Lightning Math sticker earned')
+    ok((st.get('rd25') or {}).get('trapper')==1 or J("!!(JLP.ST.stk&&JLP.ST.stk.got&&JLP.ST.stk.got.rd_trapper)"), 'Trap Spotter sticker earned')
+    ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam'), 'existing progress still kept after Fast Math')
+    J("RD25W.openHub()"); pg.wait_for_timeout(500); J(CLR)
+    ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=lightning].got') && !!document.querySelector('#rdUmb .rd-umb[data-s=trapper].got')"), 'hub shows Lightning Math and Trap Spotter')
+    pg.screenshot(path=O + f'{W}_hub_fast.png')
+    # Sing with Flor
+    J("document.querySelector('#rdBtns [data-k=sing]').click()"); pg.wait_for_timeout(700)
+    ok(J("document.getElementById('story').classList.contains('on') && (document.querySelector('#story .st-title')||{}).textContent==='Sing with Flor'"), 'Sing with Flor story opens')
+    pg.screenshot(path=O + f'{W}_sing.png')
+    for i in range(16):
+        if J("document.getElementById('rdhub') && document.getElementById('rdhub').classList.contains('on') && !document.getElementById('story').classList.contains('on')"):
+            break
+        J("document.getElementById('stNext')&&stNext.click()"); pg.wait_for_timeout(280)
+    ok(J("document.getElementById('rdhub')&&rdhub.classList.contains('on') && !document.getElementById('story').classList.contains('on')"), 'sing story returns to the hub')
+    st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
+    ok((st.get('rd25') or {}).get('sung')==1 or J("!!(JLP.ST.stk&&JLP.ST.stk.got&&JLP.ST.stk.got.rd_sing)"), 'Sing-Along sticker earned')
+    J("RD25W.openHub()"); pg.wait_for_timeout(500); J(CLR)
+    ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=sung].got')"), 'hub shows the Sing-Along sticker')
+    pg.screenshot(path=O + f'{W}_hub_sing.png')
+    ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam') and (st.get('rd25') or {}).get('umbrella')==1, 'progress kept after singing')
     # generators
-    gen = J("""(()=>{const out=[]; const ids=""" + json.dumps(GAMES) + """;
+    gen = J("""(()=>{const out=[]; const ids=""" + json.dumps(GAMES + FAST) + """;
       for (const id of ids){ const a=CONTENT.BY[id]; if(!a){out.push([id,'missing']); continue;}
         for(let s=1;s<=40;s++){ CONTENT.setSeed(s*97+id.length); for (const it of CONTENT.makeItems(a)){
         if(it.type!=='choice') continue;
@@ -138,7 +167,7 @@ with sync_playwright() as p:
           const files=['chars/isa_idle.webp','chars/isa_wave.webp','chars/isa_cheer.webp',
             'chars/flor_idle.webp','chars/flor_wave.webp','chars/flor_cheer.webp',
             'chars/juniper_rain.webp','chars/aspen_rain.webp','chars/grumble_idle.webp',
-            'stickers/rd_umbrella.webp'];
+            'stickers/rd_umbrella.webp','stickers/rd_lightning.webp','stickers/rd_trapper.webp','stickers/rd_sing.webp'];
           const base = (window.SART&&SART.base)||'../art/';
           return Promise.all(files.map(f=>new Promise(res=>{
             const im=new Image(); im.crossOrigin='anonymous';

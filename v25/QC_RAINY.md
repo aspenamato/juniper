@@ -50,3 +50,30 @@ Of 163 recast clips, live English lines scored well. Accepted mismatches, same a
 - PR places (garage, Old San Juan, El Yunque, beach, Dorado golf, Baldwin rain-coat group, rink, seaside blades) recast with Isa / Coquí / Sam.
 - Fast Math with Isa; Grumble boss; relics, trophy case, passport, coloring.
 - A late coloring `infoCard` can still appear ~1.5s after the story sets `met` (pre-existing). Dismiss `#infoov` for clean hub shots. Not a ship blocker.
+
+## 2026-12-05 12:01 ET — Songs + Fast Math slice
+
+Build 20261205115543-af8a79. Sheets: `v25/qc/sheets/songs_fast.jpg`.
+
+### Tests
+- trd 1180x820, 390x844, 820x1180: FAILS 0.
+- Generated Fast Math and Spot the Trap items: unique opts, one correct answer, "Patience, Aspen." hint prefix, no answer leaked in the hint.
+- Place games stay unregistered. Magic Umbrella still only the original six starter games. Existing stars / stickers / passport progress kept.
+- New sticker art (rd_lightning, rd_trapper, rd_sing) clean alpha at 390.
+
+### Hub
+- Sections "Sing with Flor" and "Fast Math" sit under the six starters. Four sticker slots: Magic Umbrella, Lightning Math, Trap Spotter, Sing-Along.
+- On 390 the sticker row is below the fold; the panel scrolls and the stickers come fully into view.
+
+### Flor songs (48 kHz / 48 kbps, 5–15s, hash-replaced at the `flo` clips)
+Shipped all five after whisper (small.en + medium.en, padded). Honest notes:
+- Skip-count: both models heard the 2s / 5s / 10s sequence and "sing along"; medium heard Aspen. Small sometimes wrote the numbers as digits and once missed the final Aspen.
+- Phonics: "the vowels sing with you, sing along" is clear; medium heard Aspen. Sung vowels can blur (E/B, I/L).
+- Spanish rain: lluvia / rain / umbrella / boots / sing along are clear; "paraguas" is close; "botas" is the weakest word (bodice / Fotis on English whisper). Small heard Aspen; medium once heard "Ospin".
+- Win cheer: 1.0 both models after a lower-pitch re-render. "You did it, Aspen! Bravo, bravo! Sing along!"
+- Thunder lullaby: 1.0 / 0.99. "Breathe in, breathe out, the thunder is just a friend. Rest now, Aspen."
+
+Words show only when voice is off. No speechSynthesis. Relics/hints still clue-only (none added this slice). Juniper is never mirrored.
+
+### Fix this slice
+- playLines now hides the Rainy Day hub so it cannot sit `.on` under a story (the sing sticker award was racing that in tests).
