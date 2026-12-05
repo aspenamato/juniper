@@ -395,26 +395,49 @@ RD25.gar = () => {
     'Kindness is gentle. We never hurt a living thing. We can say hello, and help him feel safe.', {kind:'kind'});
 };
 
-RD25.cafe = () => {
+RD25.osj = () => {
   const k = pick(['coin','span','add']);
   if (k==='span') {
     const qs = [
-      ['cocoa', 'Coquí says «cacao». In the café, what are we sipping?', ['cocoa','water','soup']],
+      ['cocoa', 'Coquí says «cacao». In the Old San Juan café, what are we sipping?', ['cocoa','water','soup']],
       ['please', 'Coquí says «por favor». What does that mean?', ['please','goodbye','thank you']],
-      ['thank you', 'Coquí says «gracias». What does that mean?', ['thank you','hello','please']]
+      ['thank you', 'Coquí says «gracias». What does that mean?', ['thank you','hello','please']],
+      ['good morning', 'Coquí says «buenos días». What does that mean?', ['good morning','good night','please']]
     ];
     const [ans,say,opts]=pick(qs);
     return choice(say, RD25.img('coqui','wave')+RD25.img('nicolo','idle'), RD25.word(opts), ans,
-      'Listen to the Spanish phrase. Think of a kind café word.', {kind:'span'});
+      'Listen to the Spanish phrase. Think of a kind word you might use on a blue-stone street.', {kind:'span'});
   }
   if (k==='coin') {
     const d = pick([1,2,3]); const n = pick([1,2]); const ans = d*10+n*5;
-    return choice("Old Nicolò's café coins. These dimes and nickels make how many cents?", RD25.img('nicolo','wave')+big(`${d} dimes and ${n} nickels`), valOpts([ans, d*10, n*5]), ans,
+    return choice("Old Nicolò's café coins in Old San Juan. These dimes and nickels make how many cents?", RD25.img('nicolo','wave')+big(`${d} dimes and ${n} nickels`), valOpts([ans, d*10, n*5]), ans,
       'Dimes are ten cents. Nickels are five cents. Add the two amounts.', {kind:'arith', expr:`${d}*10+${n}*5`});
   }
   const a=pick([4,5,6]), b=pick([3,4,5]), ans=a+b;
   return choice('A cocoa is this many dollars, and a pastry is this many more. What is the total?', RD25.img('nicolo','idle')+big(`$${a} + $${b}`), valOpts([ans,a,b]), ans,
     'Add the two prices. Start with the bigger one if you like.', {kind:'arith', expr:`${a}+${b}`});
+};
+
+RD25.yunque = () => {
+  const k = pick(['span','cnt','kind']);
+  if (k==='span') {
+    const qs = [
+      ['forest', 'Coquí says «selva». What is the rainforest?', ['forest','desert','city']],
+      ['waterfall', 'Coquí says «cascada». What is the falling water?', ['waterfall','puddle','cloud']],
+      ['a little frog', 'A little «coquí» sings in El Yunque. What kind of friend is he?', ['a little frog','a truck','a kite']]
+    ];
+    const [ans,say,opts]=pick(qs);
+    return choice(say, RD25.img('coqui','wave'), RD25.word(opts), ans,
+      'Listen to the Spanish word. Think of the wet green mountain, the falling water, or the tiny singer on a leaf.', {kind:'span'});
+  }
+  if (k==='cnt') {
+    const a = pick([3,4,5,6]); const b = pick([2,3,4]); const ans=a+b;
+    return choice('These little singers sit on this leaf, and these sit on that leaf. How many in all?', RD25.img('coqui','cheer')+big(`${a} + ${b}`), valOpts([ans,a,b]), ans,
+      'Put the two groups together. Count on from the first number.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  return choice('A tiny singer is sitting on the path in El Yunque. What is a kind first step?', 'step around him',
+    RD25.word(['step around him','shoo him away','pick him up roughly']), 'step around him',
+    'Every little living thing is a friend. We make a gentle space, and we never hurt him.', {kind:'kind'});
 };
 
 RD25.bald = () => {
@@ -435,7 +458,7 @@ RD25.golfQ = () => {
       RD25.word(['under par','par','over par']), ans, 'Compare her strokes with the number on the card. Fewer means she did better than the card. More means she needed extra strokes. Matching the card means she is even.', {kind:'golf'});
   }
   if (k==='haz') {
-    return choice('A puddle sits in front of the hole. In golf, that puddle is a…', RD25.img('isa','idle')+big('💧'),
+    return choice('A puddle sits in front of the hole at Dorado. In golf, that puddle is a…', RD25.img('isa','idle')+big('💧'),
       RD25.word(['water hazard','tee','medal']), 'water hazard',
       'Think of a watery trouble on the course. It is not the starting tee, and it is not a prize.', {kind:'golf'});
   }
@@ -464,7 +487,7 @@ RD25.rinkQ = () => {
 RD25.bladeQ = () => {
   const k = pick(['helm','path','ten']);
   if (k==='helm') {
-    return choice('After the storm we roller-blade. What must stay on the whole time?', 'her helmet',
+    return choice('After the storm we roller-blade on the seaside path. What must stay on the whole time?', 'her helmet',
       RD25.word(['her helmet','an umbrella in both hands','bare feet']), 'her helmet',
       'The helmet stays on for roller blading, with the strap under her chin, even when the path is drying.', {kind:'gear'});
   }
@@ -480,9 +503,13 @@ RD25.bladeQ = () => {
 
 add('rd_fast', 'math', "Isa's Lightning Math", 'isa', 'Fast math tricks, crossing zeros, and quick thinking with Isa.', 'rain', RD25.fast);
 add('rd_trap', 'logic', 'Spot the Trap', 'marcus', 'Find the trick that tries to trip you up. Patience, Aspen.', 'rain', RD25.trap);
-
-// Place stories still deferred (recast with Isa / Coquí / Sam; do not register yet).
-// add('rd_gar' ...); add('rd_cafe' ...); add('rd_bald' ...); add('rd_golf' ...); add('rd_rink' ...); add('rd_blade' ...);
+add('rd_gar', 'math', "Sam's Garage", 'sam', 'Dry off in Sam\'s modern garage. Count, and be kind.', 'rain', RD25.gar);
+add('rd_osj', 'spanish', 'Old San Juan', 'coqui', 'Blue streets, a warm café, and a little Spanish.', 'rain', RD25.osj);
+add('rd_yunque', 'spanish', 'El Yunque', 'coqui', 'The rainforest sings. Step gently, and listen.', 'rain', RD25.yunque);
+add('rd_golf', 'math', 'Dorado Golf', 'isa', 'Puddle hazards, par, and scorecard math at Dorado.', 'rain', RD25.golfQ);
+add('rd_bald', 'logic', 'Baldwin Recess', 'marcus', 'Indoor recess with friends in rain gear.', 'rain', RD25.bald);
+add('rd_blade', 'logic', 'Seaside Blades', 'sam', 'Helmets on. Watch the puddles on the drying path.', 'rain', RD25.bladeQ);
+add('rd_rink', 'math', 'The Rink', 'isa', 'A rainy rink day. Helmet on, skip-count the laps.', 'rain', RD25.rinkQ);
 
 
 RD25.hint = hint; RD25.HINTS = HINTS;

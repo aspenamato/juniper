@@ -16,12 +16,62 @@
     ['rd_path', 'Puddle Path', 'sam'],
     ['rd_calm', 'Calm Breath', 'marcus']
   ];
-  // Fast Math ships this slice (Isa + Marcus). PR place stories still later, recast with Isa / Coquí / Sam.
+  // Fast Math (Isa + Marcus) is live. PR place stories ship this slice with Isa / Coquí / Sam.
   const FAST = [
     ['rd_fast', 'Lightning Math', 'isa'],
     ['rd_trap', 'Spot the Trap', 'marcus']
   ];
-  const PLACES = [];
+  const PLACES = [
+    { id: 'gar', act: 'rd_gar', title: "Sam's Garage", bg: 'rd25/garage.webp', who: 'sam',
+      lines: [
+        ['juniper', "The rain is really coming down, Aspen! Let's dry off in Sam's garage."],
+        ['sam', 'Come in, come in! This is my cozy nook. You can watch the rain from the window!', 'wave'],
+        ['isa', 'Count the boots and skates with me if you like, Aspen. Soft and slow.', 'wave'],
+        ['sam', 'A little garage friend just needs a kind hello. We are always gentle here.']
+      ]},
+    { id: 'osj', act: 'rd_osj', title: 'Old San Juan', bg: 'rd25/osj.webp', who: 'coqui',
+      lines: [
+        ['juniper', 'Old San Juan is shining in the rain, Aspen! Look at the blue streets!'],
+        ['coqui', '«Buenos días», Aspen! The cobblestones look like a blue river.', 'wave'],
+        ['nicolo', 'A rainy cocoa tastes even better here, Aspen! «Por favor», come sit.'],
+        ['isa', 'Colorful houses, a warm café, and a little Spanish practice. Poco a poco.', 'wave']
+      ]},
+    { id: 'yunque', act: 'rd_yunque', title: 'El Yunque', bg: 'rd25/yunque.webp', who: 'coqui',
+      lines: [
+        ['juniper', 'El Yunque is a rainforest, Aspen. Listen — the trees are singing in the rain!'],
+        ['coqui', 'That song is my family! «Coquí», «coquí». We are gentle in their forest.', 'wave'],
+        ['flor', 'The forest is a choir today, Aspen. Sing with the rain!', 'wave'],
+        ['isa', 'Step gently, Aspen. Every little frog and leaf is a friend.', 'wave']
+      ]},
+    { id: 'golf', act: 'rd_golf', title: 'Dorado Golf', bg: 'rd25/golf.webp', who: 'isa',
+      lines: [
+        ['juniper', 'Golf at Dorado can still be wonderful, Aspen. Those puddles are just water hazards!', 'golf'],
+        ['isa', 'Par is the number on the card. Count your strokes with patience.', 'wave'],
+        ['marcus', 'Patience, Aspen. We cannot stop the rain. We can still play the hole we are on.'],
+        ['isa', 'Add the scores, and we will see how the card looks.', 'cheer']
+      ]},
+    { id: 'bald', act: 'rd_bald', title: 'Baldwin Recess', bg: 'rd25/baldwin.webp', who: 'marcus',
+      lines: [
+        ['juniper', 'Indoor recess at Baldwin, Aspen! Your friends came in from the rain, raincoats and all.'],
+        ['valentina', "We're in, Aspen! Rain boots on, and we can still play together!"],
+        ['sofia', 'I like the yellow raincoat, Aspen. The rain can stay outside!'],
+        ['marcus', 'Patience, Aspen. If the field is wet, then we play inside.']
+      ]},
+    { id: 'blades', act: 'rd_blade', title: 'Seaside Blades', bg: 'rd25/blades.webp', who: 'sam',
+      lines: [
+        ['juniper', 'The seaside path is drying, Aspen! Helmets on, strap under the chin.', 'blades'],
+        ['sam', "I'll watch for puddles, Aspen. Go around the wet squares!", 'wave'],
+        ['isa', 'Ready when you are. Safety first, then we glide.', 'wave'],
+        ['juniper', 'The helmet stays on the whole time, Aspen. Here we go!', 'blades']
+      ]},
+    { id: 'rink', act: 'rd_rink', title: 'The Rink', bg: 'rd25/rink.webp', who: 'isa',
+      lines: [
+        ['juniper', 'A rainy day is a perfect rink day, Aspen! Helmet on, strap under the chin.', 'skate'],
+        ['isa', 'Skip-count the laps by fives, and glide, stop, glide.', 'wave'],
+        ['marcus', 'Patience, Aspen. One safe step at a time.'],
+        ['juniper', 'The strap stays under my chin too, Aspen. See you on the ice!', 'skate']
+      ]}
+  ];
   try {
     if (!STK_PAGES.some(p => p.id === 'rain')) STK_PAGES.splice(STK_PAGES.findIndex(p => p.id === 'friends'), 0, { id: 'rain', name: 'Rainy Day', short: 'Rain', c1: '#e4f4ff', c2: '#8ec8f0', ic: 'rd_umbrella' });
     STK_DEF.rd_umbrella = ['rain', 'holo', 'Magic Umbrella'];
@@ -35,7 +85,7 @@
   const HOWT = 'Finish Spot the Trap with Marcus to earn the Trap Spotter sticker!';
   const HOWS = 'Sing along with Flor to earn the Sing-Along sticker!';
   try { const _sh = stkHow; const HOW = { rd_umbrella: HOWU, rd_lightning: HOWL, rd_trapper: HOWT, rd_sing: HOWS }; stkHow = function (id) { return HOW[id] || _sh(id); }; } catch (e) {}
-  try { if (window.PG23 && PG23.ACT) Object.assign(PG23.ACT, { rd_words: 'sight1', rd_lluvia: 'span1', rd_drops: 'add20', rd_logic: 'odd', rd_path: 'seq', rd_calm: 'ifthen', rd_fast: 'add20', rd_trap: 'ifthen' }); } catch (e) {}
+  try { if (window.PG23 && PG23.ACT) Object.assign(PG23.ACT, { rd_words: 'sight1', rd_lluvia: 'span1', rd_drops: 'add20', rd_logic: 'odd', rd_path: 'seq', rd_calm: 'ifthen', rd_fast: 'add20', rd_trap: 'ifthen', rd_gar: 'add20', rd_osj: 'span1', rd_yunque: 'span1', rd_golf: 'add20', rd_bald: 'ifthen', rd_blade: 'seq', rd_rink: 'seq' }); } catch (e) {}
 
   const STORY = [
     ['juniper', 'Aspen! Today we were going to golf, skate, and roller-blade!'],
@@ -146,8 +196,8 @@
     H.innerHTML = `<div class="topbar"><button class="tb" id="rdHome" aria-label="Home">${ICON.home}</button><div class="hdr">Rainy Day</div><div class="starcount" id="rdStars"></div></div>
       <div class="rd-wrap"><div class="rd-hero" id="rdHero"></div><div class="rd-panel">
         <div class="rd-h">Rainy Day</div><div class="rd-sub" id="rdSub"></div>
-        <div class="rd-btns" id="rdBtns"></div>
         <div class="rd-umb" id="rdUmb"></div>
+        <div class="rd-btns" id="rdBtns"></div>
       </div></div>`;
     document.body.appendChild(H);
     $('rdHome').onclick = () => { SND.tap(); goHome(); };
@@ -181,7 +231,14 @@
       `<div class="rd-sec">Sing with Flor</div>` +
       `<button class="rd-b${gotSing ? ' got' : ''}" data-k="sing"><img alt="" src="${SART.base}chars/flor_${gotSing ? 'cheer' : 'wave'}.webp"><b>Sing with Flor</b>${gotSing ? '<i>★</i>' : ''}</button>` +
       `<div class="rd-sec">Fast Math</div>` +
-      FAST.map(([id, name, who]) => btn(id, name, who)).join('');
+      FAST.map(([id, name, who]) => btn(id, name, who)).join('') +
+      `<div class="rd-sec">Around Puerto Rico</div>` +
+      `<div class="rd-places">` +
+      PLACES.map(pl => {
+        const got = !!(s.plays[pl.act] || (s.places && s.places[pl.id]));
+        return `<button class="rd-b place${got ? ' got' : ''}" data-k="${pl.act}"><img class="scene" alt="" src="${SART.base}${pl.bg}"><b>${pl.title}</b>${got ? '<i>★</i>' : ''}</button>`;
+      }).join('') +
+      `</div>`;
     const stk = (id, key, on, off) => {
       const got = (key === 'umb' ? s.umbrella : s[key]) || stkHas(id);
       return `<div class="rd-umb${got ? ' got' : ''}" data-s="${key}"><img alt="" src="${SART.base}stickers/${id}.webp"><b>${got ? on : off}</b></div>`;
@@ -197,7 +254,11 @@
       SND.tap(); const k = b.dataset.k;
       if (k === 'story') rdStory();
       else if (k === 'sing') openSing();
-      else startActivity(k, 'free');
+      else {
+        const pl = PLACES.find(p => p.act === k);
+        if (pl) openPlace(pl);
+        else startActivity(k, 'free');
+      }
     });
     const sayStk = {
       umb: () => speak((s.umbrella || stkHas('rd_umbrella')) ? L25.umb : L25.more, { ch: 'isa' }),
@@ -263,7 +324,8 @@
     add('Rainy Day!');
     try {
       const Z = window.RD25; if (!Z) return;
-      const ids = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm', 'rd_fast', 'rd_trap'];
+      PLACES.forEach(pl => pl.lines.forEach(([c, t]) => add(t, c)));
+      const ids = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm', 'rd_fast', 'rd_trap', 'rd_gar', 'rd_osj', 'rd_yunque', 'rd_golf', 'rd_bald', 'rd_blade', 'rd_rink'];
       ids.forEach(id => { const a = CONTENT.BY[id]; if (!a) return; for (let s = 1; s <= 40; s++) { try { CONTENT.setSeed(s * 97 + id.length); (CONTENT.makeItems(a) || []).forEach(it => { if (it.say) add(it.say, a.who); if (it.hint) { add(it.hint, 'marcus'); } }); } catch (e) {} } });
     } catch (e) {}
   };

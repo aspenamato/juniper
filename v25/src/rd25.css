@@ -54,13 +54,22 @@
 
 .rd-sec,.rd-places{grid-column:1/-1}
 .rd-umb-wrap{cursor:pointer}
+.rd-umb-wrap{margin:2px 0 6px;position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#e8f6ff,#e8f6ff 80%,rgba(232,246,255,0));padding:2px 0 8px}
+.rd-stks{flex-wrap:nowrap}
+.rd-stks .rd-umb{flex:1 1 0;min-width:0}
 @media (max-width:500px){
-  .rd-hero{min-height:18vh;flex:0 0 18vh}
-  .rd-b{min-height:64px;padding:6px 10px;font-size:clamp(14px,3.6vw,18px)}
-  .rd-b.place{min-height:72px}
-  .rd-b.place img.scene{width:64px;height:44px}
-  .rd-stks .rd-umb{min-width:90px;font-size:13px;flex-direction:column;gap:2px}
-  .rd-stks .rd-umb img{width:44px;height:44px}
+  .rd-hero{min-height:12vh;flex:0 0 12vh}
+  .rd-h{font-size:clamp(22px,7vw,32px)}
+  .rd-sub{font-size:13px}
+  .rd-panel{padding:8px 10px 16px;gap:6px}
+  .rd-sec{margin:4px 2px 0;font-size:11px}
+  .rd-b{min-height:54px;padding:5px 8px;font-size:clamp(14px,3.6vw,18px)}
+  .rd-b img{width:40px;height:40px}
+  .rd-b.place{min-height:58px}
+  .rd-b.place img.scene{width:56px;height:40px}
+  .rd-stks{gap:6px;margin:0;flex-wrap:nowrap}
+  .rd-stks .rd-umb{min-width:0;padding:4px 2px;font-size:11px;flex-direction:column;gap:2px}
+  .rd-stks .rd-umb img{width:36px;height:36px}
 }
 
 /* Rain-gear art is a painted webp: the usual .dim saturate/opacity wash makes Juniper look pale. Keep her full color; a slight scale marks the listener. Never mirror her. */

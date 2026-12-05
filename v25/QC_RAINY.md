@@ -77,3 +77,22 @@ Words show only when voice is off. No speechSynthesis. Relics/hints still clue-o
 
 ### Fix this slice
 - playLines now hides the Rainy Day hub so it cannot sit `.on` under a story (the sing sticker award was racing that in tests).
+
+## 2026-12-05 12:20 ET — PR places
+
+Build 20261205121432-27a8e2. Sheet: `v25/qc/sheets/places_pr.jpg`.
+
+### Tests
+- trd 1180, 390, 820: FAILS 0.
+- All seven place games registered to Sam / Coquí / Isa / Marcus. The old `rd_cafe` id is gone.
+- Generated items: unique opts, one answer, "Patience, Aspen." hints, no answer leaks.
+- Garage story uses the modern garage and leads into the game; pHome returns to the hub.
+- Seaside blades and the rink: official helmet via juniperArt, strap in the line, Juniper not mirrored.
+- Existing stars, Sam sticker, passport, and the Magic Umbrella stay intact.
+
+### Hub
+- New "Around Puerto Rico" section with scene thumbs.
+- Sticker row moved above the game list and is `position: sticky`, so on a phone it stays on screen (390: about 175–248px from the top). Hero on phone is 12vh.
+
+### Art
+New 1280x720 (and _sm) rainy Puerto Rico plates: Old San Juan / El Morro, El Yunque with a gentle coquí, Dorado golf (no NYC skyline), seaside blade path with a rainbow, Baldwin indoor recess with friends in raincoats and boots, and a rink with palm rain at the windows. Sam's modern garage is the home place. Words show only when voice is off.

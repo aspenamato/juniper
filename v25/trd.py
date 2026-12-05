@@ -12,9 +12,9 @@ CLR = "document.querySelectorAll('#infoov.on,#pgCele.on,.stkrev,#cele.on').forEa
 SEED = {"v": 3, "stars": 77, "met": {"park": 1}, "sp24": {"met": 1, "seen": 1, "plays": 0}, "stk": {"got": {"c_sam": 1}}, "wp": {"nyc": 3}, "voice": False}
 GAMES = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm']
 FAST = ['rd_fast', 'rd_trap']
-PLACES = ['rd_gar', 'rd_cafe', 'rd_bald', 'rd_golf', 'rd_rink', 'rd_blade']
+PLACES = ['rd_gar', 'rd_osj', 'rd_yunque', 'rd_golf', 'rd_bald', 'rd_blade', 'rd_rink']
 ALL = GAMES + FAST + PLACES
-HUB_IDS = ['story'] + GAMES + ['sing'] + FAST  # story, six starters, Sing with Flor, Fast Math
+HUB_IDS = ['story'] + GAMES + ['sing'] + FAST + PLACES
 
 def finish_game(pg, J, gid):
     J(f"JLP.startActivity('{gid}','free')"); pg.wait_for_timeout(400)
@@ -94,6 +94,12 @@ with sync_playwright() as p:
     ok(all(x[1] and x[2] and x[3] for x in hfit['wide']), f'hub buttons fit horizontally {hfit["wide"]}')
     ok(hfit['lastVis'], 'last hub button can be scrolled into view')
     ok(not hfit['broken'], f'hub images load {hfit["broken"]}')
+    stks = J("""(()=>{const el=document.querySelector('#rdUmb .rd-stks')||document.getElementById('rdUmb');
+      if(!el) return {ok:false};
+      const r=el.getBoundingClientRect();
+      return {ok: r.width>40 && r.top>=0 && r.bottom<=innerHeight+8, top:r.top, bottom:r.bottom, ih:innerHeight};})()""")
+    ok(stks.get('ok'), f'sticker row is visible without scrolling {stks}')
+    ok(hfit['secs'] and 'Around Puerto Rico' in hfit['secs'] and 'Fast Math' in hfit['secs'], f'hub sections {hfit["secs"]}')
     pg.screenshot(path=O + f'{W}_hub.png')
     st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
     ok(st.get('stars')==77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam') and st.get('rd25',{}).get('met')==1, 'progress kept after the story (stars, places, stickers, rd25.met)')
@@ -119,7 +125,8 @@ with sync_playwright() as p:
     pg.screenshot(path=O + f'{W}_hub_umb.png')
     # Fast Math + Spot the Trap
     ok(J("!!(CONTENT.BY.rd_fast && CONTENT.BY.rd_trap && CONTENT.BY.rd_fast.who==='isa' && CONTENT.BY.rd_trap.who==='marcus')"), 'Fast Math and Spot the Trap are registered to Isa and Marcus')
-    ok(J("!CONTENT.BY.rd_gar && !CONTENT.BY.rd_cafe && !CONTENT.BY.rd_bald && !CONTENT.BY.rd_golf && !CONTENT.BY.rd_rink && !CONTENT.BY.rd_blade"), 'place games stay unregistered')
+    ok(J("!!(CONTENT.BY.rd_gar && CONTENT.BY.rd_osj && CONTENT.BY.rd_yunque && CONTENT.BY.rd_golf && CONTENT.BY.rd_bald && CONTENT.BY.rd_blade && CONTENT.BY.rd_rink && !CONTENT.BY.rd_cafe)"), 'PR place games are registered and the old café id is gone')
+    ok(J("CONTENT.BY.rd_gar.who==='sam' && CONTENT.BY.rd_osj.who==='coqui' && CONTENT.BY.rd_yunque.who==='coqui' && CONTENT.BY.rd_golf.who==='isa' && CONTENT.BY.rd_bald.who==='marcus' && CONTENT.BY.rd_blade.who==='sam' && CONTENT.BY.rd_rink.who==='isa'"), 'place games use Sam, Coquí, Isa, and Marcus')
     for gid in FAST:
         finish_game(pg, J, gid)
     st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
@@ -146,8 +153,46 @@ with sync_playwright() as p:
     ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=sung].got')"), 'hub shows the Sing-Along sticker')
     pg.screenshot(path=O + f'{W}_hub_sing.png')
     ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam') and (st.get('rd25') or {}).get('umbrella')==1, 'progress kept after singing')
+    # Places: Sam's garage story, helmets on blades and the rink, then finish all places
+    J("RD25W.openPlace(RD25W.PLACES.find(p=>p.id==='gar'))"); pg.wait_for_timeout(500); J(CLR)
+    ok(J("document.getElementById('story').classList.contains('on') && (document.querySelector('#story .st-title')||{}).textContent===\"Sam's Garage\""), "Sam's Garage story opens")
+    ok(J("document.getElementById('story').style.backgroundImage.includes('rd25/garage')"), 'garage story uses the modern garage')
+    pg.screenshot(path=O + f'{W}_place_gar.png')
+    for i in range(8):
+        if J("document.getElementById('play')&&play.classList.contains('on')") or J("document.getElementById('intro')&&intro.classList.contains('on')"):
+            break
+        J("document.getElementById('stNext')&&stNext.click()"); pg.wait_for_timeout(250)
+    if J("document.getElementById('intro')&&intro.classList.contains('on')"):
+        J("JLP.go()"); pg.wait_for_timeout(400)
+    ok(J("document.getElementById('play')&&play.classList.contains('on')"), 'garage story leads into the garage game')
+    J("document.getElementById('pHome')&&pHome.click()"); pg.wait_for_timeout(400)
+    ok(J("document.getElementById('rdhub')&&rdhub.classList.contains('on')"), 'pHome from a place game returns to the hub')
+    def helm_ok(place_id, pose_label):
+        J(f"RD25W.openPlace(RD25W.PLACES.find(p=>p.id==='{place_id}'))"); pg.wait_for_timeout(400); J(CLR)
+        info = J("""(()=>{
+          const els=[...document.querySelectorAll('#stA,#stB')].filter(e=>e && (e.classList.contains('jun')||e.dataset.c==='juniper'));
+          const el=els[0]; if(!el) return {ok:false, why:'no-jun'};
+          const svg=el.querySelector('svg'); const img=el.querySelector('img');
+          const t=svg?getComputedStyle(svg).transform:'none';
+          const mir=/matrix\\(\\s*-/.test(t)||/scaleX\\(\\s*-/.test(t);
+          return {ok: !!svg && !mir && !img, hasSvg:!!svg, mir, src: img&&img.src};
+        })()""")
+        ok(info.get('ok'), f'Juniper wears the official helmet for {pose_label} and is not mirrored {info}')
+        pg.screenshot(path=O + f'{W}_place_{place_id}.png')
+        J("RD25W.openHub()"); pg.wait_for_timeout(300); J(CLR)
+    helm_ok('blades', 'seaside blades')
+    helm_ok('rink', 'the rink')
+    for gid in PLACES:
+        finish_game(pg, J, gid)
+    st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
+    plays = (st.get('rd25') or {}).get('plays') or {}
+    ok(all(plays.get(g) for g in PLACES), f'all PR places marked in rd25.plays {plays}')
+    ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam') and (st.get('rd25') or {}).get('umbrella')==1, 'progress kept after the places')
+    J("RD25W.openHub()"); pg.wait_for_timeout(400); J(CLR)
+    ok(J("[...document.querySelectorAll('#rdBtns .rd-b.place.got')].length>=7"), 'hub stars all seven places')
+    pg.screenshot(path=O + f'{W}_hub_places.png')
     # generators
-    gen = J("""(()=>{const out=[]; const ids=""" + json.dumps(GAMES + FAST) + """;
+    gen = J("""(()=>{const out=[]; const ids=""" + json.dumps(GAMES + FAST + PLACES) + """;
       for (const id of ids){ const a=CONTENT.BY[id]; if(!a){out.push([id,'missing']); continue;}
         for(let s=1;s<=40;s++){ CONTENT.setSeed(s*97+id.length); for (const it of CONTENT.makeItems(a)){
         if(it.type!=='choice') continue;

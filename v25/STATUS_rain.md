@@ -10,3 +10,6 @@ Build 20261205104053-ada8aa. Charco, Nimbus, Iris; garage/cafe/Baldwin/golf/rink
 
 ## 2026-12-05 12:01 ET — Flor songs + Fast Math
 Build 20261205115543-af8a79. Sing with Flor (5 sung jingles + Sing-Along sticker). Isa Lightning Math + Marcus Spot the Trap (Lightning Math / Trap Spotter stickers). trd 0 fails at 1180, 390, 820. Whisper: win and lullaby 1.0; count heard clearly (digits vs words on one model, Aspen on medium); phonics and Spanish rain shipped with minor vowel/Spanish-word blur (see QC_RAINY.md). Next run: PR places, then Grumble boss, then relics/trophy/passport/coloring.
+
+## 2026-12-05 12:20 ET — PR places
+Build 20261205121432-27a8e2. Seven place stories + games with Isa, Coquí, Sam, Marcus, Flor, Juniper in rain gear, and Baldwin friends in raincoats. Helmets on for blades and the rink; Juniper never mirrored. Sticker row sits at the top of the hub and stays sticky while the list scrolls. trd 0 fails at 1180, 390, 820. Next: Grumble boss, then relics / trophy / passport / coloring.
