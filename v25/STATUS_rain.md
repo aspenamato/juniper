@@ -2,3 +2,8 @@
 
 ## 2026-12-05 09:54 ET Slice 1 ready to push
 Build 20261205091634-a5cd15. trd 0 fails x3, tpass 90/90, tfit/tstk/trw green. Fast Math planned for Slice 2 (t128u).
+
+
+## Slice 2 (t128u) — 10:40 ET
+Build 20261205104053-ada8aa. Charco, Nimbus, Iris; garage/cafe/Baldwin/golf/rink/blades; Lightning Math + Spot the Trap stickers. 628 new VO clips. storyGen leak fix, official skate helmet on rink/blades. Baldwin raincoat group art deferred to Slice 3. trd 390 FAILS 0; tpass 1180/390 90/90; tfit 1180 FAILS 0; remaining suite running.
+- 2026-12-05 11:15 ET t130u/t131u: PR Slice 1 recast ready to push (build 20261205111009-366e84). Isa+Flor+Grumble, rain gear, Flor sung invite, Slice 2 add() gated, Juniper sky-line + full-color fix. Do not ship NYC Slice 2 cast.

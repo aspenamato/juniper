@@ -177,3 +177,39 @@ Taught calmly, never as a gotcha. Marcus: "Patience, Aspen."
 ## Art and QC
 
 Glossy soft-3D Pixar. Save sources under `v25/art/` and `art/rd25/`, `art/chars/drizzle_*` and so on. Sheets: `v25/qc/rain_s<n>_{1180,390,820}.jpg` plus crop sheets. Check Juniper is never mirrored, Teri stays non-revealing, GiGi has no earmuffs, Sam is never scary, Grumble is grumpy-cute not frightening, and helmets stay on for skate and blade scenes.
+
+
+---
+
+## t130u / t131u — Puerto Rico rework (do not ship the NYC Slice 2 as built)
+
+Setting moves to the family's San Juan area. Live Slice 1 is replaced in place. `ST.rd25` stays merge-only; a Magic Umbrella already earned is kept.
+
+### Setting (Puerto Rico)
+
+Tropical downpour at home (Sam in the modern garage); Old San Juan blue cobblestones, colorful houses, El Morro; El Yunque waterfalls and the coquí chorus; Condado / the beach after the storm with a rainbow; Dorado Beach golf in the rain (puddle hazards); Baldwin School indoor recess with Valentina, Nikko, Landen, Olivia and Sofia (black curly hair); roller blading on a seaside path once it dries (helmets on); indoor ice as a rink visit. Spanish with Puerto Rican flavor.
+
+### Cast changes
+
+**Drop entirely** (art, voices, copy, stickers, hub art): Drizzle, Ripple, Bolt, Charco, Nimbus, Iris.
+
+**Keep and grow:** Grumble the cloud (more central; optional puffy baby-cloud helpers, one per subject later). Sam the spider as a main helper. Existing Coquí (American `coq` / `ecoq`) as the Spanish guide. Juniper (never mirrored), Marcus ("Patience, Aspen." on every hint), Toulouse, Teddy, Marengo (riding gear), Teri (glam, non-revealing), Baldwin friends.
+
+**New lead guide — Isa la Iguana.** Glossy Pixar-cute green Puerto Rican iguana, big friendly eyes, tiny yellow rain hat and a little raincoat. Voice: bright warm American girl (plan: `en-US-JennyNeural`, distinct rate/pitch; Spanish `es-PR-KarinaNeural`). She/her.
+
+**New singing guide — Flor (Lucia la Flamboyán).** Glossy Pixar-cute red-orange flamboyán flower, sweet face, petal hair, tiny leaf rain hat. She *sings* short 5–15s jingles (story intro, skip-counting 2s/5s/10s, vowels/phonics, a Spanish rain song, win cheers, a calm-breath lullaby) and invites Aspen to sing along. Sticker: Sing-Along (`rd_sing`). Voice: bright young female. Songs must be pitched to a real melody (not spoken TTS). If a jingle is off-key, do not ship it.
+
+### Rain gear
+
+Aspen: light-brown braided pigtails, hazel eyes, shiny pink raincoat over the princess look, pink boots, pink rain hat; black sparkle KEP helmet (strap under the chin) when skating or blading; riding gear on Marengo.
+Juniper: little raincoat, hat and boots; crooked LEFT ear always on the viewer's right; never mirrored.
+Clouds in the scenery. Optional tiny rain hat for Sam.
+
+### Push order
+
+1. **PR Slice 1 (first live push):** rewrite the live tile, hub, intro story, six starter games, Magic Umbrella; new Isa + Flor + rain-gear art; San Juan home-rain backdrop; drop the old new-cast from the UI; keep `ST.rd25` / umbrella. Formal QC + whisper, then push.
+2. Places (garage, Old San Juan, El Yunque, beach, Dorado golf, Baldwin raincoat group, rink, seaside blades) + Fast Math.
+3. Grumble boss.
+4. Relics, trophy case, passport, coloring.
+5. Full suite + real qa_all.
+

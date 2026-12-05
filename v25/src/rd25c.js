@@ -13,7 +13,7 @@ RD25.words = () => {
   if (k === 'cvc') {
     const sets = [['wet', 'net', 'pet'], ['mud', 'bud', 'cup'], ['hat', 'cap', 'cat'], ['pan', 'pen', 'pin'], ['top', 'tap', 'tip']];
     const g = pick(sets); const ans = g[0];
-    return choice(`Drizzle hears a rainy word. Which word is ${ans}?`, RD25.img('drizzle', 'wave') + big(ans[0].toUpperCase() + ans.slice(1).replace(/./g, ' _')), RD25.word(g), ans,
+    return choice(`Isa hears a rainy word. Which word is ${ans}?`, RD25.img('isa', 'wave') + big(ans[0].toUpperCase() + ans.slice(1).replace(/./g, ' _')), RD25.word(g), ans,
       'Say each sound slowly, then blend them together. Look at the first letter.', { kind: 'word', k });
   }
   if (k === 'dig') {
@@ -26,7 +26,7 @@ RD25.words = () => {
       ['when', 'W H together make one sound. Which word starts with that sound?', ['when', 'win', 'hen']]
     ];
     const [ans, say, opts] = pick(qs);
-    return choice(say, RD25.img('drizzle', 'idle') + big(ans[0].toUpperCase() + '_'.repeat(ans.length - 1)), RD25.word(opts), ans,
+    return choice(say, RD25.img('isa', 'idle') + big(ans[0].toUpperCase() + '_'.repeat(ans.length - 1)), RD25.word(opts), ans,
       'Listen for the special letter team. Two letters can make one sound.', { kind: 'word', k });
   }
   if (k === 'vocab') {
@@ -37,7 +37,7 @@ RD25.words = () => {
       ['splash', 'The sound your boot makes in a puddle is…', ['splash', 'hush', 'snap']]
     ];
     const [ans, say, opts] = pick(qs);
-    return choice(say, RD25.img('drizzle', 'point' in {} ? 'wave' : 'wave') + big('?'), RD25.word(opts), ans,
+    return choice(say, RD25.img('isa', 'point' in {} ? 'wave' : 'wave') + big('?'), RD25.word(opts), ans,
       'Picture the park in the rain. Which word fits the picture in your mind?', { kind: 'word', k });
   }
   const sents = [
@@ -46,7 +46,7 @@ RD25.words = () => {
     ['My coat keeps me warm.', 'coat', 'Read the sentence. What keeps me warm?', ['coat', 'kite', 'cake']]
   ];
   const [sent, ans, say, opts] = pick(sents);
-  return choice(say, RD25.img('drizzle', 'idle') + `<div class="sent rd25sent">${esc(sent)}</div>`, RD25.word(opts), ans,
+  return choice(say, RD25.img('isa', 'idle') + `<div class="sent rd25sent">${esc(sent)}</div>`, RD25.word(opts), ans,
     'Read the whole sentence slowly. Then look for the word that answers the question.', { kind: 'word', k: 'sent' });
 };
 
@@ -68,18 +68,18 @@ RD25.lluvia = () => {
   if (k === 'num') {
     const n = int(1, 20); const ans = n;
     const wrong = [n + 1, n - 1, n + 2, n + 5].filter(v => v >= 1 && v <= 20 && v !== n).slice(0, 2);
-    return choice(`Lola counts in the rain. «${RD25.NUMES[n]}». What number is that?`, RD25.img('lola', 'wave') + big(`«${RD25.NUMES[n]}»`), valOpts([ans, ...wrong]), ans,
+    return choice(`Coquí counts in the rain. «${RD25.NUMES[n]}». What number is that?`, RD25.img('coqui', 'wave') + big(`«${RD25.NUMES[n]}»`), valOpts([ans, ...wrong]), ans,
       'Listen to the Spanish number. Count up from one if you need to.', { kind: 'numes', n });
   }
   if (k === 'color') {
     const [es, en] = pick(RD25.COLRES);
     const opts = [en, ...sample(RD25.COLRES.map(x => x[1]).filter(x => x !== en), 2)];
-    return choice(`What color is «${es}»?`, RD25.img('lola', 'idle') + big(`«${es}»`), RD25.word(opts), en,
+    return choice(`What color is «${es}»?`, RD25.img('coqui', 'idle') + big(`«${es}»`), RD25.word(opts), en,
       'Say the Spanish color out loud. Which English color matches it?', { kind: 'color' });
   }
   const [es, en, h] = pick(RD25.SPAN);
   const opts = [en, ...sample(RD25.SPAN.map(x => x[1]).filter(x => x !== en), 2)];
-  return choice(`Lola says «${es}». What does that mean?`, RD25.img('lola', 'wave') + big(`«${es}»`), RD25.word(opts), en, h, { kind: 'span', es });
+  return choice(`Coquí says «${es}». What does that mean?`, RD25.img('coqui', 'wave') + big(`«${es}»`), RD25.word(opts), en, h, { kind: 'span', es });
 };
 
 // Math: add/sub within 20, make-ten, skip count, compare, word problems
@@ -87,20 +87,20 @@ RD25.dropsQ = () => {
   const k = pick(['add', 'sub', 'ten', 'skip', 'cmp', 'wp']);
   if (k === 'add' || k === 'sub') {
     let a, b, ans, say, expr;
-    if (k === 'add') { a = int(2, 12); b = int(1, Math.min(9, 20 - a)); ans = a + b; expr = `${a}+${b}`; say = `Ripple sees ${a} raindrops, then ${b} more. How many in all?`; }
-    else { a = int(8, 18); b = int(1, Math.min(8, a - 1)); ans = a - b; expr = `${a}-${b}`; say = `Ripple had ${a} raindrops. ${b} slipped away. How many are left?`; }
+    if (k === 'add') { a = int(2, 12); b = int(1, Math.min(9, 20 - a)); ans = a + b; expr = `${a}+${b}`; say = `Isa sees ${a} raindrops, then ${b} more. How many in all?`; }
+    else { a = int(8, 18); b = int(1, Math.min(8, a - 1)); ans = a - b; expr = `${a}-${b}`; say = `Isa had ${a} raindrops. ${b} slipped away. How many are left?`; }
     const show = k === 'add' ? RD25.drops(a) + `<span class="rd25plus">+</span>` + RD25.drops(b) : RD25.drops(a) + `<span class="rd25plus">− ${b}</span>`;
-    return choice(say, RD25.img('ripple', 'wave') + show, valOpts([ans, ans + 1, ans > 1 ? ans - 1 : ans + 2, ans + 2].slice(0, 3)), ans,
+    return choice(say, RD25.img('isa', 'wave') + show, valOpts([ans, ans + 1, ans > 1 ? ans - 1 : ans + 2, ans + 2].slice(0, 3)), ans,
       k === 'add' ? 'Start at the first number. Count on by ones for the second number.' : 'Start at the first number. Count back by ones.', { kind: 'arith', expr });
   }
   if (k === 'ten') {
     const a = int(1, 9); const ans = 10 - a; const expr = `10-${a}`;
-    return choice(`Make ten with Ripple! ${a} and what make ten?`, RD25.img('ripple', 'idle') + big(`${a} + ? = 10`), valOpts([ans, ans + 1, ans > 1 ? ans - 1 : ans + 2]), ans,
+    return choice(`Make ten with Isa! ${a} and what make ten?`, RD25.img('isa', 'idle') + big(`${a} + ? = 10`), valOpts([ans, ans + 1, ans > 1 ? ans - 1 : ans + 2]), ans,
       'Ten is a full ten-frame. How many empty spaces are left?', { kind: 'arith', expr });
   }
   if (k === 'skip') {
     const step = pick([2, 5, 10]); const start = step; const seq = [0, 1, 2, 3].map(i => start + step * i); const b = pick([1, 2, 3]); const ans = seq[b];
-    return choice(`Count by ${step === 2 ? 'twos' : step === 5 ? 'fives' : 'tens'} with the raindrops. What number is missing?`, RD25.img('ripple', 'cheer') + big(seq.map((v, i) => i === b ? '?' : v).join(', ')),
+    return choice(`Count by ${step === 2 ? 'twos' : step === 5 ? 'fives' : 'tens'} with the raindrops. What number is missing?`, RD25.img('isa', 'cheer') + big(seq.map((v, i) => i === b ? '?' : v).join(', ')),
       valOpts([ans, ans + step, ans > step ? ans - step : ans + step * 2]), ans,
       `Hop by ${step === 2 ? 'twos' : step === 5 ? 'fives' : 'tens'}. Add that many to the number before the blank.`, { kind: 'skip', step, seq, blank: b });
   }
@@ -112,7 +112,7 @@ RD25.dropsQ = () => {
       'Count the drops in each puddle. The bigger count has more.', { kind: 'cmp', a, b });
   }
   const a = int(4, 9), b = int(2, 8), ans = a + b, expr = `${a}+${b}`;
-  return choice(`A puddle holds ${a} drops. Then ${b} more drops fall in. How many drops now?`, RD25.img('ripple', 'wave') + big(`${a} + ${b}`), valOpts([ans, a, b, ans + 1].slice(0, 3)), ans,
+  return choice(`A puddle holds ${a} drops. Then ${b} more drops fall in. How many drops now?`, RD25.img('isa', 'wave') + big(`${a} + ${b}`), valOpts([ans, a, b, ans + 1].slice(0, 3)), ans,
     'This is a putting-together story. Add the two numbers.', { kind: 'arith', expr });
 };
 
@@ -196,19 +196,19 @@ RD25.path = () => {
   const opts = RD25.word([ans, ...wrongs.slice(0, 2)]);
   const kind = pick(['path', 'debug', 'ifrain']);
   if (kind === 'ifrain') {
-    return choice('Bolt wants a rule. If the next square is a puddle, what should Bolt do?', RD25.img('bolt', 'wave') + RD25.gridHtml(n, start, goal, puddles) + `<div class="rd25hintline">★ is Bolt. ✿ is the flower. 💧 is a puddle.</div>`,
+    return choice('Sam wants a rule. If the next square is a puddle, what should Sam do?', RD25.img('sam', 'wave') + RD25.gridHtml(n, start, goal, puddles) + `<div class="rd25hintline">★ is Sam. ✿ is the flower. 💧 is a puddle.</div>`,
       RD25.word(['go around it', 'jump in', 'turn off']), 'go around it',
       'A puddle is a block. A good program stays out of blocks and finds another way.', { kind: 'code', rule: 1 });
   }
   const say = kind === 'debug'
-    ? 'Bolt wrote a path, but it steps in a puddle. Which path gets Bolt to the flower and stays dry?'
-    : 'Help Bolt walk to the flower. Stay out of the puddles. Which commands work?';
-  return choice(say, RD25.img('bolt', 'idle') + RD25.gridHtml(n, start, goal, puddles) + `<div class="rd25hintline">★ start. ✿ flower. 💧 puddle. Up means toward the top of the grid.</div>`,
+    ? 'Sam wrote a path, but it steps in a puddle. Which path gets Sam to the flower and stays dry?'
+    : 'Help Sam walk to the flower. Stay out of the puddles. Which commands work?';
+  return choice(say, RD25.img('sam', 'idle') + RD25.gridHtml(n, start, goal, puddles) + `<div class="rd25hintline">★ start. ✿ flower. 💧 puddle. Up means toward the top of the grid.</div>`,
     opts, ans, 'Start at the star. Move one square at a time. Do not step on a puddle or leave the grid.', { kind: 'code', cmds: good.join('') });
 };
 
 // Kid-sized stoicism with Marcus
-RD25.calm = () => {
+RD25.calm = () => { /* marcus images restored below */
   const qs = [
     ['We cannot stop the rain. What CAN we choose?', 'our boots', ['our boots', 'the clouds', 'the thunder'], 'Some things are up to us, and some things are not. Clothes and kind choices are up to us.'],
     ['The thunder is loud. What is a calm first step?', 'count to three', ['count to three', 'a big shout', 'covering both ears and hiding all day'], 'Give your body a quiet moment to feel safe again.'],
@@ -220,12 +220,268 @@ RD25.calm = () => {
   return choice(say, RD25.img('marcus', 'idle') + big('A calm thought'), RD25.word(opts), ans, h, { kind: 'stoic' });
 };
 
-add('rd_words', 'read', 'Rain Words with Drizzle', 'drizzle', 'Rainy words, letter teams, and little sentences.', 'rain', RD25.words);
-add('rd_lluvia', 'spanish', '«Lluvia» Words', 'lola', 'Spanish rain words, numbers and colors.', 'rain', RD25.lluvia);
-add('rd_drops', 'math', "Ripple's Raindrops", 'ripple', 'Add, subtract, make ten, and count the drops.', 'rain', RD25.dropsQ);
+add('rd_words', 'read', 'Rain Words with Isa', 'isa', 'Rainy words, letter teams, and little sentences.', 'rain', RD25.words);
+add('rd_lluvia', 'spanish', '«Lluvia» Words', 'coqui', 'Spanish rain words, numbers and colors.', 'rain', RD25.lluvia);
+add('rd_drops', 'math', "Isa's Raindrops", 'isa', 'Add, subtract, make ten, and count the drops.', 'rain', RD25.dropsQ);
 add('rd_logic', 'logic', 'Rainy Puzzles', 'marcus', 'Patterns, odd one out, and if-then thinking.', 'rain', RD25.logic);
-add('rd_path', 'logic', "Bolt's Puddle Path", 'bolt', 'Give Bolt commands. Stay out of the puddles!', 'rain', RD25.path);
+add('rd_path', 'logic', "Sam's Puddle Path", 'sam', 'Give Sam commands. Stay out of the puddles!', 'rain', RD25.path);
 add('rd_calm', 'logic', "Marcus's Calm Breath", 'marcus', 'We cannot stop the rain. We can choose our boots.', 'rain', RD25.calm, 4);
+
+
+// ----- Slice 2: Fast Math (Isa) and Spot the Trap (Marcus), plus place games -----
+RD25.coins = n => `<div class="rd25row">${Array.from({length:n},()=>'<span class="rd25chip">¢</span>').join('')}</div>`;
+RD25.fast = () => {
+  const k = pick(['ten','dbl','nine','tens','turn','fam','zero','pct','half','money','round','comp','clock','golf','laps']);
+  if (k === 'ten') {
+    const a = pick([8,7,9,6]); const b = pick([5,4,6,3].filter(x => a+x<=20 && a+x>=10)); const ans = a+b;
+    return choice('Isa uses a make-ten trick. What is the total?', RD25.img('isa','wave')+big(`${a} + ${b}`), valOpts([ans, a+b-1, 10]), ans,
+      'Split the smaller number so the first number can fill a ten. Then add what is left.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  if (k === 'dbl') {
+    const d = pick([4,5,6,7,8]); const ans = d+d+1;
+    return choice('Near-doubles! What is this sum?', RD25.img('isa','cheer')+big(`${d} + ${d+1}`), valOpts([ans, d+d, ans+1]), ans,
+      'Think of the double first. Then add one more.', {kind:'arith', expr:`${d}+${d+1}`});
+  }
+  if (k === 'nine') {
+    const a = pick([6,7,8,12,15]); const add = pick([true,false]);
+    const ans = add ? a+9 : a-9; const expr = add ? `${a}+9` : `${a}-9`;
+    return choice(add ? 'A plus-nine trick. What is the answer?' : 'A minus-nine trick. What is the answer?', RD25.img('isa','idle')+big(expr),
+      valOpts([ans, add?a+10:a-10, add?a+8:a-8]), ans,
+      add ? 'Add ten, then take away one.' : 'Take away ten, then add one back.', {kind:'arith', expr});
+  }
+  if (k === 'tens') {
+    const a = pick([20,30,40,50]); const b = pick([10,20,30]); const ans = a+b;
+    return choice('Adding tens. What is the new number?', RD25.img('isa','wave')+big(`${a} + ${b}`), valOpts([ans, a+b-10, a+b+10]), ans,
+      'Only the tens digit changes. Count the tens, then write the same ones digit.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  if (k === 'turn') {
+    const a = pick([3,4,2,5]); const b = pick([8,9,7]); const ans = a+b;
+    return choice('Turn-around facts! What is the sum?', RD25.img('isa','wave')+big(`${a} + ${b}`), valOpts([ans, a, b]), ans,
+      'You can start with the bigger number and count on the smaller one. The order of addends does not change the sum.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  if (k === 'fam') {
+    const a = pick([3,4,5,6]); const b = pick([7,8,9]); const s = a+b;
+    return choice('This is a fact family. What number completes it?', RD25.img('isa','idle')+big(`${a} + ${b} = ${s}    ${s} − ${a} = ?`), valOpts([b, a, s]), b,
+      'Subtraction can be thought of as addition. The same three numbers belong together.', {kind:'arith', expr:`${s}-${a}`});
+  }
+  if (k === 'zero') {
+    const a = pick([4,6,7,9]); const times = pick([true,false]);
+    const ans = times ? a*10 : a; const show = times ? `${a} × 10` : `${a}0 ÷ 10`;
+    return choice(times ? 'Times ten. What happens to the number?' : 'Divide by ten. What is left?', RD25.img('isa','cheer')+big(show),
+      valOpts([ans, times?a:a*10, times?a+10:a-1]), ans,
+      times ? 'Times ten writes a zero on the end.' : 'Dividing by ten crosses off a zero.', {kind:'arith', expr: times?`${a}*10`:`${a*10}/10`});
+  }
+  return RD25.fast2(k);
+};
+RD25.fast2 = (k) => {
+  if (k === 'pct') {
+    const kind = pick(['10','50','25','sale','t10']);
+    if (kind==='10') {
+      const p = pick([30,50,70,200,40]); const ans = p/10;
+      return choice('Cross off a zero to find ten percent. What is ten percent of this number?', RD25.img('isa','wave')+big(`10% of ${p}`),
+        valOpts([ans, 0, p/5]), ans,
+        'Ten percent is one tenth. For a number that ends in zero, crossing off a zero finds that tenth.', {kind:'arith', expr:`${p}/10`});
+    }
+    if (kind==='50') {
+      const p = pick([8,10,12,20,40]); const ans = p/2;
+      return choice('Fifty percent is a special shortcut. What is fifty percent of this number?', RD25.img('isa','idle')+big(`50% of ${p}`),
+        valOpts([ans, p, p-1]), ans, 'Fifty percent means half.', {kind:'arith', expr:`${p}/2`});
+    }
+    if (kind==='25') {
+      const p = pick([8,12,16,20,40]); const ans = p/4;
+      return choice('Twenty-five percent is half of half. What is twenty-five percent of this number?', RD25.img('isa','wave')+big(`25% of ${p}`),
+        valOpts([ans, p/2, p/10]), ans, 'Find half, then find half of that.', {kind:'arith', expr:`${p}/4`});
+    }
+    if (kind==='t10') {
+      return choice('Careful with this one. What is ten percent of ten?', RD25.img('isa','idle')+big('10% of 10'),
+        valOpts([1, 0, 10]), 1, 'Ten percent is one tenth, even when the number is ten. Crossing off a zero from ten leaves one.', {kind:'arith', expr:'10/10'});
+    }
+    const price = pick([40,30,50,20]); const off = price/10; const ans = price-off;
+    return choice('A rain-gear shop sale! This umbrella is ten percent off. What is the new price in dollars?', RD25.img('isa','cheer')+big(`$${price}  ·  10% off`),
+      valOpts([ans, off, price]), ans,
+      'First find ten percent by crossing off a zero. Then take that amount off the price.', {kind:'arith', expr:`${price}-${off}`});
+  }
+  if (k === 'half') {
+    const a = pick([8,10,12,16,7,9]); const ans = a%2? (a-1)/2 : a/2; // half of odd: we ask "how many whole pairs" or "half then leftover"
+    if (a%2) {
+      return choice('Half of an odd number. How many whole items are in each half if we share fairly and one is left over?', RD25.img('isa','idle')+big(`half of ${a}`),
+        valOpts([ans, ans+1, a]), ans,
+        'An odd number cannot split into two equal whole numbers. Make the nearest even number under it, then halve.', {kind:'arith', expr:`(${a}-1)/2`});
+    }
+    return choice('Double or half. What is half of this number?', RD25.img('isa','wave')+big(`half of ${a}`), valOpts([ans, a*2, ans+1]), ans,
+      'Halving splits a number into two equal parts.', {kind:'arith', expr:`${a}/2`});
+  }
+  if (k === 'money') {
+    const kind = pick(['n5','d10','q4']);
+    if (kind==='n5') {
+      const n = pick([2,3,4,6]); const ans = n*5;
+      return choice('Nickels count by fives. How many cents are these nickels?', RD25.img('isa','wave')+big(`${n} nickels`), valOpts([ans, n, n*10]), ans,
+        'Each nickel is five cents. Skip-count by fives.', {kind:'arith', expr:`${n}*5`});
+    }
+    if (kind==='d10') {
+      const n = pick([2,3,4,5]); const ans = n*10;
+      return choice('Dimes count by tens. How many cents are these dimes?', RD25.img('isa','idle')+big(`${n} dimes`), valOpts([ans, n*5, n]), ans,
+        'Each dime is ten cents. Skip-count by tens.', {kind:'arith', expr:`${n}*10`});
+    }
+    return choice('How many quarters make one dollar?', RD25.img('isa','cheer')+big('$1  =  ? quarters'), valOpts([4, 2, 10]), 4,
+      'A dollar is one hundred cents. A quarter is twenty-five cents. Count twenty-five, fifty, seventy-five, one hundred.', {kind:'arith', expr:'100/25'});
+  }
+  if (k === 'round') {
+    const n = pick([17,23,28,34,41,45]); const ans = n%10>=5 ? n+(10-n%10) : n-(n%10);
+    const other = ans === 20 ? 30 : 20;
+    return choice('Round to the nearest ten to estimate. What is the nearest ten?', RD25.img('isa','idle')+big(String(n)), valOpts([ans, n, other]), ans,
+      'Look at the ones digit. Five or more goes up to the next ten. Four or less stays at the ten you are on.', {kind:'arith', expr: String(ans)});
+  }
+  if (k === 'comp') {
+    const a = pick([19,29,18]); const b = pick([6,7,5]); const ans = a+b;
+    return choice('A compensation trick. What is the sum?', RD25.img('isa','wave')+big(`${a} + ${b}`), valOpts([ans, a+b-1, a+1]), ans,
+      'Push the first number up to the next ten, and take that same one off the second number. Then add.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  if (k === 'clock') {
+    const n = pick([2,3,4,6]); const ans = n*5;
+    return choice('The clock trick for times five. If the short hand is at this number, how many minutes?', RD25.img('isa','idle')+big(`× 5    ${n}`), valOpts([ans, n, n*10]), ans,
+      'Each number on the clock is a jump of five minutes.', {kind:'arith', expr:`${n}*5`});
+  }
+  if (k === 'golf') {
+    const par = pick([3,4,5]); const strokes = par + pick([-1,0,1,2]);
+    const ans = strokes < par ? 'under par' : strokes > par ? 'over par' : 'par';
+    return choice(`Aspen's hole is par ${par}. She took ${strokes} strokes. How did she score?`, RD25.img('isa','cheer')+big(`par ${par}  ·  ${strokes} strokes`),
+      RD25.word(['under par','par','over par']), ans,
+      'Compare her strokes with the number on the card. Fewer means she did better than the card. More means she needed extra strokes. Matching the card means she is even.', {kind:'golf', par, strokes});
+  }
+  const laps = pick([2,3,4,5]); const each = 10; const ans = laps*each;
+  return choice('Skating laps of ten steps. How many steps in all?', RD25.img('isa','wave')+big(`${laps} laps of ${each}`), valOpts([ans, laps, each]), ans,
+    'Each lap is ten. Times ten writes a zero on the end of the lap count.', {kind:'arith', expr:`${laps}*10`});
+};
+
+RD25.trap = () => {
+  const qs = [
+    ['A number line starts at 5, then hops 3 spaces forward. What number do we land on?', 8, [8, 7, 9],
+      'Do not count the starting box as a hop. The hops are the jumps, not the place you begin.'],
+    ['Four puddles sit in a line. How many gaps are between them?', 3, [3, 4, 5],
+      'Fence-post thinking: the gaps are one less than the puddles in a single line.'],
+    ['Juniper has 9 golf balls. Aspen has 6. How many more does Juniper have?', 3, [3, 15, 9],
+      'How many more means you compare. Take the smaller from the larger.'],
+    ['There were 8 cocoa cups. 3 were left on the table. How many were taken?', 5, [5, 11, 3],
+      'The word left can mean what remains, but the question asks how many were taken. Think about the story, not just the keyword.'],
+    ['Which subtraction is the same as 8 take away 3?', '8 − 3', ['8 − 3', '3 − 8', '8 + 3'],
+      'Order matters in subtraction. The first number is the start amount.'],
+    ['Which number is forty-two?', 42, [42, 402, 420],
+      'Forty-two is four tens and two ones, not a four, a zero, and a two.'],
+    ['Which number is bigger, 19 or 91?', 91, [91, 19, 90],
+      'Look at the tens place first. A bigger digit in the ones place does not always make a bigger number.'],
+    ['What is ten percent of ten?', 1, [1, 0, 10],
+      'Ten percent is one tenth. One tenth of ten is one, not zero.'],
+    ['A 6 can look like a 9 if it is flipped. Which number is really sixty-nine?', 69, [69, 96, 66],
+      'Slow down and check the tens and ones. Do not let a flipped digit trick you.'],
+    ['Half of 9 whole cookies, if we only share whole cookies and one is left over. How many whole cookies does each friend get?', 4, [4, 5, 9],
+      'Nine is odd, so it does not split into two equal whole numbers. Four and four, with one left over.'],
+    ['19 + 21 is close to which estimate?', 40, [40, 30, 50],
+      'Round each number to the nearest ten, then add. Estimating is a way to check if an answer is sensible.']
+  ];
+  const [say, ans, opts, h] = pick(qs);
+  const o = typeof ans === 'number' ? valOpts(opts) : RD25.word(opts);
+  return choice('Spot the trap! ' + say, RD25.img('marcus','idle') + big('?'), o, ans, h, {kind:'trap'});
+};
+
+RD25.gar = () => {
+  const k = pick(['cnt','kind']);
+  if (k==='cnt') {
+    const a = pick([4,5,6,8]); const b = pick([2,3,4]); const ans=a+b;
+    return choice('In Sam\'s dry garage, Aspen sees these rain boots, then these skates. How many things in all?', RD25.img('sam','wave')+big(`${a} + ${b}`), valOpts([ans,a,b]), ans,
+      'Put the two groups together. Count on from the first number.', {kind:'arith', expr:`${a}+${b}`});
+  }
+  return choice('A little garage friend looks shy. What is a kind first step?', 'ask if he is okay', RD25.word(['ask if he is okay','yell','chase him']), 'ask if he is okay',
+    'Kindness is gentle. We never hurt a living thing. We can say hello, and help him feel safe.', {kind:'kind'});
+};
+
+RD25.cafe = () => {
+  const k = pick(['coin','span','add']);
+  if (k==='span') {
+    const qs = [
+      ['cocoa', 'Coquí says «cacao». In the café, what are we sipping?', ['cocoa','water','soup']],
+      ['please', 'Coquí says «por favor». What does that mean?', ['please','goodbye','thank you']],
+      ['thank you', 'Coquí says «gracias». What does that mean?', ['thank you','hello','please']]
+    ];
+    const [ans,say,opts]=pick(qs);
+    return choice(say, RD25.img('coqui','wave')+RD25.img('nicolo','idle'), RD25.word(opts), ans,
+      'Listen to the Spanish phrase. Think of a kind café word.', {kind:'span'});
+  }
+  if (k==='coin') {
+    const d = pick([1,2,3]); const n = pick([1,2]); const ans = d*10+n*5;
+    return choice("Old Nicolò's café coins. These dimes and nickels make how many cents?", RD25.img('nicolo','wave')+big(`${d} dimes and ${n} nickels`), valOpts([ans, d*10, n*5]), ans,
+      'Dimes are ten cents. Nickels are five cents. Add the two amounts.', {kind:'arith', expr:`${d}*10+${n}*5`});
+  }
+  const a=pick([4,5,6]), b=pick([3,4,5]), ans=a+b;
+  return choice('A cocoa is this many dollars, and a pastry is this many more. What is the total?', RD25.img('nicolo','idle')+big(`$${a} + $${b}`), valOpts([ans,a,b]), ans,
+    'Add the two prices. Start with the bigger one if you like.', {kind:'arith', expr:`${a}+${b}`});
+};
+
+RD25.bald = () => {
+  const qs = [
+    ['Valentina, Nikko, Landen, and Olivia are playing. Who is the odd one out if the next friend is a dog?', 'Toulouse', ['Toulouse','Sofia','Valentina'], 'The first names are Aspen\'s school friends. Which one is not a Baldwin classmate?'],
+    ['If indoor recess starts, what do we do first?', 'come inside', ['come inside','run into the rain','stay on the wet field'], 'The rain is outside. A safe then follows the if.'],
+    ['Isa sees the pattern red, blue, red, blue. What comes next?', 'red', ['red','green','yellow'], 'Look at what repeats. Name the next color in the same pattern.']
+  ];
+  const [say,ans,opts,h]=pick(qs);
+  return choice(say, RD25.img('marcus','wave')+RD25.img('valentina','idle'), RD25.word(opts), ans, h, {kind:'bald'});
+};
+
+RD25.golfQ = () => {
+  const k = pick(['par','haz','add']);
+  if (k==='par') {
+    const par=pick([3,4,5]); const s=par+pick([-1,0,1]); const ans=s<par?'under par':s>par?'over par':'par';
+    return choice(`This hole is par ${par}. Aspen took ${s} strokes. How did she score?`, RD25.img('isa','wave')+big(`par ${par}  ·  ${s}`),
+      RD25.word(['under par','par','over par']), ans, 'Compare her strokes with the number on the card. Fewer means she did better than the card. More means she needed extra strokes. Matching the card means she is even.', {kind:'golf'});
+  }
+  if (k==='haz') {
+    return choice('A puddle sits in front of the hole. In golf, that puddle is a…', RD25.img('isa','idle')+big('💧'),
+      RD25.word(['water hazard','tee','medal']), 'water hazard',
+      'Think of a watery trouble on the course. It is not the starting tee, and it is not a prize.', {kind:'golf'});
+  }
+  const a=pick([3,4,5]), b=pick([4,5,3]), ans=a+b;
+  return choice('Two holes, two scores. How many strokes in all?', RD25.img('isa','cheer')+big(`${a} + ${b}`), valOpts([ans,a,b]), ans,
+    'Add the two hole scores. That is her total for those holes.', {kind:'arith', expr:`${a}+${b}`});
+};
+
+RD25.rinkQ = () => {
+  const k = pick(['helm','laps','pat']);
+  if (k==='helm') {
+    return choice('Before Aspen steps on the ice, what must be on, with the strap under her chin?', 'her helmet',
+      RD25.word(['her helmet','a raincoat','golf shoes']), 'her helmet',
+      'Ice skating is safer with a helmet. The strap stays under her chin.', {kind:'gear'});
+  }
+  if (k==='laps') {
+    const n=pick([2,3,4,5]); const ans=n*5;
+    return choice('Each skating lap is counted by fives. How many counts after these laps?', RD25.img('isa','wave')+big(`${n} laps × 5`), valOpts([ans,n,n*10]), ans,
+      'Skip-count by fives once for each lap. The clock trick is the same jump.', {kind:'arith', expr:`${n}*5`});
+  }
+  return choice('The pattern on the ice is glide, stop, glide, stop. What comes next?', 'glide',
+      RD25.word(['glide','spin','sit']), 'glide',
+      'Look at what repeats. Name the next move in the same pattern.', {kind:'seq'});
+};
+
+RD25.bladeQ = () => {
+  const k = pick(['helm','path','ten']);
+  if (k==='helm') {
+    return choice('After the storm we roller-blade. What must stay on the whole time?', 'her helmet',
+      RD25.word(['her helmet','an umbrella in both hands','bare feet']), 'her helmet',
+      'The helmet stays on for roller blading, with the strap under her chin, even when the path is drying.', {kind:'gear'});
+  }
+  if (k==='ten') {
+    const n=pick([2,3,4,6]); const ans=n*10;
+    return choice('The drying path is marked in tens. How many steps are these marks?', RD25.img('sam','wave')+big(`${n} × 10`), valOpts([ans,n,n*5]), ans,
+      'Times ten writes a zero on the end.', {kind:'arith', expr:`${n}*10`});
+  }
+  return choice('The path is still a little wet. If the next square is a puddle, what should we do?', 'go around it',
+    RD25.word(['go around it','skate straight through','take the helmet off']), 'go around it',
+    'A puddle is a block. A good path stays out of the block and finds another way. The helmet stays on.', {kind:'code'});
+};
+
+// Deferred to a later PR slice (recast with Isa / Coquí / Sam; do not register, or Rainbow Garden / Play Shelves can open dropped guides).
+// add('rd_fast' ... ripple); add('rd_trap' ...); add('rd_gar' ...); add('rd_cafe' ...);
+// add('rd_bald' ... nimbus); add('rd_golf' ... ripple); add('rd_rink' ... ripple); add('rd_blade' ... bolt);
+
 
 RD25.hint = hint; RD25.HINTS = HINTS;
 globalThis.RD25 = RD25;

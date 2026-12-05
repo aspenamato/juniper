@@ -121,4 +121,11 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 
 - 09:54 Slice 1 voices done: 414 new clips rendered (Grumble -> en-US-EricNeural; 0 render fails). Whisper 414/414; remaining low scores are Spanish numbers heard as digits, lluvia/ll as Júbia (PR), and one Aspen line 1.00/0.98 (Espen on one model). 
 - 10:00 trd 1180/390/820 FAILS 0. tfit x3 FAILS 0. tpass 1180/390 90/90 (OLD=8821; 8773 was down). tstk 1180/390 FAILS 0. trw 1180/390 FAILS 0. QC sheets v25/qc/sheets/. Fast Math (t128u) added to RAINY_PLAN.md for Slice 2 — do not delay this Slice 1 push.
-- 10:0x pushing Slice 1, version 20261205091634-a5cd15.
+- 10:08 Slice 1 LIVE 882f4a0f / 20261205091634-a5cd15, verify_sk MATCH (index, version, vo manifest, drizzle/ripple/bolt/grumble, umbrella, park). Fast Math (t128u) is in RAINY_PLAN.md for Slice 2.
+- 10:09 Slice 2 start (t127u/t128u): Charco, Nimbus, Iris; garage/café/Baldwin/golf/rink/blades; Fast Math + Spot the Trap. Also defringe Slice 1 cutouts (no dark edges). Slice 1 remains live 882f4a0f / 20261205091634-a5cd15.
+
+- 10:40 Slice 2 QC: Charco/Nimbus/Iris + places + Fast Math built (20261205104053-ada8aa). trd 390 FAILS 0 on helmet build; tpass 1180/390 90/90; tfit 1180 FAILS 0 (suite still running). 628 new VO clips rendered (manifest 17217). Whisper of 628 still running in bg. playLines now uses storyGen so leftover timers cannot leak into the next place story; hushFx clears award reveal, FX, and leftover intros. Rink/blades stories use juniperArt helmet+skates/blades. Baldwin raincoat group art deferred to Slice 3 (existing friend art is skating outfits). Previews composited on white in v25/qc/sheets/.
+
+- 10:45 t130u+t131u: STOP Slice 2 NYC push. Rework Rainy Day to San Juan. Drop Drizzle/Ripple/Bolt/Charco/Nimbus/Iris. Keep Grumble. New guides Isa la Iguana and Flor the singing flamboyán. Rain gear for Aspen and Juniper. Do not lose ST.rd25 / umbrella.
+- 2026-12-05 11:15 ET t130u/t131u: PR Slice 1 recast ready to push (build 20261205111009-366e84). Isa+Flor+Grumble, rain gear, Flor sung invite, Slice 2 add() gated, Juniper sky-line + full-color fix. Do not ship NYC Slice 2 cast.
+- 2026-12-05 11:43 ET t130u-t132u: committing PR Rainy Day recast and pushing live. Version 20261205111009-366e84. Isa, Flor (sung invite), Grumble, rain gear, San Juan; Slice 2 add() gated. Cast/raingear/voice/hub sheets in v25/qc/sheets/. QC_RAINY.md.
