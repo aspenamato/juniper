@@ -1,0 +1,45 @@
+/* t127u Rainy Day Slice 1 */
+.t-rain{position:relative;--c1:#9ad4ff;--c2:#4a8fe8;--sh:#1d5aa8;background:linear-gradient(180deg,#c8ecff,#7ec4ff)}
+.t-rain .rdbadge{position:absolute;top:8px;right:10px;font:800 11px/1 ui-rounded,system-ui;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#6cb4ff,#7b5cff);padding:3px 8px;border-radius:999px;box-shadow:0 2px 0 rgba(30,50,120,.25)}
+.t-rain .tic{position:relative;width:86px;height:72px;background:none!important;border:0!important;box-shadow:none!important}
+.t-rain .tic img{position:absolute;bottom:0;height:118%;width:auto;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(20,40,80,.25))}
+.t-rain .tic .rd-a{left:0}.t-rain .tic .rd-d{right:-6%;height:108%}
+.rdhub{background:linear-gradient(#9ecfff,#e8f6ff)}
+.rd-wrap{position:absolute;inset:var(--tb,64px) 0 0;display:flex;flex-direction:column;min-height:0}
+@media (min-width:800px) and (orientation:landscape){.rd-wrap{flex-direction:row}}
+.rd-hero{flex:1 1 42%;min-height:28vh;background-size:cover;background-position:center 40%;position:relative}
+.rd-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(232,246,255,.92));pointer-events:none}
+.rd-panel{flex:1 1 58%;overflow:auto;padding:clamp(10px,2vmin,22px) clamp(12px,2.4vmin,28px) 24px;display:flex;flex-direction:column;gap:10px}
+.rd-h{font:900 clamp(26px,4.6vmin,44px)/1.05 ui-rounded,system-ui;color:#1d4e8a;text-align:center}
+.rd-sub{text-align:center;font:700 clamp(14px,2.1vmin,18px)/1.3 ui-rounded,system-ui;color:#3a628f}
+.rd-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vmin,14px)}
+.rd-b{position:relative;display:flex;align-items:center;gap:8px;border:0;border-radius:18px;padding:8px 12px;min-height:72px;background:#fff;box-shadow:0 4px 0 rgba(40,80,140,.16);color:#1d4e8a;font:800 clamp(16px,2.6vmin,22px)/1.15 ui-rounded,system-ui;text-align:left;cursor:pointer}
+.rd-b img{width:clamp(44px,8vmin,72px);height:clamp(44px,8vmin,72px);object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,40,.2))}
+.rd-b.story{grid-column:1/-1;justify-content:center;background:linear-gradient(#fff6,#dff3ff)}
+.rd-b.got{background:#f3fff0}
+.rd-b i{position:absolute;top:6px;right:8px;color:#e0a000;font-style:normal}
+.rd-umb{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;border-radius:16px;background:rgba(255,255,255,.7);cursor:pointer;font:800 16px/1.2 ui-rounded,system-ui;color:#4a3a8a}
+.rd-umb img{width:56px;height:56px;object-fit:contain;filter:grayscale(1) opacity(.5)}
+.rd-umb.got img{filter:none}
+.story.w-rd25 .st-card{background:rgba(255,255,255,.92)}
+.rd25i{height:clamp(90px,22vmin,160px);width:auto;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(20,40,70,.25))}
+.rd25drops{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-end;margin:6px 0}
+.rd25drops svg{width:clamp(16px,3.2vmin,28px);height:auto}
+.rd25plus{font:900 28px/1 ui-rounded,system-ui;color:#1d4e8a;margin:0 8px}
+.rd25cmp{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.rd25or{font:800 16px/1 ui-rounded,system-ui;color:#5a7aa0}
+.rd25row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rd25chip{background:#eef6ff;border-radius:12px;padding:8px 12px;font:800 18px/1 ui-rounded,system-ui;color:#1d4e8a}
+.rd25sent{font:800 clamp(20px,3.4vmin,32px)/1.3 Georgia,serif;color:#1d4e8a;text-align:center}
+.rd25grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);width:min(52vmin,280px);aspect-ratio:1;margin:8px auto;gap:3px;background:#7fb7e0;padding:4px;border-radius:10px;box-shadow:inset 0 0 0 2px #3a7eb0}
+.rd25grid i{display:grid;place-items:center;background:#f4fbff;border-radius:6px;font-style:normal;font-size:clamp(14px,3vmin,22px)}
+.rd25grid i.s{background:#fff3b0}
+.rd25grid i.g{background:#d4ffd4}
+.rd25grid i.p{background:#9ad0f5}
+.rd25hintline{text-align:center;font:700 13px/1.3 ui-rounded,system-ui;color:#4a6a88;margin-top:4px}
+.t-rain .rdbadge{left:8px;right:auto;z-index:3}
+.story.w-rd25 .st-card{position:relative;overflow:visible}
+.story.w-rd25 .st-title{position:absolute;top:max(8px,1.6vh);left:50%;transform:translateX(-50%);z-index:4;max-width:min(72%,640px);font-size:clamp(16px,3vmin,30px);padding:4px 22px;white-space:normal}
+.story.w-rd25 .st-stage{padding-top:clamp(42px,8vh,70px)}
+.story.w-rd25 .st-b.jun svg,.story.w-rd25 .st-b.jun img{transform:none}
+.rdhub{z-index:5;overflow:hidden}

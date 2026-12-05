@@ -115,3 +115,10 @@ Push plan: 3-way merge shared /workspace/juniper-learn/src changes (other worker
 - 00:16 Part2+3 built (garage2 everywhere, Best Friends story/picture/sticker sm_bff, daily greeting, win cheers, bf_pair on Passport, sam_garage coloring redone in modern garage); tsam126 0 fails x3 on devB 8831. Running suite on 8821.
 - 00:43 Parts 2+3 QC ok (sam126_* sheets); suite on 8821: tpass 88/88 x2, tfit x3, tpassfit, tstk, tskate, tstale, texit green; trw regression from part1 (#pgCele popped over chest reward) fixed: pgBusy += .rwcele/.accele/.reveal; trw 1180/390 FAILS 0. Build 20261201003600-9a1ad0. Pushing.
 - 00:45 Parts 2+3 LIVE 605206f9 / learn 20261201003600-9a1ad0, verify MATCH.
+- 08:58 t127u RAINY DAY start. Plan written v25/RAINY_PLAN.md. Slice 1 next: tile, hub, intro story, Drizzle/Ripple/Bolt, 6 games, Magic Umbrella sticker.
+
+- 09:13 Slice 1 coded (tile, hub, story, Drizzle/Ripple/Bolt/Grumble tease, 6 games, Magic Umbrella). Build 20261205091116-de2b61 then 20261205091634-a5cd15 after Grumble voice fallback (DavisNeural missing -> en-US-EricNeural -16% -6Hz). Harvest 414 new clips; render add-only 414/414 (0 fails after retry). Whisper in progress vs v25/vo_manifest_pre_rd25.json.
+
+- 09:54 Slice 1 voices done: 414 new clips rendered (Grumble -> en-US-EricNeural; 0 render fails). Whisper 414/414; remaining low scores are Spanish numbers heard as digits, lluvia/ll as Júbia (PR), and one Aspen line 1.00/0.98 (Espen on one model). 
+- 10:00 trd 1180/390/820 FAILS 0. tfit x3 FAILS 0. tpass 1180/390 90/90 (OLD=8821; 8773 was down). tstk 1180/390 FAILS 0. trw 1180/390 FAILS 0. QC sheets v25/qc/sheets/. Fast Math (t128u) added to RAINY_PLAN.md for Slice 2 — do not delay this Slice 1 push.
+- 10:0x pushing Slice 1, version 20261205091634-a5cd15.
