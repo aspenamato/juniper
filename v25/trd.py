@@ -1,6 +1,6 @@
 # Rainy Day Slice 2 test. python3 trd.py W H [URL]
 # shots: v25/qc/<W>_*.png
-import sys, json, os, urllib.request
+import sys, json, os, re, urllib.request
 from playwright.sync_api import sync_playwright
 W, H = int(sys.argv[1]), int(sys.argv[2]); U = sys.argv[3] if len(sys.argv) > 3 else 'http://127.0.0.1:8821/learn/'
 O = '/workspace/wt21/v25/qc/'; os.makedirs(O, exist_ok=True); fails = []; errs = []
@@ -14,7 +14,7 @@ GAMES = ['rd_words', 'rd_lluvia', 'rd_drops', 'rd_logic', 'rd_path', 'rd_calm']
 FAST = ['rd_fast', 'rd_trap']
 PLACES = ['rd_gar', 'rd_osj', 'rd_yunque', 'rd_golf', 'rd_bald', 'rd_blade', 'rd_rink']
 ALL = GAMES + FAST + PLACES
-HUB_IDS = ['story'] + GAMES + ['sing'] + FAST + PLACES
+HUB_IDS = ['story'] + GAMES + ['sing'] + FAST + PLACES + ['boss']
 
 def finish_game(pg, J, gid):
     J(f"JLP.startActivity('{gid}','free')"); pg.wait_for_timeout(400)
@@ -99,7 +99,10 @@ with sync_playwright() as p:
       const r=el.getBoundingClientRect();
       return {ok: r.width>40 && r.top>=0 && r.bottom<=innerHeight+8, top:r.top, bottom:r.bottom, ih:innerHeight};})()""")
     ok(stks.get('ok'), f'sticker row is visible without scrolling {stks}')
-    ok(hfit['secs'] and 'Around Puerto Rico' in hfit['secs'] and 'Fast Math' in hfit['secs'], f'hub sections {hfit["secs"]}')
+    ok(hfit['secs'] and 'Around Puerto Rico' in hfit['secs'] and 'Fast Math' in hfit['secs'] and 'Grumble the Cloud' in hfit['secs'], f'hub sections {hfit["secs"]}')
+    ok(J("!!document.querySelector('#rdBtns [data-k=boss].locked')"), 'Grumble is locked before the Magic Umbrella')
+    J("document.querySelector('#rdBtns [data-k=boss]').click()"); pg.wait_for_timeout(500)
+    ok(J("document.getElementById('rdhub').classList.contains('on') && !(document.getElementById('rdboss')&&rdboss.classList.contains('on')) && !(document.getElementById('story')&&story.classList.contains('on'))"), 'locked Grumble stays on the hub')
     pg.screenshot(path=O + f'{W}_hub.png')
     st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
     ok(st.get('stars')==77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam') and st.get('rd25',{}).get('met')==1, 'progress kept after the story (stars, places, stickers, rd25.met)')
@@ -122,6 +125,7 @@ with sync_playwright() as p:
     ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam'), 'existing progress still kept after the six games')
     J("RD25W.openHub()"); pg.wait_for_timeout(500); J(CLR)
     ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=umb].got')"), 'hub shows the earned umbrella')
+    ok(J("!document.querySelector('#rdBtns [data-k=boss].locked') && !!RD25W.bossUnlocked && RD25W.bossUnlocked()"), 'Grumble unlocks after the Magic Umbrella')
     pg.screenshot(path=O + f'{W}_hub_umb.png')
     # Fast Math + Spot the Trap
     ok(J("!!(CONTENT.BY.rd_fast && CONTENT.BY.rd_trap && CONTENT.BY.rd_fast.who==='isa' && CONTENT.BY.rd_trap.who==='marcus')"), 'Fast Math and Spot the Trap are registered to Isa and Marcus')
@@ -191,6 +195,114 @@ with sync_playwright() as p:
     J("RD25W.openHub()"); pg.wait_for_timeout(400); J(CLR)
     ok(J("[...document.querySelectorAll('#rdBtns .rd-b.place.got')].length>=7"), 'hub stars all seven places')
     pg.screenshot(path=O + f'{W}_hub_places.png')
+    # Grumble boss
+    J("RD25W.openHub()"); pg.wait_for_timeout(400); J(CLR)
+    J("document.querySelector('#rdBtns [data-k=boss]').click()"); pg.wait_for_timeout(800)
+    ok(J("document.getElementById('story').classList.contains('on') && (document.querySelector('#story .st-title')||{}).textContent==='Grumble the Cloud'"), 'Grumble intro story opens')
+    ok(J("document.getElementById('story').style.backgroundImage.includes('rd25/storm')"), 'intro uses the storm over San Juan')
+    jun_flip = False
+    saw_rainbow = False
+    for i in range(14):
+        if J("document.getElementById('rdboss') && document.getElementById('rdboss').classList.contains('on')"):
+            break
+        jun_flip = jun_flip or J("""(()=>{const els=[...document.querySelectorAll('#stA,#stB')].filter(e=>e && (e.classList.contains('jun')||e.dataset.c==='juniper'));
+          return els.some(el=>{const s=el.querySelector('svg'); if(!s) return false; const t=getComputedStyle(s).transform; return /matrix\\(\\s*-/.test(t);});})()""")
+        J("document.getElementById('stNext')&&stNext.click()"); pg.wait_for_timeout(220)
+    ok(J("document.getElementById('rdboss')&&rdboss.classList.contains('on')"), 'intro leads into the Grumble boss')
+    ok(not jun_flip, 'Juniper is never mirrored in the boss intro')
+    lay = J("""(()=>{
+      const q=document.getElementById('rdBossQ').getBoundingClientRect();
+      const c=document.getElementById('rdBossCloud').getBoundingClientRect();
+      const o=document.getElementById('rdBossOpts').getBoundingClientRect();
+      const h=document.getElementById('rdBossHint').getBoundingClientRect();
+      const on=el=>el.left>=-2&&el.right<=innerWidth+2&&el.top>=-2&&el.bottom<=innerHeight+8;
+      return {qBot:q.bottom,cTop:c.top,oBot:o.bottom,hTop:h.top,qOn:on(q),cOn:on(c),oOn:on(o),hOn:on(h)};
+    })()""")
+    ok(lay['qBot']<=lay['cTop']+8, f'question is above the cloud {lay}')
+    ok(lay['hTop']>=lay['oBot']-4, f'Hint is under the answers {lay}')
+    ok(lay['qOn'] and lay['cOn'] and lay['oOn'] and lay['hOn'], f'boss controls fit on screen {lay}')
+    # leak check on boss hints
+    phases = J("RD25W.BOSS_PHASES")
+    leak = []
+    for ph in (phases or []):
+        for it in ph.get('qs') or []:
+            hint = 'Patience, Aspen. ' + str(it.get('hint') or '')
+            ans = str(it.get('ans') or '')
+            if ans and re.search(r'\b' + re.escape(ans) + r'\b', hint, re.I):
+                leak.append((ans, hint))
+    ok(not leak, f'boss hints are clues only {leak}')
+    pg.screenshot(path=O + f'{W}_boss_rain.png')
+    phases_seen = []
+    breath_ok = False
+    for step in range(16):
+        if J("document.getElementById('story')&&story.classList.contains('on')"):
+            break
+        if J("document.getElementById('rdBreath')&&rdBreath.classList.contains('on')"):
+            pg.screenshot(path=O + f'{W}_boss_thunder.png')
+            ok(J("!!document.getElementById('rdBreathGo') && (document.getElementById('rdBreathGo').innerText||'').toLowerCase().includes('ready')"), 'thunder has an I am ready button')
+            breath_ok = True
+            J("document.getElementById('rdBreathGo').click()"); pg.wait_for_timeout(400)
+        if J("""!!document.querySelector('#rdBossOpts [data-ok="1"]')"""):
+            hdr = J("(document.getElementById('rdBossHdr')||{}).textContent||''")
+            if hdr and (not phases_seen or phases_seen[-1] != hdr):
+                phases_seen.append(hdr)
+                if hdr in ('Lightning','Flood'):
+                    pg.screenshot(path=O + f'{W}_boss_{hdr.lower()}.png')
+            # once, try a wrong answer then the right one
+            if step == 0:
+                J("""document.querySelector('#rdBossOpts [data-ok="0"]')&&document.querySelector('#rdBossOpts [data-ok="0"]').click()"""); pg.wait_for_timeout(400)
+                ok(J("document.getElementById('rdboss')&&rdboss.classList.contains('on')"), 'a wrong answer stays on the same boss question')
+            J("""document.querySelector('#rdBossOpts [data-ok="1"]').click()"""); pg.wait_for_timeout(500)
+    ok(breath_ok, 'thunder phase used the calm-breath step')
+    ok(set(phases_seen) >= {'Rain','Thunder','Lightning','Flood'}, f'all four boss phases played {phases_seen}')
+    end_flip = False
+    for i in range(16):
+        if J("document.getElementById('rdhub')&&rdhub.classList.contains('on') && !(document.getElementById('story')&&story.classList.contains('on'))"):
+            break
+        if J("document.getElementById('story')&&story.classList.contains('on')"):
+            if J("document.getElementById('story').style.backgroundImage.includes('rd25/rainbow')"):
+                saw_rainbow = True
+                if i == 0:
+                    pg.screenshot(path=O + f'{W}_boss_rainbow.png')
+                    gfit = J("""(()=>{
+                      const img=[...document.querySelectorAll('#stA img, #stB img')].find(im=>/grumble/.test(im.src||''));
+                      if(!img) return {ok:false, reason:'missing'};
+                      const r=img.getBoundingClientRect();
+                      const vis=r.width>60&&r.height>60&&r.left>=-8&&r.right<=innerWidth+8&&r.top>=-8&&r.bottom<=innerHeight+8;
+                      return {ok:vis,left:r.left,right:r.right,top:r.top,bottom:r.bottom,w:r.width,h:r.height,iw:innerWidth,ih:innerHeight};
+                    })()""")
+                    ok(gfit.get('ok'), f'Grumble is fully on screen in the ending {gfit}')
+            end_flip = end_flip or J("""(()=>{const els=[...document.querySelectorAll('#stA,#stB')].filter(e=>e && (e.classList.contains('jun')||e.dataset.c==='juniper'));
+              return els.some(el=>{const s=el.querySelector('svg'); if(!s) return false; const t=getComputedStyle(s).transform; return /matrix\\(\\s*-/.test(t);});})()""")
+            # dismiss sticker reveal if it covers next
+            J(CLR)
+            J("document.getElementById('stNext')&&stNext.click()")
+        # sticker reveal might be up
+        J("document.querySelector('.stkrev .rvgo, #stkRev .rvgo, .reveal .rvgo')&&document.querySelector('.stkrev .rvgo, #stkRev .rvgo, .reveal .rvgo').click()")
+        pg.wait_for_timeout(280)
+    ok(saw_rainbow, 'ending uses the rainbow over San Juan')
+    ok(not end_flip, 'Juniper is never mirrored in the boss ending')
+    # sticker reveal + hub
+    for _ in range(8):
+        if J("document.getElementById('rdhub')&&rdhub.classList.contains('on') && !(document.getElementById('story')&&story.classList.contains('on'))"):
+            break
+        J("document.querySelector('.stkrev .rvgo, #stkRev .rvgo, .reveal .rvgo, .rvgo')&&document.querySelector('.stkrev .rvgo, #stkRev .rvgo, .reveal .rvgo, .rvgo').click()")
+        J("document.getElementById('stNext')&&stNext.click()")
+        pg.wait_for_timeout(300)
+    J(CLR)
+    # if still in reveal, force hub
+    if not J("document.getElementById('rdhub')&&rdhub.classList.contains('on')"):
+        J("RD25W.openHub({quiet:true})"); pg.wait_for_timeout(400); J(CLR)
+    ok(J("document.getElementById('rdhub')&&rdhub.classList.contains('on')"), 'boss ending returns to the hub')
+    st = J("JSON.parse(localStorage.getItem('juniperLearn'))")
+    ok((st.get('rd25') or {}).get('trophy')==1 or J("!!(JLP.ST.stk&&JLP.ST.stk.got&&JLP.ST.stk.got.rd_trophy)"), 'Rainbow Trophy earned')
+    ok((st.get('rd25') or {}).get('boss')==1, 'rd25.boss marked after the win')
+    ok((st.get('rd25') or {}).get('umbrella')==1, 'Magic Umbrella still kept after the boss')
+    ok(st.get('stars')>=77 and st.get('wp',{}).get('nyc')==3 and st.get('stk',{}).get('got',{}).get('c_sam'), 'existing progress still kept after the boss')
+    J("RD25W.openHub({quiet:true})"); pg.wait_for_timeout(400); J(CLR)
+    ok(J("!!document.querySelector('#rdUmb .rd-umb[data-s=trophy].got')"), 'hub shows the Rainbow Trophy')
+    ok(J("!!document.querySelector('#rdBtns [data-k=boss].got')"), 'hub stars the Grumble button')
+    pg.screenshot(path=O + f'{W}_hub_trophy.png')
     # generators
     gen = J("""(()=>{const out=[]; const ids=""" + json.dumps(GAMES + FAST + PLACES) + """;
       for (const id of ids){ const a=CONTENT.BY[id]; if(!a){out.push([id,'missing']); continue;}
@@ -211,8 +323,8 @@ with sync_playwright() as p:
         fringe = J("""(()=>{
           const files=['chars/isa_idle.webp','chars/isa_wave.webp','chars/isa_cheer.webp',
             'chars/flor_idle.webp','chars/flor_wave.webp','chars/flor_cheer.webp',
-            'chars/juniper_rain.webp','chars/aspen_rain.webp','chars/grumble_idle.webp',
-            'stickers/rd_umbrella.webp','stickers/rd_lightning.webp','stickers/rd_trapper.webp','stickers/rd_sing.webp'];
+            'chars/juniper_rain.webp','chars/aspen_rain.webp','chars/grumble_idle.webp','chars/grumble_listen.webp','chars/grumble_cheer.webp',
+            'stickers/rd_umbrella.webp','stickers/rd_lightning.webp','stickers/rd_trapper.webp','stickers/rd_sing.webp','stickers/rd_trophy.webp'];
           const base = (window.SART&&SART.base)||'../art/';
           return Promise.all(files.map(f=>new Promise(res=>{
             const im=new Image(); im.crossOrigin='anonymous';

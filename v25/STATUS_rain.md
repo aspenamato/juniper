@@ -13,3 +13,7 @@ Build 20261205115543-af8a79. Sing with Flor (5 sung jingles + Sing-Along sticker
 
 ## 2026-12-05 12:20 ET — PR places
 Build 20261205121432-27a8e2. Seven place stories + games with Isa, Coquí, Sam, Marcus, Flor, Juniper in rain gear, and Baldwin friends in raincoats. Helmets on for blades and the rink; Juniper never mirrored. Sticker row sits at the top of the hub and stays sticky while the list scrolls. trd 0 fails at 1180, 390, 820. Next: Grumble boss, then relics / trophy / passport / coloring.
+
+## Grumble boss — 12:54 PM ET, Sat Dec 5, 2026
+Self-contained `#rdboss` (not the shared world-map boss/relics system). Unlock after the Magic Umbrella, with a locked hub hint from Isa. Four phases (rain, thunder, lightning, flood), mixed English, Spanish, Fast Math, logic and coding. Thunder opens with Flor’s lullaby and a calm-breath step. Wrong answers stay in place; Marcus gives a fixed “Patience, Aspen.” clue, never the answer. Grumble is lonely, then becomes a friend and paints a rainbow over San Juan. Rainbow Trophy sticker (`rd_trophy`). Merge-only `ST.rd25.boss` / `trophy`. Layout: question above the cloud, Hint under the answers, simple centered column at every size. trd 1180/390/820 FAILS 0, including on-screen Grumble in the ending.
+QC sheet: v25/qc/sheets/boss_pr.jpg

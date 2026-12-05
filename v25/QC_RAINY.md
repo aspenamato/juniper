@@ -96,3 +96,6 @@ Build 20261205121432-27a8e2. Sheet: `v25/qc/sheets/places_pr.jpg`.
 
 ### Art
 New 1280x720 (and _sm) rainy Puerto Rico plates: Old San Juan / El Morro, El Yunque with a gentle coquí, Dorado golf (no NYC skyline), seaside blade path with a rainbow, Baldwin indoor recess with friends in raincoats and boots, and a rink with palm rain at the windows. Sam's modern garage is the home place. Words show only when voice is off.
+
+## Grumble boss addendum — 12:54 PM ET, Sat Dec 5, 2026
+Looked at large crops at 1180×820, 390×844, and 820×1180. Question sits above Grumble, answers in a column, Hint under the answers. Thunder overlay shows Flor, a breath circle, and “I’m ready,” with no leftover empty question bar. Ending keeps all of Grumble on screen (listen pose, soft almost-smile) with a rainbow over the San Juan house, and the line “I was lonely, Aspen.” is fully readable. Hub shows a locked Grumble button before the umbrella, then Grumble’s Rainbow and the Rainbow Trophy after the win. Juniper is never mirrored. Not scary. Sheet: v25/qc/sheets/boss_pr.jpg. trd FAILS 0 at all three sizes.

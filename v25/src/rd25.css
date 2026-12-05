@@ -76,3 +76,76 @@
 .story.w-rd25 .st-a.dim, .story.w-rd25 .st-b.dim{filter:none;opacity:1;transform:scale(.94)}
 .story.w-rd25 .st-a:not(.dim), .story.w-rd25 .st-b:not(.dim){filter:none;opacity:1;z-index:2}
 .story.w-rd25 .st-a.jun img, .story.w-rd25 .st-b.jun img{transform:none;transform-origin:50% 100%;scale:1.25}
+
+/* Grumble boss */
+.rd-b.boss{grid-column:1/-1}
+.rd-b.locked{filter:grayscale(.85);opacity:.78}
+.rd-b.locked img{filter:grayscale(.2)}
+.rdboss{background:#1d3350 center/cover no-repeat;color:#16304a}
+.rdboss .rdb-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 16px 18px;height:calc(100% - 56px);box-sizing:border-box;overflow:auto;position:relative;z-index:1}
+.rdb-cloud{height:32vh;max-height:280px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.rdb-cloud img{height:100%;width:auto;max-width:86vw;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(20,40,80,.28))}
+.rdb-cloud.shake{animation:rdb-rumble .45s ease}
+@keyframes rdb-rumble{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.rdboss.fx-lightning .rdb-cloud{animation:rdb-glow 2.8s ease-in-out infinite}
+@keyframes rdb-glow{0%,100%{filter:drop-shadow(0 8px 16px rgba(20,40,80,.28))}45%{filter:drop-shadow(0 0 18px rgba(255,230,150,.7)) drop-shadow(0 8px 16px rgba(20,40,80,.2))}}
+.rdboss.fx-rain::before,.rdboss.fx-thunder::before,.rdboss.fx-lightning::before,.rdboss.fx-flood::before{content:"";position:absolute;inset:56px 0 0;pointer-events:none;z-index:0;background:repeating-linear-gradient(185deg,transparent 0 14px,rgba(255,255,255,.14) 15px,transparent 17px);opacity:.35;animation:rdb-rain 1.8s linear infinite}
+@keyframes rdb-rain{from{background-position:0 0}to{background-position:0 48px}}
+.rdboss.fx-flood::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 42% 70% at 18% 100%,rgba(90,160,220,.4),transparent 70%),radial-gradient(ellipse 50% 80% at 70% 100%,rgba(70,140,200,.35),transparent 72%),linear-gradient(180deg,transparent,rgba(40,90,150,.22))}
+.rdb-phase{display:flex;gap:8px;margin:4px 0 8px;position:relative;z-index:1;background:rgba(255,255,255,.75);padding:6px 10px;border-radius:999px;flex:0 0 auto;align-self:center;width:auto}
+.rdb-dot{width:10px;height:10px;border-radius:50%;background:#c5d8ee;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.rdb-dot.on{background:#4d9ad6;transform:scale(1.25)}
+.rdb-dot.did{background:#7ecf8a}
+.rdb-q{font:800 22px/1.3 ui-rounded,system-ui;text-align:center;background:rgba(255,255,255,.9);border-radius:18px;padding:12px 16px;max-width:720px;width:100%;box-sizing:border-box;color:#16304a;position:relative;z-index:1}
+.rdb-opts{display:flex;flex-direction:column;gap:10px;width:min(560px,100%);margin-top:12px;position:relative;z-index:1}
+.rdb-opt{font:800 18px/1.25 ui-rounded,system-ui;padding:14px 16px;border:0;border-radius:16px;background:#fff;color:#16304a;box-shadow:0 3px 0 #c9d6e8;cursor:pointer;text-align:center}
+.rdb-opt.ok{background:#c8f0c8;box-shadow:0 3px 0 #8dce8d}
+.rdb-opt.no{background:#ffd6d6;box-shadow:0 3px 0 #e8a0a0}
+.rdb-hint{margin-top:10px;background:rgba(255,255,255,.9);border:0;font:800 15px/1 ui-rounded,system-ui;color:#234;cursor:pointer;position:relative;z-index:1;flex:0 0 auto;align-self:center;width:auto;min-height:36px;height:auto;max-width:220px;padding:8px 18px;border-radius:999px;box-shadow:0 2px 0 #c9d6e8}
+.rdb-breath{display:none;position:absolute;inset:56px 0 0;background:rgba(24,36,70,.78);z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+.rdb-breath.on{display:flex}
+.rdb-flor{height:22vh;max-height:180px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.rdb-circle{width:132px;height:132px;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle,rgba(190,225,255,.8),rgba(100,160,220,.45));animation:rdb-breathe 3.2s ease-in-out infinite}
+@keyframes rdb-breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.12)}}
+#rdBreathTxt{margin:0;font:800 20px/1.3 ui-rounded,system-ui;color:#fff;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#rdBreathGo{font:800 18px/1 ui-rounded,system-ui;padding:12px 22px;border:0;border-radius:999px;background:#fff;color:#16304a;box-shadow:0 3px 0 #c9d6e8;cursor:pointer}
+@media (max-width:500px){
+  .rdb-cloud{height:22vh;max-height:150px}
+  .rdb-q{font-size:17px;padding:10px 12px}
+  .rdb-opt{font-size:16px;padding:12px}
+  .rdb-flor{height:16vh;max-height:120px}
+  .rdb-circle{width:100px;height:100px}
+  #rdBreathTxt{font-size:17px}
+  .rd-stks .rd-umb b{font-size:10px;line-height:1.1;text-align:center}
+}
+@media (min-width:900px) and (orientation:landscape){
+  .rdboss .rdb-wrap{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start}
+  .rdb-cloud{height:28vh;max-height:240px;flex:0 0 auto;width:auto}
+  .rdb-q{max-width:720px}
+  .rdb-opts{width:min(560px,100%)}
+}
+
+body.rd-bossing #fxHost{display:none!important;visibility:hidden}
+
+/* Keep story bubbles on screen (rotation used to clip the first words on tablet). */
+.story.w-rd25 .st-bub{margin:0 16px;width:auto;max-width:calc(100% - 32px);box-sizing:border-box;padding:12px 80px 12px 20px!important}
+/* Grumble is a wide cloud: center him and keep the whole body on screen. */
+.story.w-rd25 .st-stage.grumble-on{justify-content:center}
+.story.w-rd25 .st-stage.grumble-on .st-a:not(:has(img[src*="grumble"])),
+.story.w-rd25 .st-stage.grumble-on .st-b:not(:has(img[src*="grumble"])){visibility:hidden;width:0;min-width:0;overflow:hidden;pointer-events:none}
+.story.w-rd25 .st-stage.grumble-on .st-a:has(img[src*="grumble"]),
+.story.w-rd25 .st-stage.grumble-on .st-b:has(img[src*="grumble"]){
+  width:min(70%,460px);flex:0 0 auto;animation:none;transform:none;
+  display:flex;align-items:flex-end;justify-content:center;overflow:visible
+}
+.story.w-rd25 img[src*="grumble"]{
+  width:auto!important;height:auto!important;
+  max-width:min(100%,52vw);max-height:min(36vh,320px);
+  object-fit:contain;object-position:center bottom
+}
+@media (max-width:500px){
+  .story.w-rd25 .st-stage.grumble-on .st-a:has(img[src*="grumble"]),
+  .story.w-rd25 .st-stage.grumble-on .st-b:has(img[src*="grumble"]){width:78%;max-width:78vw}
+  .story.w-rd25 img[src*="grumble"]{max-width:78vw;max-height:30vh}
+  .story.w-rd25 .st-bub{margin:0 10px;width:auto;box-sizing:border-box;padding:12px 64px 12px 16px!important;font-size:18px}
+}
