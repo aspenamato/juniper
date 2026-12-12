@@ -1,0 +1,14 @@
+1180: 161/207 ok
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: rd_osj
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: m_mix
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: sb_p_ride
+390: 194/207 ok
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: rd_osj
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: rd_yunque
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: sb_p_ride

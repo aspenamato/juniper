@@ -1,0 +1,42 @@
+m_mix ok 6 
+t_cloud ok 6 
+t_sense ok 6 
+t_ice ok 6 
+t_clock ok 5 
+t_pattern ok 5 
+t_golf ok 6 
+t_map ok 5 
+sk_sprint2 ok 8 
+sk_laps2 ok 6 
+sk_score2 ok 6 
+sk_spins2 ok 6 
+sk_cocoa2 ok 5 
+sk_bros2 ok 6 
+sk_order2 ok 4 
+sk_clock2 ok 5 
+sk_sight2 ok 6 
+sk_build2 ok 4 
+sk_fix2 ok 5 
+sk_read2 ok 4 
+sk_wfind2 ok 1 
+sk_vocab2 ok 6 
+sk_combo2 ok 5 
+sk_who2 ok 1 
+sk_line2 ok 4 
+sk_sud2 ok 1 
+sk_rink2 ok 5 
+sk_es2 ok 6 
+sk_mix2 ok 8 
+s8_legs ok 5 
+rd_lluvia ok 5 
+rd_path ok 5 
+rd_trap ok 5 
+WDIAG {"hint":"hint","locked":false,"top":null,"ov":["play.screen on",".stkrev t-puffy on"]}
+EV ["L0i3k1 pointerdown:SPAN.wd@760,577","L0i3k1 pointerup:SPAN.wd@760,577","L0i3k1 click:SPAN.wd@760,576","L0i4k2 pointerdown:SPAN.num@883,577","L0i4k2 pointerup:SPAN.num@883,577","L0i4k2 click:SPAN.num@883,576","LNaNi0 pointerdown:path.svg@590,527","LNaNi0 pointerup:path.svg@590,527","LNaNi0 click:path.svg@590,526","L0i0 pointerdown:DIV.rvglow@407,621","L0i0 pointerup:DIV.rvglow@407,621","L0i0 click:DIV.rvglow@407,620"]
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 57, in <module>
+    w=(k+1)%len(it['opts']); tap(f'#stage .opt[data-k="{w}"]'); expect_wrong(aid); tried_wrong=True
+                                                                ~~~~~~~~~~~~^^^^^
+  File "/workspace/juniper-learn/qa.py", line 43, in expect_wrong
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: rd_osj

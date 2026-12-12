@@ -1,0 +1,52 @@
+/* ---------- v26 (t136u): Christmas in St. Barths ---------- */
+.t-xmas{background:linear-gradient(160deg,#fff6e6 0%,#ffd9d2 55%,#bfe9e4 100%);position:relative;overflow:hidden}
+.t-xmas .sbbadge{position:absolute;top:6px;left:8px;background:#d62f45;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.3px;z-index:2}
+.t-xmas .tic{display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.t-xmas .tic img{height:100%;max-height:86px;object-fit:contain}
+.t-xmas .tic .sb-d{max-height:62px}
+.sbhub .rd-hero{background-size:cover;background-position:center}
+.sbhub .rd-h{color:#b4233a}
+.sbhub .rd-b.got{border-color:#e9b949}
+.sbhub .rd-sec{color:#b4233a}
+.sbhub .rd-b.boss img{object-fit:contain}
+.story.w-sb26 .st-b svg.aspart,.story.w-sb26 .st-a svg.aspart{transform:none}
+.story.w-sb26 img.sbride{max-height:100%;width:auto}
+.story.w-sb26 img.sbcel{object-fit:contain}
+.sb26i{max-height:150px}
+.sb26i.sbride{max-height:170px}
+.sb26grid i.p{background:#e8f6ff}
+.sbnew{position:fixed;left:50%;bottom:-260px;transform:translateX(-50%);z-index:60;transition:bottom .45s cubic-bezier(.2,.9,.3,1.2);width:min(560px,94vw)}
+.sbnew.on{bottom:16px}
+.sbnew-c{background:#fffaf0;border:3px solid #e9b949;border-radius:22px;box-shadow:0 10px 28px rgba(80,30,30,.28);padding:10px 14px 12px;text-align:center}
+.sbnew-c small{display:block;font-weight:800;color:#b4233a;font-size:15px}
+.sbnew-r{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.sbnew-r span{display:flex;flex-direction:column;align-items:center;width:92px}
+.sbnew-r img{height:70px;max-width:88px;object-fit:contain}
+.sbnew-r b{font-size:12px;line-height:1.15;color:#5a2b2b}
+#sbNewGo{background:#d62f45;color:#fff;border:0;border-radius:14px;padding:7px 18px;font-weight:800;font-size:15px}
+.sbcloset{background:linear-gradient(180deg,#fff4ea,#ffe3e3 60%,#d9f1ee)}
+.sbclwrap{display:flex;gap:14px;padding:10px 14px;height:calc(100% - 64px);box-sizing:border-box}
+.sbclstage{flex:0 0 38%;display:flex;align-items:center;justify-content:center;min-height:0}
+.sbclstage svg{height:100%;max-height:72vh;width:auto}
+.sbclcl{flex:1;overflow-y:auto;min-height:0}
+.sbrow .asprow-h{color:#b4233a}
+.sbit img{object-fit:contain}
+.sbit.locked img{filter:grayscale(1) brightness(1.15);opacity:.45}
+.sbit.on{outline:3px solid #e9b949;outline-offset:1px}
+.sbwrap26{margin-top:6px;border-top:2px dashed #f1b8b8;padding-top:4px}
+@media (max-width:700px){.sbclwrap{flex-direction:column}.sbclstage{flex:0 0 auto;height:42vh}.sbclstage svg{max-height:42vh}}
+.sbtrial .sbtr-cel img{max-height:100%;object-fit:contain}
+.sbtrial .sbtr-q{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sbtrial .sbtr-q span{font-size:.8em;line-height:1.25}
+.sbtrial .sbtr-vis{font-size:1.5em;letter-spacing:1px;color:#fff8e0;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sbcase .rdc-slot img{object-fit:contain}
+.pp26 .pp-hd b{color:#b4233a}
+body.sb-trialing #fxHost,body:has(.sbhub.on) #fxHost,body:has(.sbcase.on) #fxHost,body:has(.sbcloset.on) #fxHost{display:none}
+
+/* QC fixes (t136u pass 2) */
+.t-xmas b{color:#8a1c2c!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+.t-xmas small{color:#6b2a2a!important;text-shadow:none!important}
+.sbtrial .sbtr-vis{display:inline-block;background:rgba(28,18,58,.82);color:#fff;padding:4px 18px;border-radius:18px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.sbclstage,.sbclstage svg,#aspStage svg{opacity:1!important}
+.sbclstage.hop{animation:sbhop .45s ease!important}
+@keyframes sbhop{0%{transform:scale(1)}45%{transform:scale(1.04) translateY(-6px)}100%{transform:scale(1)}}

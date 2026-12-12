@@ -1,0 +1,18 @@
+rd_osj ok 5 
+rd_yunque ok 5 
+rd_bald ok 5 
+rd_blade ok 5 
+sb_if ok 5 
+sb_harbor ok 5 
+sb_detect ok 5 
+sb_shells ok 5 
+sb_fast ok 6 
+WDIAG {"hint":"hint","locked":false,"top":null,"ov":["play.screen on",".stkrev t-puffy on"]}
+EV ["L0i4k1 pointerdown:SPAN.num@760,572","L0i4k1 pointerup:SPAN.num@760,572","L0i4k1 click:SPAN.num@760,571","L0i5k1 pointerdown:SPAN.num@747,572","L0i5k1 pointerup:SPAN.num@747,572","L0i5k1 click:SPAN.num@747,571","LNaNi0 pointerdown:path.svg@590,553","LNaNi0 pointerup:path.svg@590,553","LNaNi0 click:path.svg@590,552","L0i0 pointerdown:DIV.rvglow@587,572","L0i0 pointerup:DIV.rvglow@587,572","L0i0 click:DIV.rvglow@587,571"]
+Traceback (most recent call last):
+  File "/workspace/juniper-learn/qa.py", line 57, in <module>
+    w=(k+1)%len(it['opts']); tap(f'#stage .opt[data-k="{w}"]'); expect_wrong(aid); tried_wrong=True
+                                                                ~~~~~~~~~~~~^^^^^
+  File "/workspace/juniper-learn/qa.py", line 43, in expect_wrong
+    raise Exception('wrong not handled: '+label)
+Exception: wrong not handled: sb_p_gus
