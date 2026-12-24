@@ -1,0 +1,1241 @@
+[
+  {
+    "k": "1ymm88nj90e",
+    "v": "osc",
+    "expected": "Compare Numbers to",
+    "heard": "Compare numbers to",
+    "sim": 1.0
+  },
+  {
+    "k": "1eg9hj7gypf",
+    "v": "osc",
+    "expected": "15.",
+    "heard": "15",
+    "sim": 1.0
+  },
+  {
+    "k": "8ksaumoryy",
+    "v": "osc",
+    "expected": "Which number is bigger?",
+    "heard": "Which number is bigger?",
+    "sim": 1.0
+  },
+  {
+    "k": "qlvc17y2o6",
+    "v": "jun",
+    "expected": "Ten and Some More.",
+    "heard": "10 and some more.",
+    "sim": 1.0
+  },
+  {
+    "k": "1483ykq9t2p",
+    "v": "jun",
+    "expected": "Start at ten and count on!",
+    "heard": "Start at 10 and count on",
+    "sim": 1.0
+  },
+  {
+    "k": "1l5ukgkq65q",
+    "v": "lol",
+    "expected": "Ten and Some More.",
+    "heard": "10 and some more.",
+    "sim": 1.0
+  },
+  {
+    "k": "1b1wymy162l",
+    "v": "lol",
+    "expected": "Start at ten and count on!",
+    "heard": "Start at 10 and count on.",
+    "sim": 1.0
+  },
+  {
+    "k": "973gkl3wbp",
+    "v": "mar",
+    "expected": "Take Away Within",
+    "heard": "Take away within.",
+    "sim": 1.0
+  },
+  {
+    "k": "138jbj9n3sv",
+    "v": "lol",
+    "expected": "Take Away Within",
+    "heard": "Take away within.",
+    "sim": 1.0
+  },
+  {
+    "k": "1vctxa2teic",
+    "v": "bro",
+    "expected": "Ten plus",
+    "heard": "10 plus.",
+    "sim": 1.0
+  },
+  {
+    "k": "wcb1fs91l3",
+    "v": "bro",
+    "expected": "is easy!",
+    "heard": "is easy.",
+    "sim": 1.0
+  },
+  {
+    "k": "pms0afgh6m",
+    "v": "bro",
+    "expected": "Just count on from ten.",
+    "heard": "Just count on from 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "nayc25dxk0",
+    "v": "bro",
+    "expected": "Add the first two, then add the last one!",
+    "heard": "Add the first two, then add the last one.",
+    "sim": 1.0
+  },
+  {
+    "k": "za2u2ebw6o",
+    "v": "bro",
+    "expected": "Count on",
+    "heard": "Count on.",
+    "sim": 1.0
+  },
+  {
+    "k": "8juqddizbr",
+    "v": "bro",
+    "expected": "4!",
+    "heard": "4",
+    "sim": 1.0
+  },
+  {
+    "k": "t4zswypk5x",
+    "v": "bro",
+    "expected": "5!",
+    "heard": "Five.",
+    "sim": 1.0
+  },
+  {
+    "k": "py5n606qbh",
+    "v": "bro",
+    "expected": "2!",
+    "heard": "Two.",
+    "sim": 1.0
+  },
+  {
+    "k": "20kcl027rq",
+    "v": "bro",
+    "expected": "3!",
+    "heard": "3",
+    "sim": 1.0
+  },
+  {
+    "k": "ab2z6kwzya",
+    "v": "bro",
+    "expected": "6!",
+    "heard": "Six.",
+    "sim": 1.0
+  },
+  {
+    "k": "579wlu67bd",
+    "v": "bro",
+    "expected": "Add the first two, then add the last one.",
+    "heard": "Add the first two, then add the last one.",
+    "sim": 1.0
+  },
+  {
+    "k": "yi5jjaa78a",
+    "v": "bro",
+    "expected": "Half of",
+    "heard": "half of",
+    "sim": 1.0
+  },
+  {
+    "k": "t82fnqjbya",
+    "v": "bro",
+    "expected": "makes two equal groups!",
+    "heard": "makes two equal groups.",
+    "sim": 1.0
+  },
+  {
+    "k": "o0rsmr59on",
+    "v": "bro",
+    "expected": "ten!",
+    "heard": "10",
+    "sim": 1.0
+  },
+  {
+    "k": "1ircg741vmb",
+    "v": "bro",
+    "expected": "1!",
+    "heard": "1.",
+    "sim": 1.0
+  },
+  {
+    "k": "2fxvgfp710y",
+    "v": "bro",
+    "expected": "and count forward",
+    "heard": "and count forward.",
+    "sim": 1.0
+  },
+  {
+    "k": "nyuzvzdjk",
+    "v": "bro",
+    "expected": "hour.",
+    "heard": "Our",
+    "sim": 0.857
+  },
+  {
+    "k": "ajm7axp6be",
+    "v": "bro",
+    "expected": "The word is \"play\".",
+    "heard": "The word is play.",
+    "sim": 1.0
+  },
+  {
+    "k": "1fw95yt1doz",
+    "v": "bro",
+    "expected": "The word is \"together\".",
+    "heard": "The word is together.",
+    "sim": 1.0
+  },
+  {
+    "k": "1w9eye8jj3v",
+    "v": "mar",
+    "expected": "Count them one by one.",
+    "heard": "Count them one by one.",
+    "sim": 1.0
+  },
+  {
+    "k": "1rhrxr7as4f",
+    "v": "cel",
+    "expected": "There are two rows of yacht lights, with five lights in each row.",
+    "heard": "There are two rows of yacht lights, with five lights in each row.",
+    "sim": 1.0
+  },
+  {
+    "k": "26pftv8fzuc",
+    "v": "cel",
+    "expected": "Teddy found six shells.",
+    "heard": "Teddy found six shells.",
+    "sim": 1.0
+  },
+  {
+    "k": "k1uctbq33u",
+    "v": "mar",
+    "expected": "Start at six and count forward three steps.",
+    "heard": "Start at six and count forward three steps.",
+    "sim": 1.0
+  },
+  {
+    "k": "235urr47bpn",
+    "v": "jun",
+    "expected": "Two goes in, four comes out.",
+    "heard": "2 goes in, 4 comes out.",
+    "sim": 1.0
+  },
+  {
+    "k": "1fqucleokzc",
+    "v": "jun",
+    "expected": "Five goes in.",
+    "heard": "5 goes in.",
+    "sim": 1.0
+  },
+  {
+    "k": "wlwrryjedz",
+    "v": "jun",
+    "expected": "Ten, eight, six, four.",
+    "heard": "10, 8, 6, 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "1k2qc67i66e",
+    "v": "mar",
+    "expected": "The numbers go down by two each time.",
+    "heard": "The numbers go down by two each time.",
+    "sim": 1.0
+  },
+  {
+    "k": "bxd5oxls3a",
+    "v": "jun",
+    "expected": "Five, ten, fifteen, twenty.",
+    "heard": "5, 10, 15, 20",
+    "sim": 1.0
+  },
+  {
+    "k": "154uzwrppkh",
+    "v": "ted",
+    "expected": "Teddy makes two piles with five shells in each pile.",
+    "heard": "Teddy makes two piles with five shells in each pile.",
+    "sim": 1.0
+  },
+  {
+    "k": "z90c6k4o6a",
+    "v": "ted",
+    "expected": "Teddy has ten shells to share fairly with Aspen.",
+    "heard": "Teddy has 10 shells to share fairly with Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "dgile5apjk",
+    "v": "mar",
+    "expected": "Split ten in half.",
+    "heard": "Split 10 and a half.",
+    "sim": 0.865
+  },
+  {
+    "k": "1kejfwj8bpq",
+    "v": "ted",
+    "expected": "How many arms do two starfish have?",
+    "heard": "How many arms do two starfish have?",
+    "sim": 1.0
+  },
+  {
+    "k": "1jtcor7hchm",
+    "v": "ted",
+    "expected": "Teddy had nine shells and gave four to Aspen.",
+    "heard": "Teddy had nine shells and gave four to Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "3gytx3jlvs",
+    "v": "mar",
+    "expected": "Start at nine and count back four.",
+    "heard": "Start at 9 and count back 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "j939og1qu6",
+    "v": "ted",
+    "expected": "How many sides do two squares have in all?",
+    "heard": "How many sides do two squares have an all?",
+    "sim": 0.976
+  },
+  {
+    "k": "11qgampf2yv",
+    "v": "mar",
+    "expected": "Four plus four is a double!",
+    "heard": "for plus four is a double.",
+    "sim": 0.98
+  },
+  {
+    "k": "1cc9d6vq6hg",
+    "v": "ted",
+    "expected": "Half of the six shells are white.",
+    "heard": "Half of the six shells are white.",
+    "sim": 1.0
+  },
+  {
+    "k": "1bri8580e7q",
+    "v": "ted",
+    "expected": "Which number of shells can be split into two equal piles with none left over: five, seven, or eight?",
+    "heard": "Which number of shells can be split into two equal piles with none left over, 5, 7 or 8?",
+    "sim": 1.0
+  },
+  {
+    "k": "wkbidym2r7",
+    "v": "gig",
+    "expected": "What is five plus four?",
+    "heard": "What is 5 plus 4?",
+    "sim": 1.0
+  },
+  {
+    "k": "11onabrjlzy",
+    "v": "mar",
+    "expected": "Start at five and count on four.",
+    "heard": "Start at 5 and count on 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "16hs8zf4aae",
+    "v": "gig",
+    "expected": "What is six plus three?",
+    "heard": "What is 6 plus 3?",
+    "sim": 1.0
+  },
+  {
+    "k": "2ddwl9s1u8f",
+    "v": "mar",
+    "expected": "Start at six and count forward three.",
+    "heard": "Start at 6 and count forward 3.",
+    "sim": 1.0
+  },
+  {
+    "k": "hpbhjlskfm",
+    "v": "cel",
+    "expected": "There are ten yachts.",
+    "heard": "There are 10 yachts.",
+    "sim": 1.0
+  },
+  {
+    "k": "1tuzmdylk45",
+    "v": "cel",
+    "expected": "Céleste counts three stars, then three more, then three more.",
+    "heard": "Celeste counts three stars, then three more, then three more.",
+    "sim": 0.983
+  },
+  {
+    "k": "276m75iw3fs",
+    "v": "mar",
+    "expected": "Count by threes, three times.",
+    "heard": "Count by 3s, 3 times.",
+    "sim": 0.88
+  },
+  {
+    "k": "5ds04eu0t7",
+    "v": "ter",
+    "expected": "A rope is ten meters long.",
+    "heard": "A rope is 10 meters long.",
+    "sim": 1.0
+  },
+  {
+    "k": "db01fsw9za",
+    "v": "ter",
+    "expected": "Teri cuts it into two equal pieces.",
+    "heard": "Terry cuts it into two equal pieces.",
+    "sim": 0.957
+  },
+  {
+    "k": "1y9t0u9mb0t",
+    "v": "mar",
+    "expected": "Split ten into two equal halves.",
+    "heard": "Split 10 into 2 equal halves.",
+    "sim": 1.0
+  },
+  {
+    "k": "1j2asa08g8n",
+    "v": "tou",
+    "expected": "Aspen's room is number twenty-four.",
+    "heard": "Aspen's room is number 24.",
+    "sim": 1.0
+  },
+  {
+    "k": "14koj7w2k4k",
+    "v": "tou",
+    "expected": "How many tens are in twenty-four?",
+    "heard": "How many 10s are in 24?",
+    "sim": 0.921
+  },
+  {
+    "k": "28sluo16y6",
+    "v": "tou",
+    "expected": "The hotel has two floors, with four rooms on each floor.",
+    "heard": "has two floors with four rooms on each floor.",
+    "sim": 0.898
+  },
+  {
+    "k": "1r27wbkptmr",
+    "v": "mar",
+    "expected": "Two groups of four.",
+    "heard": "Two groups of four.",
+    "sim": 1.0
+  },
+  {
+    "k": "19y0l456hwp",
+    "v": "mar",
+    "expected": "Double four!",
+    "heard": "Double four.",
+    "sim": 1.0
+  },
+  {
+    "k": "1tb61m4708t",
+    "v": "tou",
+    "expected": "Which number is greater: twelve or nine?",
+    "heard": "Which number is greater 12 or 9?",
+    "sim": 1.0
+  },
+  {
+    "k": "186ruf8307m",
+    "v": "mar",
+    "expected": "Which number comes later when you count?",
+    "heard": "Which number comes later when you count?",
+    "sim": 1.0
+  },
+  {
+    "k": "1uefifwo7tm",
+    "v": "tou",
+    "expected": "It is between six and ten.",
+    "heard": "It is between 6 and 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "bz34k728uq",
+    "v": "mar",
+    "expected": "Count from six to ten and pick the even number in the middle.",
+    "heard": "Count from 6 to 10 and pick the even number in the middle.",
+    "sim": 1.0
+  },
+  {
+    "k": "ijihjw76br",
+    "v": "ted",
+    "expected": "A shell is two centimeters long.",
+    "heard": "A shell is 2 centimeters long.",
+    "sim": 1.0
+  },
+  {
+    "k": "1cys7j77iyy",
+    "v": "ted",
+    "expected": "Four shells end to end are how long?",
+    "heard": "4 shows then to end or how long?",
+    "sim": 0.841
+  },
+  {
+    "k": "1gqbqf9cd3o",
+    "v": "mar",
+    "expected": "Count by twos, four times.",
+    "heard": "Count by twos four times.",
+    "sim": 1.0
+  },
+  {
+    "k": "2c9058632gw",
+    "v": "ted",
+    "expected": "Teddy has six shells and wants ten.",
+    "heard": "Teddy has six shells and wants 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "1gbymri0e0t",
+    "v": "mar",
+    "expected": "Count up from six to ten.",
+    "heard": "Count up from 6 to 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "1e8lqp4so8c",
+    "v": "mrg",
+    "expected": "The ride is ten minutes long.",
+    "heard": "The ride is 10 minutes long.",
+    "sim": 1.0
+  },
+  {
+    "k": "1z7g600txa3",
+    "v": "mrg",
+    "expected": "Aspen has ridden five minutes.",
+    "heard": "Aspen has ridden 5 minutes.",
+    "sim": 1.0
+  },
+  {
+    "k": "1wy8zkktcce",
+    "v": "mar",
+    "expected": "Take five away from ten.",
+    "heard": "Take five away from ten.",
+    "sim": 1.0
+  },
+  {
+    "k": "1te87l0ci",
+    "v": "mar",
+    "expected": "ten.",
+    "heard": "10",
+    "sim": 1.0
+  },
+  {
+    "k": "1309e1gcyec",
+    "v": "gig",
+    "expected": "ten.",
+    "heard": "10",
+    "sim": 1.0
+  },
+  {
+    "k": "2e41cdtz42e",
+    "v": "mar",
+    "expected": "Two equal groups of",
+    "heard": "2 equal groups of",
+    "sim": 1.0
+  },
+  {
+    "k": "1jhk2nn4y0x",
+    "v": "gig",
+    "expected": "Two equal groups of",
+    "heard": "2 equal groups of",
+    "sim": 1.0
+  },
+  {
+    "k": "2ghueyi2jwh",
+    "v": "mar",
+    "expected": "and count forward",
+    "heard": "and count forward.",
+    "sim": 1.0
+  },
+  {
+    "k": "1scivywttd5",
+    "v": "mar",
+    "expected": "hour.",
+    "heard": "hour.",
+    "sim": 1.0
+  },
+  {
+    "k": "48eu82d67h",
+    "v": "gig",
+    "expected": "and count forward",
+    "heard": "and count forward.",
+    "sim": 1.0
+  },
+  {
+    "k": "1zqrbwep1dj",
+    "v": "gig",
+    "expected": "hour.",
+    "heard": "Our",
+    "sim": 0.857
+  },
+  {
+    "k": "inveqzw60z",
+    "v": "gig",
+    "expected": "Count them one by one.",
+    "heard": "Count them one by one.",
+    "sim": 1.0
+  },
+  {
+    "k": "1vcc1mq0icj",
+    "v": "bro",
+    "expected": "Count them one by one.",
+    "heard": "Count them one by one.",
+    "sim": 1.0
+  },
+  {
+    "k": "1jk99o93m6d",
+    "v": "gig",
+    "expected": "Start at six and count forward three steps.",
+    "heard": "Start at 6 and count forward 3 steps.",
+    "sim": 1.0
+  },
+  {
+    "k": "11e8girv9bb",
+    "v": "bro",
+    "expected": "Start at six and count forward three steps.",
+    "heard": "Start at 6 and count forward 3 steps.",
+    "sim": 1.0
+  },
+  {
+    "k": "21fa930kxko",
+    "v": "gig",
+    "expected": "The numbers go down by two each time.",
+    "heard": "The numbers go down by two each time.",
+    "sim": 1.0
+  },
+  {
+    "k": "26dj4s051qj",
+    "v": "bro",
+    "expected": "The numbers go down by two each time.",
+    "heard": "The numbers go down by two each time.",
+    "sim": 1.0
+  },
+  {
+    "k": "zgsq4osxiz",
+    "v": "gig",
+    "expected": "Split ten in half.",
+    "heard": "Split 10 and a half.",
+    "sim": 0.865
+  },
+  {
+    "k": "2dysf4zaowy",
+    "v": "bro",
+    "expected": "Split ten in half.",
+    "heard": "Split 10 and a half.",
+    "sim": 0.865
+  },
+  {
+    "k": "2cpjdiw31q1",
+    "v": "gig",
+    "expected": "Four plus four is a double!",
+    "heard": "4 plus 4 is a double.",
+    "sim": 1.0
+  },
+  {
+    "k": "15t8smk8zmk",
+    "v": "bro",
+    "expected": "Four plus four is a double!",
+    "heard": "for plus four is a double.",
+    "sim": 0.98
+  },
+  {
+    "k": "1ewtxzztpdf",
+    "v": "gig",
+    "expected": "Start at nine and count back four.",
+    "heard": "Start at 9 and count back 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "1i23a53mvz1",
+    "v": "bro",
+    "expected": "Start at nine and count back four.",
+    "heard": "Start at 9 and count back 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "39het76lsp",
+    "v": "gig",
+    "expected": "Start at six and count forward three.",
+    "heard": "Start at 6 and count forward 3.",
+    "sim": 1.0
+  },
+  {
+    "k": "11qvz0d0q6q",
+    "v": "bro",
+    "expected": "Start at six and count forward three.",
+    "heard": "Start at 6 and count forward 3.",
+    "sim": 1.0
+  },
+  {
+    "k": "580twf6p3c",
+    "v": "gig",
+    "expected": "Start at five and count on four.",
+    "heard": "Start at 5 and count on 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "y1js7zvjqw",
+    "v": "bro",
+    "expected": "Start at five and count on four.",
+    "heard": "Start at 5 and count on 4.",
+    "sim": 1.0
+  },
+  {
+    "k": "1g7y10br0vp",
+    "v": "gig",
+    "expected": "Count by threes, three times.",
+    "heard": "Count by 3s 3 times.",
+    "sim": 0.88
+  },
+  {
+    "k": "29oyo2kdeki",
+    "v": "bro",
+    "expected": "Count by threes, three times.",
+    "heard": "Count by 3s, 3 times.",
+    "sim": 0.88
+  },
+  {
+    "k": "8entu1mxfe",
+    "v": "gig",
+    "expected": "Split ten into two equal halves.",
+    "heard": "Split 10 into 2 equal halves.",
+    "sim": 1.0
+  },
+  {
+    "k": "26l335guid5",
+    "v": "bro",
+    "expected": "Split ten into two equal halves.",
+    "heard": "Split 10 into 2 equal halves.",
+    "sim": 1.0
+  },
+  {
+    "k": "17bwwj79daw",
+    "v": "gig",
+    "expected": "Which number comes later when you count?",
+    "heard": "Which number comes later when you count?",
+    "sim": 1.0
+  },
+  {
+    "k": "1tbqsbyff29",
+    "v": "bro",
+    "expected": "Which number comes later when you count?",
+    "heard": "Which number comes later when you count?",
+    "sim": 1.0
+  },
+  {
+    "k": "l8d9f9g6oc",
+    "v": "gig",
+    "expected": "Two groups of four.",
+    "heard": "Two groups of four.",
+    "sim": 1.0
+  },
+  {
+    "k": "1dsappnpy3i",
+    "v": "gig",
+    "expected": "Double four!",
+    "heard": "Double four.",
+    "sim": 1.0
+  },
+  {
+    "k": "dh5rzhc7a",
+    "v": "bro",
+    "expected": "Two groups of four.",
+    "heard": "Two groups of four.",
+    "sim": 1.0
+  },
+  {
+    "k": "v03hzi1tbd",
+    "v": "bro",
+    "expected": "Double four!",
+    "heard": "Double four.",
+    "sim": 1.0
+  },
+  {
+    "k": "s4ly7wze45",
+    "v": "gig",
+    "expected": "Count from six to ten and pick the even number in the middle.",
+    "heard": "Count from 6 to 10 and pick the even number in the middle.",
+    "sim": 1.0
+  },
+  {
+    "k": "1la4vv4c13i",
+    "v": "bro",
+    "expected": "Count from six to ten and pick the even number in the middle.",
+    "heard": "Count from 6 to 10 and pick the even number in the middle.",
+    "sim": 1.0
+  },
+  {
+    "k": "2eqmekq9cpv",
+    "v": "gig",
+    "expected": "Count by twos, four times.",
+    "heard": "Count by twos for times.",
+    "sim": 0.979
+  },
+  {
+    "k": "k7r90tnbdo",
+    "v": "bro",
+    "expected": "Count by twos, four times.",
+    "heard": "Count by 2s 4 times.",
+    "sim": 0.913
+  },
+  {
+    "k": "4axmkk8qzk",
+    "v": "gig",
+    "expected": "Count up from six to ten.",
+    "heard": "Count up from 6 to 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "ncxc449rap",
+    "v": "bro",
+    "expected": "Count up from six to ten.",
+    "heard": "Count up from six to 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "1oyzjmmjlxd",
+    "v": "gig",
+    "expected": "Take five away from ten.",
+    "heard": "Take five away from ten.",
+    "sim": 1.0
+  },
+  {
+    "k": "ftircrdn4m",
+    "v": "bro",
+    "expected": "Take five away from ten.",
+    "heard": "Take five away from ten.",
+    "sim": 1.0
+  },
+  {
+    "k": "xwncny1rt4",
+    "v": "jun",
+    "expected": "Welcome to Fast Math Drills, Aspen!",
+    "heard": "Welcome to Fast Math Drills, Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "d603ouh8rb",
+    "v": "jun",
+    "expected": "Pick a quick drill, or try the Daily Fast Mix!",
+    "heard": "Pick a quick drill or try the daily fast mix.",
+    "sim": 1.0
+  },
+  {
+    "k": "1rsykihk0nn",
+    "v": "jun",
+    "expected": "You are getting so fast with your math basics, Aspen!",
+    "heard": "You are getting so fast with your math basics, Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "28u3nifvlnr",
+    "v": "jun",
+    "expected": "Let us do a drill!",
+    "heard": "Let us do a drill.",
+    "sim": 1.0
+  },
+  {
+    "k": "1obr6wurh2d",
+    "v": "jun",
+    "expected": "Daily Fast Mix!",
+    "heard": "Daily Fast Mix",
+    "sim": 1.0
+  },
+  {
+    "k": "aujnm1oye5",
+    "v": "jun",
+    "expected": "Eight quick questions from all your drills.",
+    "heard": "8 Quick Questions From All Your Drills",
+    "sim": 1.0
+  },
+  {
+    "k": "1yi8q1tssng",
+    "v": "jun",
+    "expected": "Almost!",
+    "heard": "Almost.",
+    "sim": 1.0
+  },
+  {
+    "k": "t3yi8af4is",
+    "v": "jun",
+    "expected": "Touch and count each dot one by one.",
+    "heard": "Touch and count each dot one by one.",
+    "sim": 1.0
+  },
+  {
+    "k": "17i4ipx4vom",
+    "v": "jun",
+    "expected": "Count both groups of dots together.",
+    "heard": "Count both groups of dots together.",
+    "sim": 1.0
+  },
+  {
+    "k": "tn9tzmri3j",
+    "v": "jun",
+    "expected": "Count the dots that are still left.",
+    "heard": "Count the dots that are still left.",
+    "sim": 1.0
+  },
+  {
+    "k": "1x9w8klgrai",
+    "v": "jun",
+    "expected": "Count the empty boxes to make five.",
+    "heard": "Count the empty boxes to make five.",
+    "sim": 1.0
+  },
+  {
+    "k": "kk7w1zq73o",
+    "v": "jun",
+    "expected": "Count the empty boxes to make ten.",
+    "heard": "Count the empty boxes to make 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "vucn3hwx42",
+    "v": "jun",
+    "expected": "How many dots do you see?",
+    "heard": "How many dots do you see?",
+    "sim": 1.0
+  },
+  {
+    "k": "qinq83ogiy",
+    "v": "jun",
+    "expected": "Quick!",
+    "heard": "Quick!",
+    "sim": 1.0
+  },
+  {
+    "k": "1tn90qr9skb",
+    "v": "jun",
+    "expected": "Add one more.",
+    "heard": "Add one more.",
+    "sim": 1.0
+  },
+  {
+    "k": "19qhv6otgzs",
+    "v": "jun",
+    "expected": "Take one away.",
+    "heard": "Take one away.",
+    "sim": 1.0
+  },
+  {
+    "k": "2f0zktbse5v",
+    "v": "jun",
+    "expected": "Hop forward two!",
+    "heard": "Hop forward too.",
+    "sim": 0.933
+  },
+  {
+    "k": "1oudkjag7jm",
+    "v": "jun",
+    "expected": "Hop back two!",
+    "heard": "Hop back too.",
+    "sim": 0.917
+  },
+  {
+    "k": "12qnvjmnl9q",
+    "v": "jun",
+    "expected": "What number makes five?",
+    "heard": "What number makes 5?",
+    "sim": 1.0
+  },
+  {
+    "k": "ub0f80uvt1",
+    "v": "jun",
+    "expected": "Easy doubles!",
+    "heard": "Easy doubles.",
+    "sim": 1.0
+  },
+  {
+    "k": "11h4wxsnl27",
+    "v": "jun",
+    "expected": "Put both groups together.",
+    "heard": "But both groups together.",
+    "sim": 0.958
+  },
+  {
+    "k": "1l77libkwyv",
+    "v": "jun",
+    "expected": "Add the two numbers!",
+    "heard": "Add the two numbers.",
+    "sim": 1.0
+  },
+  {
+    "k": "j07bfh012h",
+    "v": "jun",
+    "expected": "Take away and see what is left!",
+    "heard": "Take away and see what is left.",
+    "sim": 1.0
+  },
+  {
+    "k": "4rqjg16cdo",
+    "v": "jun",
+    "expected": "Hooray, Aspen!",
+    "heard": "Hooray, Aston!",
+    "sim": 0.833
+  },
+  {
+    "k": "mm7rjecjfj",
+    "v": "jun",
+    "expected": "You finished the drill and earned five stars!",
+    "heard": "You finished the drill and earned 5 stars.",
+    "sim": 1.0
+  },
+  {
+    "k": "xmjfi63f1g",
+    "v": "jun",
+    "expected": "Three mastery stars on this drill!",
+    "heard": "3 mastery stars on this drill",
+    "sim": 1.0
+  },
+  {
+    "k": "23zjegnatf0",
+    "v": "jun",
+    "expected": "Fast and right, Aspen!",
+    "heard": "Fast and right, Aspen.  //",
+    "sim": 1.0
+  },
+  {
+    "k": "1jhyt0hg5we",
+    "v": "jun",
+    "expected": "Zippy math, Aspen!",
+    "heard": "Zippy Math Aspen",
+    "sim": 1.0
+  },
+  {
+    "k": "20qf926b8e1",
+    "v": "jun",
+    "expected": "Super quick, Aspen!",
+    "heard": "Super quick, Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "1hb1rh3e5im",
+    "v": "mar",
+    "expected": "Slow down and look at the dots first.",
+    "heard": "Slow down and look at the dots first.",
+    "sim": 1.0
+  },
+  {
+    "k": "1gvybuvrlxl",
+    "v": "jun",
+    "expected": "A hot cocoa costs",
+    "heard": "A hot cocoa costs.",
+    "sim": 1.0
+  },
+  {
+    "k": "2y96n0v4ue",
+    "v": "jun",
+    "expected": "Practice starts at",
+    "heard": "Practice starts at",
+    "sim": 1.0
+  },
+  {
+    "k": "6lv7s3oeam",
+    "v": "jun",
+    "expected": "o'clock and lasts",
+    "heard": "A clock in lasts.",
+    "sim": 0.848
+  },
+  {
+    "k": "a3xo36pwwo",
+    "v": "jun",
+    "expected": "hour.",
+    "heard": "hour.",
+    "sim": 1.0
+  },
+  {
+    "k": "2ewnsaa0ler",
+    "v": "jun",
+    "expected": "What time does practice end?",
+    "heard": "What time does practice end?",
+    "sim": 1.0
+  },
+  {
+    "k": "1el700ekynj",
+    "v": "jun",
+    "expected": "Teddy found six shells.",
+    "heard": "Teddy found six shells.",
+    "sim": 1.0
+  },
+  {
+    "k": "1oqnjqtyize",
+    "v": "jun",
+    "expected": "There are two rows of yacht lights, with five lights in each row.",
+    "heard": "There are two rows of yacht lights with five lights in each row.",
+    "sim": 1.0
+  },
+  {
+    "k": "luf81hwlmw",
+    "v": "jun",
+    "expected": "Teddy makes two piles with five shells in each pile.",
+    "heard": "Teddy makes two piles with five shells in each pile.",
+    "sim": 1.0
+  },
+  {
+    "k": "1njlobfc46b",
+    "v": "jun",
+    "expected": "Half of the six shells are white.",
+    "heard": "Half of the six shells are white.",
+    "sim": 1.0
+  },
+  {
+    "k": "1uytmjuu097",
+    "v": "jun",
+    "expected": "Teddy has ten shells to share fairly with Aspen.",
+    "heard": "Teddy has 10 shells to share fairly with Aspen.",
+    "sim": 1.0
+  },
+  {
+    "k": "sc3d210koj",
+    "v": "jun",
+    "expected": "Which number of shells can be split into two equal piles with none left over: five, seven, or eight?",
+    "heard": "Which number of shells can be split into two equal piles with none left over?  5, 7, or 8?",
+    "sim": 1.0
+  },
+  {
+    "k": "u9a0pe6ckz",
+    "v": "jun",
+    "expected": "How many arms do two starfish have?",
+    "heard": "How many arms do two starfish have?",
+    "sim": 1.0
+  },
+  {
+    "k": "a1d6kg0zvf",
+    "v": "jun",
+    "expected": "How many sides do two squares have in all?",
+    "heard": "How many sides do two squares have in all?",
+    "sim": 1.0
+  },
+  {
+    "k": "1vvsru1765j",
+    "v": "jun",
+    "expected": "Teddy had nine shells and gave four to Aspen.",
+    "heard": "Teddy had nine shells and gave Ford a spin.",
+    "sim": 0.907
+  },
+  {
+    "k": "po7hv0x1q4",
+    "v": "jun",
+    "expected": "How many shells are left?",
+    "heard": "How many shells are left?",
+    "sim": 1.0
+  },
+  {
+    "k": "1gzworilul6",
+    "v": "jun",
+    "expected": "What is six plus three?",
+    "heard": "What is 6 plus 3?",
+    "sim": 1.0
+  },
+  {
+    "k": "16zz3l1i661",
+    "v": "jun",
+    "expected": "What is five plus four?",
+    "heard": "What is 5 plus 4?",
+    "sim": 1.0
+  },
+  {
+    "k": "2ownvfp1tn",
+    "v": "jun",
+    "expected": "Céleste counts three stars, then three more, then three more.",
+    "heard": "Celeste counts three stars, then three more, then three more.",
+    "sim": 0.983
+  },
+  {
+    "k": "b48okm6b7x",
+    "v": "jun",
+    "expected": "There are ten yachts.",
+    "heard": "There are 10 yachts.",
+    "sim": 1.0
+  },
+  {
+    "k": "2424t5tsroc",
+    "v": "jun",
+    "expected": "A rope is ten meters long.",
+    "heard": "A rope is 10 meters long.",
+    "sim": 1.0
+  },
+  {
+    "k": "1eaf4s1xavb",
+    "v": "jun",
+    "expected": "Teri cuts it into two equal pieces.",
+    "heard": "Terry cuts it into two equal pieces.",
+    "sim": 0.957
+  },
+  {
+    "k": "1kxw2po4jkn",
+    "v": "jun",
+    "expected": "Aspen's room is number twenty-four.",
+    "heard": "Aspen's room is number 24.",
+    "sim": 1.0
+  },
+  {
+    "k": "2d65yzj1llr",
+    "v": "jun",
+    "expected": "How many tens are in twenty-four?",
+    "heard": "How many tens are in 24?",
+    "sim": 1.0
+  },
+  {
+    "k": "oop5u2bzu7",
+    "v": "jun",
+    "expected": "Which number is greater: twelve or nine?",
+    "heard": "Which number is greater, 12 or 9?",
+    "sim": 1.0
+  },
+  {
+    "k": "mtaaf8klfi",
+    "v": "jun",
+    "expected": "The hotel has two floors, with four rooms on each floor.",
+    "heard": "The hotel has two floors with four rooms on each floor.",
+    "sim": 1.0
+  },
+  {
+    "k": "1lh7bbj3u3q",
+    "v": "jun",
+    "expected": "It is between six and ten.",
+    "heard": "It is between 6 and 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "1c5w7vh24k5",
+    "v": "jun",
+    "expected": "A shell is two centimeters long.",
+    "heard": "A shell is 2 cm long.",
+    "sim": 0.83
+  },
+  {
+    "k": "26tso3yomqb",
+    "v": "jun",
+    "expected": "Four shells end to end are how long?",
+    "heard": "Perchelsen to end her how long?",
+    "sim": 0.769
+  },
+  {
+    "k": "qvl6sfwwcf",
+    "v": "jun",
+    "expected": "Teddy has six shells and wants ten.",
+    "heard": "Teddy has six shells and wants 10.",
+    "sim": 1.0
+  },
+  {
+    "k": "qbpv0pkt47",
+    "v": "jun",
+    "expected": "The ride is ten minutes long.",
+    "heard": "The ride is 10 minutes long.",
+    "sim": 1.0
+  },
+  {
+    "k": "1pyaexdnqyo",
+    "v": "jun",
+    "expected": "Aspen has ridden five minutes.",
+    "heard": "Aspen has ridden 5 minutes.",
+    "sim": 1.0
+  }
+]
